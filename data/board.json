@@ -63,7 +63,7 @@
    "loop"
   ]
  },
- "saved": "2026-12-30T18:40:12Z",
+ "saved": "2026-12-30T18:48:54Z",
  "cards": {
   "buffer-holes": {
    "col": "backlog",
@@ -185,36 +185,36 @@
    "waits": "City driving that holds 30 fps first"
   },
   "hang": {
-   "col": "leads",
+   "col": "backlog",
    "kind": "issue",
    "pri": 1,
-   "order": 1,
+   "order": 0,
    "gain": 3,
    "effort": 3,
-   "sure": 1,
+   "sure": 3,
    "helps": "stability",
    "updated": "2026-12-30",
-   "title": "The card hung once on the way north from the airport",
-   "note": "Run CB2, 281 seconds in, with only 5,588 MiB in use, so the card was not full. Once in about 25 runs. If it returns, it comes before fps work.\nClues: NVIDIA #1652 describes a compute shader compiled wrongly by drivers from 615 on. larp-more-better #1256 (new find) breaks up long compute runs on NVIDIA under Wine, which can lose the card.",
-   "why": "Seen once in about 25 runs, and never again so far.",
+   "title": "The card hangs once in a while: seen twice",
+   "note": "Second time on 30 Dec: after 25 minutes of fast city driving, on v1.0.0 with both ray tracing fixes. The driver gave the same two messages as in run CB2 on 29 Dec (u6). The card was not full either time.\nSo neither ray tracing fix cures it, nor does the loop guard.\nNext: the fast drive runs again with 11 laps, which shows how often it comes. Then larp-more-better #1256, which breaks up long compute runs on NVIDIA under Wine.\nAlso a clue: NVIDIA #1652 describes a compute shader compiled wrongly by drivers from 615 on.",
+   "why": "Seen twice, on the old build and on v1.0.0. A hang ends the game.",
    "links": [
     "https://github.com/NVIDIA/open-gpu-kernel-modules/issues/1652",
     "https://github.com/larp-more-better/larp-more-better/pull/1256"
    ]
   },
   "idle-pictures": {
-   "col": "backlog",
+   "col": "leads",
    "kind": "fix",
-   "pri": 1,
+   "pri": 2,
    "order": 1,
-   "gain": 2,
+   "gain": 1,
    "effort": 1,
-   "sure": 1,
+   "sure": 2,
    "helps": "fps",
    "updated": "2026-12-30",
    "title": "Free the card from unused pictures that were pinned",
-   "note": "Darner's change (#1331) isn't needed as it is: Tequila has its own way.\nWhat may be wrong there: a picture that comes back twice, or once too soon, stays on the card for good.\nWritten: a count of what they hold in the log, and a switch (cold_pin). First test: the fast city drive, 30 Dec.",
-   "why": "Tequila already drops unused pictures, but pins those that come back for good: 72 of them in BadmanMassive's session. The switch is written; how much they hold isn't known yet.",
+   "note": "Tested on 30 Dec in the fast city drive: letting pinned pictures go again gave no gain, 24 to 27 fps against 28 to 30 unchanged. 53 were pinned.\nTequila had already given back 714 MiB by itself.\nDarner's change (#1331) isn't needed as it is: Tequila has its own way.",
+   "why": "No gain on the fast drive. How much memory the pinned ones hold is in the log and still to be read.",
    "links": [
     "https://git.gtahub.st/TrustNo1/Darner/pulls/1331"
    ]
@@ -291,7 +291,7 @@
    "links": []
   },
   "memory-gate": {
-   "col": "doing",
+   "col": "waiting",
    "kind": "fix",
    "pri": 1,
    "order": 2,
@@ -301,14 +301,15 @@
    "helps": "fps",
    "updated": "2026-12-30",
    "title": "Texture balance: what stays on the card, measured properly",
-   "note": "Textures off the card cost speed: Jason's place went from 21 fps at 6,000 MiB to 28 to 30 at 7,200. The limit of 7,200 passed the long test.\nStill open: BadmanMassive's slow city driving. The drive tested so far goes only 32 km/h on average, so a fast one comes next, with the police and three settings.",
+   "note": "Textures off the card cost speed: Jason's place went from 21 fps at 6,000 MiB to 28 to 30 at 7,200. The limit of 7,200 passed the long test.\nThe fast city drive on 30 Dec recreated the stutter. It is a wait for textures that don't come in time, which has its own card now.\nIf the shorter wait isn't enough, the queue itself is next: which texture comes first.",
    "why": "The smarter gate: choose by size, last use and what is on the screen.",
    "links": [
     "https://git.gtahub.st/TrustNo1/Darner/pulls/1331",
     "https://git.gtahub.st/TrustNo1/Darner/issues/1342",
     "https://github.com/recompdev/tequila/issues/457",
     "https://github.com/recompdev/tequila/pull/449"
-   ]
+   ],
+   "waits": "The test with the shorter wait for textures"
   },
   "method": {
    "col": "backlog",
@@ -472,8 +473,24 @@
     "https://git.gtahub.st/TrustNo1/Darner/issues/1297"
    ]
   },
+  "texture-wait": {
+   "col": "waiting",
+   "kind": "fix",
+   "pri": 1,
+   "order": 0,
+   "gain": 3,
+   "effort": 1,
+   "sure": 2,
+   "helps": "smooth",
+   "updated": "2026-12-30",
+   "title": "Stutter on fast drives: the game waits for textures in vain",
+   "note": "Found on 30 Dec in the fast city drive. Two of 11 laps fell to 17 and 19 fps, with and without police. Each slow frame waits four or five times 50 ms for a texture, then goes on without it.\nThe same pattern as in BadmanMassive's session.\nWritten: a switch for the wait. Next test: 50 against 8 ms.\nThe risk: a map tile or a texture that stays blurred. The test takes pictures.",
+   "why": "347 of 360 long waits gained nothing. A small change, and it is written.",
+   "links": [],
+   "waits": "The build with a shorter wait, then 11 fast laps"
+  },
   "upload-limits": {
-   "col": "backlog",
+   "col": "done",
    "kind": "test",
    "pri": 1,
    "order": 0,
@@ -483,8 +500,8 @@
    "helps": "smooth",
    "updated": "2026-12-30",
    "title": "Faster loading: lift the upload limits, more cache in RAM",
-   "note": "Switches for both are written and can be changed while the game runs.\nFirst test: the fast city drive, 30 Dec.",
-   "why": "Two settings, no build. Others report no more frames over 100 ms.",
+   "note": "Tested on 30 Dec in the fast city drive: neither helped. Without the limits 25 to 27 fps, with the bigger cache 19 to 26, unchanged 28 to 30. One run, two passes each.\nBoth stay as they are.",
+   "why": "No gain on the fast drive.",
    "links": [
     "https://github.com/recompdev/tequila/issues/457",
     "https://github.com/recompdev/tequila/pull/449"
@@ -1164,9 +1181,17 @@
  "loop": {
   "now": {
    "step": 11,
-   "action": "Fast city drive, with and without police, five settings",
+   "action": "",
    "updated": "2026-12-30",
    "log": [
+    {
+     "at": "2026-12-30",
+     "text": "The fast city drive recreates the stutter: the game waits up to 50 ms for a texture, four or five times a frame, and 347 of 360 such waits gained nothing. A switch for it is written. No other setting helped. In the last lap the card hung, for the second time in all."
+    },
+    {
+     "at": "2026-12-30",
+     "text": "A public copy of this board is on GitHub, under BadmanMassive. It gets updated in the loop. Others can take the tool for their own project."
+    },
     {
      "at": "2026-12-30",
      "text": "The Architecture tab now ranks every open idea by gain, certainty and effort, and the backlog follows it. Smaller ray tracing data moved up, two of Darner's memory fixes are new cards."
@@ -1178,10 +1203,6 @@
     {
      "at": "2026-12-30",
      "text": "First switchable test: textures off the card do cost speed. Jason's place goes from 21 fps at 6,000 MiB to 28 to 30 at 7,200, with nothing else changed."
-    },
-    {
-     "at": "2026-12-30",
-     "text": "Two stars downtown don't stutter while standing still: 29.9 fps with police there. The other five runs are stopped, and the question goes to the fast city drive."
     }
    ]
   },
@@ -1296,6 +1317,10 @@
      "down": "says how much card memory is left",
      "items": [
       {
+       "t": "The card hangs once in a while. The cause may be here or in the renderer",
+       "card": "hang"
+      },
+      {
        "t": "Doesn't move a game's data off a full card, two developers say. We haven't tested it",
        "state": "Watching",
        "url": "https://github.com/NVIDIA/open-gpu-kernel-modules/issues/1652"
@@ -1340,6 +1365,10 @@
      "up": "asks for textures and draws a frame",
      "down": "says when things are loaded",
      "items": [
+      {
+       "t": "Waits for textures that don't come in time",
+       "card": "texture-wait"
+      },
       {
        "t": "Which textures stay on the card",
        "card": "memory-gate"
@@ -1434,28 +1463,6 @@
   },
   "plan": {
    "blocks": [
-    {
-     "id": "mc1b",
-     "title": "Old code, for comparison",
-     "card": "jason-slow",
-     "state": "done",
-     "day": "2026-12-30",
-     "ask": "",
-     "then": "",
-     "stop": "",
-     "note": ""
-    },
-    {
-     "id": "mc1c",
-     "title": "Memory fix, limit 6,800",
-     "card": "jason-slow",
-     "state": "done",
-     "day": "2026-12-30",
-     "ask": "",
-     "then": "",
-     "stop": "",
-     "note": ""
-    },
     {
      "id": "pr1",
      "title": "One button instead of the menu",
@@ -1647,12 +1654,34 @@
      "id": "fd1",
      "title": "Fast city drive, with and without police, five settings",
      "card": "memory-gate",
-     "state": "running",
+     "state": "done",
      "day": "2026-12-30",
      "ask": "Does fast driving or the police cause BadmanMassive's stutter, and which setting helps?",
      "then": "",
      "stop": "A hang",
-     "note": "101 km/h on average; the drive tested before went 32"
+     "note": "It stutters: two of 11 laps fell to 17 and 19 fps. No setting helped. In the last lap the card hung."
+    },
+    {
+     "id": "bh",
+     "title": "Build with a shorter wait for textures",
+     "card": "texture-wait",
+     "state": "planned",
+     "day": "2026-12-30",
+     "ask": "Does it build and pass its tests?",
+     "then": "Yes: the fast drive runs with it. No: repair it.",
+     "stop": "An error",
+     "note": "No game runs meanwhile"
+    },
+    {
+     "id": "fd2",
+     "title": "Fast city drive, long against short wait for textures, 11 laps",
+     "card": "texture-wait",
+     "state": "planned",
+     "day": "2026-12-30",
+     "ask": "Do the 200 ms stops go away if a draw waits 8 ms for a texture in place of 50? And does the card hang again?",
+     "then": "They go: it goes into our build and is offered to Tequila. They stay: the queue of textures itself is next. A hang: that comes before all fps work.",
+     "stop": "A hang",
+     "note": "347 of 360 long waits ran to the limit and gained nothing"
     }
    ]
   },
