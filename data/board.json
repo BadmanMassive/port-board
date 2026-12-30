@@ -63,7 +63,7 @@
    "loop"
   ]
  },
- "saved": "2026-12-30T18:48:54Z",
+ "saved": "2026-12-30T23:31:00Z",
  "cards": {
   "buffer-holes": {
    "col": "backlog",
@@ -195,7 +195,7 @@
    "helps": "stability",
    "updated": "2026-12-30",
    "title": "The card hangs once in a while: seen twice",
-   "note": "Second time on 30 Dec: after 25 minutes of fast city driving, on v1.0.0 with both ray tracing fixes. The driver gave the same two messages as in run CB2 on 29 Dec (u6). The card was not full either time.\nSo neither ray tracing fix cures it, nor does the loop guard.\nNext: the fast drive runs again with 11 laps, which shows how often it comes. Then larp-more-better #1256, which breaks up long compute runs on NVIDIA under Wine.\nAlso a clue: NVIDIA #1652 describes a compute shader compiled wrongly by drivers from 615 on.",
+   "note": "Second time on 30 Dec: after 25 minutes of fast city driving, on v1.0.0 with both ray tracing fixes. The driver gave the same two messages as in run CB2 on 29 Dec (u6). The card was not full either time.\nSo neither ray tracing fix cures it, nor does the loop guard.\nNext: the fast drive runs again with 10 laps, which shows how often it comes.\nThe build also counts the longest such run, so we see whether this can be our cause at all.\nAlso a clue: NVIDIA #1652 describes a compute shader compiled wrongly by drivers from 615 on.",
    "why": "Seen twice, on the old build and on v1.0.0. A hang ends the game.",
    "links": [
     "https://github.com/NVIDIA/open-gpu-kernel-modules/issues/1652",
@@ -255,9 +255,10 @@
    "helps": "stability",
    "updated": "2026-12-30",
    "title": "Crash fix: keep ray tracing data whole when it gets updated, after dekrom",
-   "note": "Offering it to Tequila is on the card for our offers.",
+   "note": "Offered to Tequila as #471.",
    "why": "Built already. Without it, others lost the card in 8 of 8 runs on an RTX 4070.",
    "links": [
+    "https://github.com/recompdev/tequila/pull/471",
     "https://git.gtahub.st/gamingwithhomie69/larpcity/pulls/4021",
     "https://git.gtahub.st/Lumice/warp"
    ]
@@ -276,19 +277,20 @@
    ]
   },
   "lost-memory": {
-   "col": "backlog",
+   "col": "waiting",
    "kind": "issue",
-   "pri": 2,
-   "order": 2,
-   "gain": 1,
-   "effort": 2,
-   "sure": 2,
+   "pri": 1,
+   "order": 1,
+   "gain": 3,
+   "effort": 1,
+   "sure": 3,
    "helps": "fps",
    "updated": "2026-12-30",
-   "title": "600 MiB of card memory disappear on the test route",
-   "note": "Found on 30 Dec in old logs of three runs. The game's own count doesn't show it, but NVIDIA counts it for Tequila.\nThe system then gives the game less: from 7,200 down to about 6,680 MiB.\nThe test route jumps between far places, which may be the cause.\nNot the shader programs. A guess: memory the driver keeps for the game's command lists.\nNext: see what the long test shows, then one short test.",
-   "why": "600 MiB, but only on the test route, not in BadmanMassive's session.",
-   "links": []
+   "title": "Frame rate falls over an hour: card memory builds up (cause found)",
+   "note": "BadmanMassive's session on 30 Dec: at Jason's 29.5 fps at the start, 17.6 an hour later, and back at about 30 after a restart.\nCause found the same night: the game's command lists each keep as much card memory as the longest one they ever held. vkd3d-proton never gives it back.\nA switch that replaces that memory after 100 uses: the limit on the card rose from 6,805 to 7,023 MiB within two minutes and stayed there. Switched off, it fell again.\nFps in the same drive: 27.8 without, 28.5 with it.\nNot known yet: whether it holds for an hour, and how much of the 950 MiB in BadmanMassive's play it brings back.",
+   "why": "17.6 fps after an hour, about 30 after a restart, at the same spot.",
+   "links": [],
+   "waits": "Another test"
   },
   "memory-gate": {
    "col": "waiting",
@@ -301,7 +303,7 @@
    "helps": "fps",
    "updated": "2026-12-30",
    "title": "Texture balance: what stays on the card, measured properly",
-   "note": "Textures off the card cost speed: Jason's place went from 21 fps at 6,000 MiB to 28 to 30 at 7,200. The limit of 7,200 passed the long test.\nThe fast city drive on 30 Dec recreated the stutter. It is a wait for textures that don't come in time, which has its own card now.\nIf the shorter wait isn't enough, the queue itself is next: which texture comes first.",
+   "note": "Textures off the card cost speed: Jason's place went from 21 fps at 6,000 MiB to 28 to 30 at 7,200. The limit of 7,200 passed the long test.\nThe fast city drive on 30 Dec recreated the stutter. It is a wait for textures that don't come in time, which has its own card now.\nThe lost memory comes first: with it back, more textures fit without any choosing.",
    "why": "The smarter gate: choose by size, last use and what is on the screen.",
    "links": [
     "https://git.gtahub.st/TrustNo1/Darner/pulls/1331",
@@ -309,7 +311,7 @@
     "https://github.com/recompdev/tequila/issues/457",
     "https://github.com/recompdev/tequila/pull/449"
    ],
-   "waits": "The test with the shorter wait for textures"
+   "waits": "The lost memory: up to 800 MiB would change what this has to do"
   },
   "method": {
    "col": "backlog",
@@ -362,9 +364,11 @@
    "order": 0,
    "updated": "2026-12-30",
    "title": "Offer our newest fixes to Tequila",
-   "note": "Can go out now: the long test passed on 30 Dec.\nTo offer: the memory fix, and dekrom's ray tracing fix that we ported.\nAlready offered: the loop guard, as #465.",
+   "note": "Offered on 30 Dec: the ray tracing crash fix after dekrom, as #471. It passes its tests on Tequila's newest code. Before that the loop guard, as #465.\nLeft to offer: the memory fix.",
    "why": "",
-   "links": []
+   "links": [
+    "https://github.com/recompdev/tequila/pull/471"
+   ]
   },
   "one-buffer": {
    "col": "backlog",
@@ -390,13 +394,14 @@
    "order": 0,
    "updated": "2026-12-30",
    "title": "Our four Tequila pull requests",
-   "note": "30 Dec: these four pull requests of ours are in Tequila v1.0.0: #328 (keep the shader store under Wine), #332 (two loading crashes, ported with credit), #334 (vehicle search crash) and #368 (2 MiB buffer heaps). So is FarelX's #161, the memory saver we use.\nTwo newer ones are open there: #450 (ray tracing room, by Avngr001) and #465 (loop guard, by trustno1-coder).\nNext to offer is on the card for our offers.",
+   "note": "30 Dec: these four pull requests of ours are in Tequila v1.0.0: #328 (keep the shader store under Wine), #332 (two loading crashes, ported with credit), #334 (vehicle search crash) and #368 (2 MiB buffer heaps). So is FarelX's #161, the memory saver we use.\nThree newer ones are open there: #450 (ray tracing room, by Avngr001), #465 (loop guard, by trustno1-coder) and #471 (ray tracing data kept whole, by dekrom and lysergia25).\nNext to offer is on the card for our offers.",
    "why": "",
    "links": [
     "https://github.com/recompdev/tequila/pull/328",
     "https://github.com/recompdev/tequila/pull/332",
     "https://github.com/recompdev/tequila/pull/334",
-    "https://github.com/recompdev/tequila/pull/368"
+    "https://github.com/recompdev/tequila/pull/368",
+    "https://github.com/recompdev/tequila/pull/471"
    ]
   },
   "rain": {
@@ -480,14 +485,18 @@
    "order": 0,
    "gain": 3,
    "effort": 1,
-   "sure": 2,
+   "sure": 3,
    "helps": "smooth",
    "updated": "2026-12-30",
-   "title": "Stutter on fast drives: the game waits for textures in vain",
-   "note": "Found on 30 Dec in the fast city drive. Two of 11 laps fell to 17 and 19 fps, with and without police. Each slow frame waits four or five times 50 ms for a texture, then goes on without it.\nThe same pattern as in BadmanMassive's session.\nWritten: a switch for the wait. Next test: 50 against 8 ms.\nThe risk: a map tile or a texture that stays blurred. The test takes pictures.",
-   "why": "347 of 360 long waits gained nothing. A small change, and it is written.",
-   "links": [],
-   "waits": "The build with a shorter wait, then 11 fast laps"
+   "look": "2027-01-03",
+   "title": "Stutter on fast drives: thousands of textures wait in line",
+   "note": "Turning off v1.0.0's \"turn smoothing\" ends the long freezes in fast driving. 9 laps on 30 Dec: 45 frames over 100 ms with it, 1 without. The average fps stays the same.\nWith it, up to 5,660 textures wait in line; without it, 15.\nOur numbers are on ardu01's #449 and their change is in our next build.\nBadmanMassive's two sessions with it off: no freeze from textures in over two hours.\nLeft: Tequila takes #449 in.",
+   "why": "One setting, already in. Freezes 45 to 1.",
+   "links": [
+    "https://github.com/recompdev/tequila/issues/415",
+    "https://github.com/recompdev/tequila/pull/449"
+   ],
+   "waits": "Tequila to take in #449"
   },
   "upload-limits": {
    "col": "done",
@@ -500,8 +509,8 @@
    "helps": "smooth",
    "updated": "2026-12-30",
    "title": "Faster loading: lift the upload limits, more cache in RAM",
-   "note": "Tested on 30 Dec in the fast city drive: neither helped. Without the limits 25 to 27 fps, with the bigger cache 19 to 26, unchanged 28 to 30. One run, two passes each.\nBoth stay as they are.",
-   "why": "No gain on the fast drive.",
+   "note": "I had compared the average fps only. See the card about the stutter on fast drives.\nThe bigger cache in RAM didn't help: 19 to 26 fps.",
+   "why": "Continued on the card about fast drives.",
    "links": [
     "https://github.com/recompdev/tequila/issues/457",
     "https://github.com/recompdev/tequila/pull/449"
@@ -904,6 +913,13 @@
    "why": "Stops a clean-up program from looping almost for ever when there is nothing to clean. After Darner's trustno1-coder.",
    "updated": "2026-12-30"
   },
+  "tequila-471": {
+   "proj": "tequila",
+   "num": 471,
+   "use": "ours",
+   "why": "Keeps ray tracing data whole when it gets updated, on NVIDIA under Linux. The finding is dekrom's and lysergia25's; we wrote it for the new renderer.",
+   "updated": "2026-12-30"
+  },
   "vkc-429": {
    "proj": "vkc",
    "num": 429,
@@ -1186,23 +1202,27 @@
    "log": [
     {
      "at": "2026-12-30",
-     "text": "The fast city drive recreates the stutter: the game waits up to 50 ms for a texture, four or five times a frame, and 347 of 360 such waits gained nothing. A switch for it is written. No other setting helped. In the last lap the card hung, for the second time in all."
+     "text": "Part of the light stalls is our own setting: the cap on shaders switched off Tequila's early loading. Old logs show it. A comparison comes after the memory drive."
     },
     {
      "at": "2026-12-30",
-     "text": "A public copy of this board is on GitHub, under BadmanMassive. It gets updated in the loop. Others can take the tool for their own project."
+     "text": "The new build passed its 288 checks. Found on the way: Tequila can't measure how busy its threads are on Linux, so a figure in its log is always 0. Small fix planned."
     },
     {
      "at": "2026-12-30",
-     "text": "The Architecture tab now ranks every open idea by gain, certainty and effort, and the backlog follows it. Smaller ray tracing data moved up, two of Darner's memory fixes are new cards."
+     "text": "BadmanMassive felt light stalls. Found 139 in the log: the card waits for the processor, often for a shader from disk. New card, third in line after the hang and the lost memory."
     },
     {
      "at": "2026-12-30",
-     "text": "Found in old logs: about 600 MiB of card memory disappear in the first ten minutes of every run. The limit shrinks with it. Now the first card in the backlog."
+     "text": "BadmanMassive's second session: 29 fps on average over 46 minutes, one bad stretch of two and a half minutes, no hang. Our numbers for turn smoothing are on #449."
     },
     {
      "at": "2026-12-30",
-     "text": "First switchable test: textures off the card do cost speed. Jason's place goes from 21 fps at 6,000 MiB to 28 to 30 at 7,200, with nothing else changed."
+     "text": "The frame rate falls over an hour of play because card memory builds up: 29.5 fps at Jason's at the start, 17.6 after an hour, about 30 again after a restart. Finding that memory comes right after the hang."
+    },
+    {
+     "at": "2026-12-30",
+     "text": "dd-drs tested our loop guard (#465) on Windows for over an hour: no hang."
     }
    ]
   },
@@ -1464,28 +1484,6 @@
   "plan": {
    "blocks": [
     {
-     "id": "pr1",
-     "title": "One button instead of the menu",
-     "card": "method",
-     "state": "done",
-     "day": "2026-12-30",
-     "ask": "",
-     "then": "",
-     "stop": "",
-     "note": ""
-    },
-    {
-     "id": "gb",
-     "title": "Endless-loop guard: check and build",
-     "card": "endless-loop",
-     "state": "done",
-     "day": "2026-12-30",
-     "ask": "",
-     "then": "",
-     "stop": "",
-     "note": ""
-    },
-    {
      "id": "vf1",
      "title": "First start of Tequila v1.0.0 (failed)",
      "card": "jason-slow",
@@ -1662,6 +1660,17 @@
      "note": "It stutters: two of 11 laps fell to 17 and 19 fps. No setting helped. In the last lap the card hung."
     },
     {
+     "id": "ts1",
+     "title": "Fast city drive, turn smoothing on against off, 9 laps",
+     "card": "texture-wait",
+     "state": "done",
+     "day": "2026-12-30",
+     "ask": "Does turning Tequila's turn smoothing off end the stutter in fast driving?",
+     "then": "",
+     "stop": "At a hang.",
+     "note": ""
+    },
+    {
      "id": "bh",
      "title": "Build with a shorter wait for textures",
      "card": "texture-wait",
@@ -1673,21 +1682,48 @@
      "note": "No game runs meanwhile"
     },
     {
-     "id": "fd2",
-     "title": "Fast city drive, long against short wait for textures, 11 laps",
-     "card": "texture-wait",
-     "state": "planned",
+     "id": "lu1",
+     "title": "Fast city drive: does the lost card memory come back? 10 laps",
+     "card": "lost-memory",
+     "state": "done",
      "day": "2026-12-30",
-     "ask": "Do the 200 ms stops go away if a draw waits 8 ms for a texture in place of 50? And does the card hang again?",
-     "then": "They go: it goes into our build and is offered to Tequila. They stay: the queue of textures itself is next. A hang: that comes before all fps work.",
+     "ask": "Does the card's limit rise again when the memory of command lists is replaced after 100 uses?",
+     "then": "It rises: that memory is what a long session loses, the switch goes on in our build after an hour's test, and Tequila gets it. It does not: next suspect is what the driver keeps for textures and heaps that come and go.",
      "stop": "A hang",
-     "note": "347 of 360 long waits ran to the limit and gained nothing"
+     "note": "Replaces the drive with 8 ms against 50 ms of waiting: with turn smoothing off hardly a draw waits any more"
+    },
+    {
+     "id": "lk3",
+     "title": "Hour-long test of the build with both fixes",
+     "card": "lost-memory",
+     "state": "tentative",
+     "day": "2026-12-31",
+     "ask": "Does the card keep its memory for an hour, without a hang?",
+     "then": "",
+     "stop": "A hang",
+     "note": ""
     }
    ]
   },
   "news": {
    "checked": "2026-12-30",
    "items": [
+    {
+     "at": "2026-12-30",
+     "proj": "Tequila",
+     "title": "A large change for busy scenes: soranerai's #468",
+     "text": "It keeps the card supplied with work, moves file reads out of the way and steadies the indirect light. The author has no before and after numbers yet. The race it fixes, where the card could read zeroes, is in its own new shortcut and not in v1.0.0.",
+     "us": "Worth a test once somebody has numbers. Not a cure for our hang.",
+     "url": "https://github.com/recompdev/tequila/pull/468"
+    },
+    {
+     "at": "2026-12-30",
+     "proj": "Tequila",
+     "title": "The stutter in fast driving has a cause, and one setting ends it",
+     "text": "On v1.0.0 fast driving stutters badly for several people. rkluis found that LARP_PC_TURN_SMOOTH=0 ends it: over 3,500 textures were waiting to load with the default. ardu01 measured the same on Windows and offers to make that the default. A moderator says 1.0.1 has the fix.",
+     "us": "It is the stutter BadmanMassive has, and our own log agrees.",
+     "url": "https://github.com/recompdev/tequila/issues/415"
+    },
     {
      "at": "2026-12-30",
      "proj": "NVIDIA driver",
