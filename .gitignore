@@ -1,0 +1,3 @@
+data/board.before-*.json
+__pycache__/
+*.tmp

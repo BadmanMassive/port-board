@@ -1,0 +1,1753 @@
+{
+ "config": {
+  "title": "GTA VI Linux board",
+  "about": "What we test to run GTA VI well on Linux with an 8 GB graphics card, what came of it, and what comes next.",
+  "owner": "BadmanMassive",
+  "owner_url": "https://github.com/BadmanMassive",
+  "tool_url": "https://github.com/BadmanMassive/port-board",
+  "footer": "An unofficial fan project. Not connected to Rockstar Games or Take-Two. No game files here. Most numbers are single runs on one PC with an RTX 3070.",
+  "edit": false,
+  "projects": {
+   "tequila": [
+    "Tequila",
+    "https://github.com/recompdev/tequila/pull/"
+   ],
+   "nvidia": [
+    "NVIDIA driver",
+    "https://github.com/NVIDIA/open-gpu-kernel-modules/pull/"
+   ],
+   "vkd3d": [
+    "vkd3d-proton",
+    "https://github.com/HansKristian-Work/vkd3d-proton/pull/"
+   ],
+   "proton": [
+    "Proton",
+    "https://github.com/ValveSoftware/Proton/pull/"
+   ],
+   "ge": [
+    "GE-Proton",
+    "https://github.com/GloriousEggroll/proton-ge-custom/pull/"
+   ],
+   "cachy": [
+    "CachyOS Proton",
+    "https://github.com/CachyOS/proton-cachyos/pull/"
+   ],
+   "nvapi": [
+    "dxvk-nvapi",
+    "https://github.com/jp7677/dxvk-nvapi/pull/"
+   ],
+   "vkc": [
+    "Vodka Continued",
+    "https://git.gtahub.st/ClemEsBot1/vodka-continued/pulls/"
+   ],
+   "darner": [
+    "Darner",
+    "https://git.gtahub.st/TrustNo1/Darner/pulls/"
+   ],
+   "lmb": [
+    "larp-more-better",
+    "https://github.com/larp-more-better/larp-more-better/pull/"
+   ],
+   "cointosser": [
+    "CoinTosser",
+    "https://git.gtahub.st/skodar/CoinTosser/pulls/"
+   ]
+  },
+  "tabs": [
+   "board",
+   "calendar",
+   "news",
+   "builds",
+   "prs",
+   "architecture",
+   "loop"
+  ]
+ },
+ "saved": "2026-12-30T18:40:12Z",
+ "cards": {
+  "buffer-holes": {
+   "col": "backlog",
+   "kind": "fix",
+   "pri": 2,
+   "order": 1,
+   "gain": 3,
+   "effort": 3,
+   "sure": 1,
+   "helps": "fps",
+   "updated": "2026-12-30",
+   "title": "Half-empty buffer blocks on the card",
+   "note": "460 to 570 MiB of the card held nothing on the second terminal visit, measured before the ray tracing fix.\nFirst: read from today's logs how much it is now. That costs no test time. The fix itself is a big change.",
+   "why": "460 to 570 MiB held nothing, measured before the ray tracing fix.",
+   "links": []
+  },
+  "chase-test": {
+   "col": "done",
+   "kind": "test",
+   "pri": 1,
+   "order": 1,
+   "updated": "2026-12-29",
+   "title": "Test build: police chase at the airport",
+   "note": "Done 29 Dec. Yes, the slow stretch now happens without BadmanMassive, but the police are not the cause.\nAfter an 8-minute drive, arriving at the terminal ran at 17 to 25 fps for four minutes, with 5,318 refused mappings and up to 4,611 MiB in normal RAM (about 3,800 before).\nOne run so far. The new scene repeats the arrival, then looks at lamps at night, and has the police last.",
+   "why": "",
+   "links": []
+  },
+  "cr1": {
+   "col": "done",
+   "kind": "test",
+   "pri": 1,
+   "order": 2,
+   "gain": 2,
+   "effort": 1,
+   "sure": 3,
+   "helps": "fps",
+   "updated": "2026-12-30",
+   "title": "Long test of v100e at 7,200, 55 minutes",
+   "note": "Passed on 30 Dec: 55 minutes, no hang, no driver errors. The crowded terminal still ran at 30 at the end, and Jason's place at 27 to 29.",
+   "why": "More room on the card for textures.",
+   "links": []
+  },
+  "dlss5": {
+   "col": "waiting",
+   "kind": "feature",
+   "pri": 3,
+   "order": 10,
+   "gain": 1,
+   "effort": 3,
+   "sure": 1,
+   "helps": "picture",
+   "updated": "2026-12-30",
+   "title": "DLSS 5",
+   "note": "Measure its card memory first.",
+   "why": "Needs card memory that we don't have to spare.",
+   "links": [],
+   "waits": "City driving that holds 30 fps first"
+  },
+  "driver-62085": {
+   "col": "leads",
+   "kind": "fix",
+   "pri": 3,
+   "order": 2,
+   "gain": 1,
+   "effort": 3,
+   "sure": 1,
+   "helps": "stability",
+   "updated": "2026-12-30",
+   "title": "Move to driver 620.85.02 on purpose",
+   "note": "No reason to move while the current driver runs without errors.\nSomeone with an RTX 5070 Ti runs brunofgmag's driver patch, which we use too (NVIDIA #1542), on 620.85.02, so moving would not cost us that patch. There are also reports of new hangs.",
+   "why": "No gain known for our card yet.",
+   "links": [
+    "https://github.com/NVIDIA/open-gpu-kernel-modules/pull/1542"
+   ]
+  },
+  "driver-errors": {
+   "col": "done",
+   "kind": "issue",
+   "pri": 2,
+   "order": 0,
+   "updated": "2026-12-30",
+   "title": "Driver errors and stutters when the card is nearly full",
+   "note": "None at all in the 55-minute test on 30 Dec, with the ray tracing fix and a limit of 7,200. Earlier long sessions had up to 4,050.",
+   "why": "",
+   "links": [
+    "https://github.com/recompdev/tequila/pull/368"
+   ]
+  },
+  "endless-loop": {
+   "col": "done",
+   "kind": "fix",
+   "pri": 1,
+   "order": 1,
+   "updated": "2026-12-30",
+   "title": "Water hang: guard the endless loop, after Darner",
+   "note": "30 Dec: 16 water runs of 16 without a hang. Offered to Tequila as #465, with trustno1-coder as the author.\nIt isn't proof: without any fix, 16 clean runs happen about one time in five. The guard stays in, because the loop has no other protection.\nIf the hang comes back, this card opens again.",
+   "why": "",
+   "links": [
+    "https://github.com/recompdev/tequila/pull/465",
+    "https://git.gtahub.st/TrustNo1/Darner/commit/210767a8"
+   ]
+  },
+  "framegen": {
+   "col": "waiting",
+   "kind": "feature",
+   "pri": 3,
+   "order": 9,
+   "gain": 3,
+   "effort": 2,
+   "sure": 1,
+   "helps": "smooth",
+   "updated": "2026-12-30",
+   "title": "Frame generation",
+   "note": "Measure its card memory first.\nTequila #304, which evens out the FSR frame spacing, is part of v1.0.0, so it comes with that build.",
+   "why": "Looks like 60, but needs card memory and smeared car shadows before.",
+   "links": [
+    "https://github.com/recompdev/tequila/pull/304"
+   ],
+   "waits": "City driving that holds 30 fps first"
+  },
+  "hang": {
+   "col": "leads",
+   "kind": "issue",
+   "pri": 1,
+   "order": 1,
+   "gain": 3,
+   "effort": 3,
+   "sure": 1,
+   "helps": "stability",
+   "updated": "2026-12-30",
+   "title": "The card hung once on the way north from the airport",
+   "note": "Run CB2, 281 seconds in, with only 5,588 MiB in use, so the card was not full. Once in about 25 runs. If it returns, it comes before fps work.\nClues: NVIDIA #1652 describes a compute shader compiled wrongly by drivers from 615 on. larp-more-better #1256 (new find) breaks up long compute runs on NVIDIA under Wine, which can lose the card.",
+   "why": "Seen once in about 25 runs, and never again so far.",
+   "links": [
+    "https://github.com/NVIDIA/open-gpu-kernel-modules/issues/1652",
+    "https://github.com/larp-more-better/larp-more-better/pull/1256"
+   ]
+  },
+  "idle-pictures": {
+   "col": "backlog",
+   "kind": "fix",
+   "pri": 1,
+   "order": 1,
+   "gain": 2,
+   "effort": 1,
+   "sure": 1,
+   "helps": "fps",
+   "updated": "2026-12-30",
+   "title": "Free the card from unused pictures that were pinned",
+   "note": "Darner's change (#1331) isn't needed as it is: Tequila has its own way.\nWhat may be wrong there: a picture that comes back twice, or once too soon, stays on the card for good.\nWritten: a count of what they hold in the log, and a switch (cold_pin). First test: the fast city drive, 30 Dec.",
+   "why": "Tequila already drops unused pictures, but pins those that come back for good: 72 of them in BadmanMassive's session. The switch is written; how much they hold isn't known yet.",
+   "links": [
+    "https://git.gtahub.st/TrustNo1/Darner/pulls/1331"
+   ]
+  },
+  "jason-north": {
+   "col": "done",
+   "kind": "issue",
+   "pri": 1,
+   "order": 2,
+   "updated": "2026-12-30",
+   "title": "Jason's: 21 to 30 fps, depending on how many textures are on the card",
+   "note": "It depends on how many textures fit on the card, so it goes on under \"Texture balance\". Long test on 30 Dec: 27 to 29 fps at 7,200.",
+   "why": "",
+   "links": []
+  },
+  "jason-slow": {
+   "col": "done",
+   "kind": "issue",
+   "pri": 1,
+   "order": 0,
+   "updated": "2026-12-30",
+   "title": "Slow terminal: solved",
+   "note": "30 Dec: the crowded terminal holds 29.9 fps on the first and the second visit, the worst stop 29.8. Before: 25.7 on the second visit, the worst stop 21.8.\nCause: at the Series S settings the game has too little room for ray tracing data and rebuilt up to 250 pieces of it every frame. The fix is Avngr001's, from Darner.\nNo driver errors in 37 minutes. The long test has to confirm it.\nOffered to Tequila as #450.",
+   "why": "",
+   "links": [
+    "https://github.com/recompdev/tequila/pull/450",
+    "https://git.gtahub.st/TrustNo1/Darner/pulls/1392"
+   ]
+  },
+  "keep-whole": {
+   "col": "done",
+   "kind": "fix",
+   "pri": 1,
+   "order": 1,
+   "gain": 2,
+   "effort": 1,
+   "sure": 2,
+   "helps": "stability",
+   "updated": "2026-12-30",
+   "title": "Crash fix: keep ray tracing data whole when it gets updated, after dekrom",
+   "note": "Offering it to Tequila is on the card for our offers.",
+   "why": "Built already. Without it, others lost the card in 8 of 8 runs on an RTX 4070.",
+   "links": [
+    "https://git.gtahub.st/gamingwithhomie69/larpcity/pulls/4021",
+    "https://git.gtahub.st/Lumice/warp"
+   ]
+  },
+  "lg10": {
+   "col": "done",
+   "kind": "test",
+   "pri": 1,
+   "order": 0,
+   "updated": "2026-12-29",
+   "title": "55 minutes at the 6,800 limit on plain Proton (LG10)",
+   "note": "Finished 29 Dec. 30 fps nearly everywhere, 28.8 at Jason's at the end, 11 driver failures (34 log lines), 9 stutters over 100 ms.\nResult posted on #292.",
+   "why": "",
+   "links": [
+    "https://github.com/recompdev/tequila/pull/292"
+   ]
+  },
+  "lost-memory": {
+   "col": "backlog",
+   "kind": "issue",
+   "pri": 2,
+   "order": 2,
+   "gain": 1,
+   "effort": 2,
+   "sure": 2,
+   "helps": "fps",
+   "updated": "2026-12-30",
+   "title": "600 MiB of card memory disappear on the test route",
+   "note": "Found on 30 Dec in old logs of three runs. The game's own count doesn't show it, but NVIDIA counts it for Tequila.\nThe system then gives the game less: from 7,200 down to about 6,680 MiB.\nThe test route jumps between far places, which may be the cause.\nNot the shader programs. A guess: memory the driver keeps for the game's command lists.\nNext: see what the long test shows, then one short test.",
+   "why": "600 MiB, but only on the test route, not in BadmanMassive's session.",
+   "links": []
+  },
+  "memory-gate": {
+   "col": "doing",
+   "kind": "fix",
+   "pri": 1,
+   "order": 2,
+   "gain": 3,
+   "effort": 3,
+   "sure": 2,
+   "helps": "fps",
+   "updated": "2026-12-30",
+   "title": "Texture balance: what stays on the card, measured properly",
+   "note": "Textures off the card cost speed: Jason's place went from 21 fps at 6,000 MiB to 28 to 30 at 7,200. The limit of 7,200 passed the long test.\nStill open: BadmanMassive's slow city driving. The drive tested so far goes only 32 km/h on average, so a fast one comes next, with the police and three settings.",
+   "why": "The smarter gate: choose by size, last use and what is on the screen.",
+   "links": [
+    "https://git.gtahub.st/TrustNo1/Darner/pulls/1331",
+    "https://git.gtahub.st/TrustNo1/Darner/issues/1342",
+    "https://github.com/recompdev/tequila/issues/457",
+    "https://github.com/recompdev/tequila/pull/449"
+   ]
+  },
+  "method": {
+   "col": "backlog",
+   "kind": "upstream",
+   "pri": 1,
+   "order": 5,
+   "updated": "2026-12-30",
+   "title": "A tester inside Tequila: one button, one result everyone can compare",
+   "note": "BadmanMassive, 30 Dec: testing by switching inside a running game helps us through the backlog, and can become a tool for others.\nHere now: a script writes a test that compares many settings in one start of the game, back and forth, and says whether a difference is real. The first one, four memory limits at two places, runs today.\nTequila's test scenes can already change every menu setting while the game runs. Many hidden switches are only read at the start: each one we need becomes switchable first.\nThen: offer it to Tequila as part of the Tester page. The player presses one button, reads the result and sends it. Nothing goes out by itself.\nWe build on dd-drs' #341, napfkuchen1's drive and Marc Mas' VIrage, with credit.",
+   "why": "",
+   "links": [
+    "https://github.com/recompdev/tequila/pull/341",
+    "https://github.com/recompdev/tequila/issues/264"
+   ]
+  },
+  "need-check": {
+   "col": "backlog",
+   "kind": "test",
+   "pri": 2,
+   "order": 3,
+   "updated": "2026-12-30",
+   "title": "Which of our own changes are still needed?",
+   "note": "Changed on 30 Dec: no 37-minute run for this. Long tests are for proposed builds only.\nInstead: switch our changes off one at a time in a running game, and keep those that give something.",
+   "why": "",
+   "links": []
+  },
+  "nvidia-patches": {
+   "col": "done",
+   "kind": "fix",
+   "pri": 3,
+   "order": 1,
+   "gain": 1,
+   "effort": 3,
+   "sure": 1,
+   "helps": "stability",
+   "updated": "2026-12-30",
+   "title": "NVIDIA driver patches #1705, #1706 and #1532",
+   "note": "Not needed: no driver errors in the 55-minute test with the ray tracing fix.\nIf they come back: #1705 and #1706 went from 134 errors to 0 on an RTX 4080.",
+   "why": "Nothing left for them to fix if the long test stays clean.",
+   "links": [
+    "https://github.com/NVIDIA/open-gpu-kernel-modules/pull/1705",
+    "https://github.com/NVIDIA/open-gpu-kernel-modules/pull/1706",
+    "https://github.com/NVIDIA/open-gpu-kernel-modules/pull/1532"
+   ]
+  },
+  "offers": {
+   "col": "backlog",
+   "kind": "upstream",
+   "pri": 1,
+   "order": 0,
+   "updated": "2026-12-30",
+   "title": "Offer our newest fixes to Tequila",
+   "note": "Can go out now: the long test passed on 30 Dec.\nTo offer: the memory fix, and dekrom's ray tracing fix that we ported.\nAlready offered: the loop guard, as #465.",
+   "why": "",
+   "links": []
+  },
+  "one-buffer": {
+   "col": "backlog",
+   "kind": "fix",
+   "pri": 2,
+   "order": 0,
+   "gain": 2,
+   "effort": 2,
+   "sure": 1,
+   "helps": "fps",
+   "updated": "2026-12-30",
+   "title": "One work buffer for ray tracing builds in place of six, after Darner",
+   "note": "By Avngr001, about 170 lines, merged in Darner. Saved 160 MiB in an apartment on an RX 6600.\nTequila has its own version of these buffers. First look up how large they get on our card.",
+   "why": "Up to 160 MiB on an RX 6600. How much it is here has to be looked up first.",
+   "links": [
+    "https://git.gtahub.st/TrustNo1/Darner/pulls/1399"
+   ]
+  },
+  "our-prs": {
+   "col": "done",
+   "kind": "upstream",
+   "pri": 1,
+   "order": 0,
+   "updated": "2026-12-30",
+   "title": "Our four Tequila pull requests",
+   "note": "30 Dec: these four pull requests of ours are in Tequila v1.0.0: #328 (keep the shader store under Wine), #332 (two loading crashes, ported with credit), #334 (vehicle search crash) and #368 (2 MiB buffer heaps). So is FarelX's #161, the memory saver we use.\nTwo newer ones are open there: #450 (ray tracing room, by Avngr001) and #465 (loop guard, by trustno1-coder).\nNext to offer is on the card for our offers.",
+   "why": "",
+   "links": [
+    "https://github.com/recompdev/tequila/pull/328",
+    "https://github.com/recompdev/tequila/pull/332",
+    "https://github.com/recompdev/tequila/pull/334",
+    "https://github.com/recompdev/tequila/pull/368"
+   ]
+  },
+  "rain": {
+   "col": "leads",
+   "kind": "issue",
+   "pri": 2,
+   "order": 5,
+   "gain": 2,
+   "effort": 2,
+   "sure": 1,
+   "helps": "picture",
+   "updated": "2026-12-30",
+   "title": "Rain can't be seen",
+   "note": "The game's log says drizzle, and Tequila's rain fix is on.\nA lead: in Warp, drops were thinner than a pixel at the lower resolution and came apart. They now draw them thicker. That is our guess only; it would not explain missing puddles.\nNext: read Warp's change, then compare heavy rain with the upscaler on and off.",
+   "why": "It isn't certain that anything is wrong.",
+   "links": [
+    "https://git.gtahub.st/Lumice/warp",
+    "https://github.com/recompdev/tequila/issues/5"
+   ]
+  },
+  "ram-shelf": {
+   "col": "leads",
+   "kind": "fix",
+   "pri": 3,
+   "order": 1,
+   "gain": 1,
+   "effort": 3,
+   "sure": 2,
+   "helps": "smooth",
+   "updated": "2026-12-30",
+   "title": "Keep textures that left the card in normal RAM, after Darner",
+   "note": "By hungryshark, merged in Darner, about 2,000 lines, uses about 4 GB of RAM. We have about 16 GB free while playing.",
+   "why": "About 3 % more fps and 70 % fewer reads on an RTX 3060 Ti. A big change.",
+   "links": [
+    "https://git.gtahub.st/TrustNo1/Darner/pulls/1250"
+   ]
+  },
+  "small-rays": {
+   "col": "backlog",
+   "kind": "fix",
+   "pri": 1,
+   "order": 3,
+   "gain": 3,
+   "effort": 3,
+   "sure": 2,
+   "helps": "fps",
+   "updated": "2026-12-30",
+   "title": "Smaller ray tracing data, after Darner",
+   "note": "Moved up on 30 Dec.\nAvngr001's #1391 halves this data on an RX 6600. Here it holds 640 to 810 MiB. It adds about 960 lines, so it is a big change.\nIt must work together with the crash fix that keeps some of this data whole.",
+   "why": "Halved this data on an RX 6600. Here it holds 640 to 810 MiB. 400 MiB more room gave about 2 to 4 fps at Jason's place.",
+   "links": [
+    "https://git.gtahub.st/TrustNo1/Darner/pulls/1391",
+    "https://git.gtahub.st/TrustNo1/Darner/pulls/1399"
+   ]
+  },
+  "terminal-shadows": {
+   "col": "backlog",
+   "kind": "issue",
+   "pri": 1,
+   "order": 2,
+   "gain": 3,
+   "effort": 3,
+   "sure": 2,
+   "helps": "picture",
+   "updated": "2026-12-30",
+   "look": "2026-12-30",
+   "title": "Lamps flash on and off: the light they throw, not the lamps",
+   "note": "30 Dec, BadmanMassive with the new build v100c, standing still in the port tunnel, in daylight: six pictures in 3 seconds. The lamps stay lit, but the light they throw on road and walls goes fully on and off, pair by pair.\nA full graphics card is not needed: about 1 GB was free and the game ran at 29.9 fps. Night isn't needed either.\nNext: put the test game in that tunnel, confirm the flashing, then switch things off one at a time until it stops. Short runs.\nFirst suspects: lamp shadows and what the renderer clears or keeps between frames. Nothing is proven yet.",
+   "why": "Very visible, but the cause isn't known yet.",
+   "links": [
+    "https://git.gtahub.st/ClemEsBot1/vodka-continued/pulls/754",
+    "https://git.gtahub.st/ClemEsBot1/vodka-continued/issues/631",
+    "https://github.com/recompdev/tequila/issues/249",
+    "https://git.gtahub.st/TrustNo1/Darner/issues/1297"
+   ]
+  },
+  "upload-limits": {
+   "col": "backlog",
+   "kind": "test",
+   "pri": 1,
+   "order": 0,
+   "gain": 2,
+   "effort": 1,
+   "sure": 1,
+   "helps": "smooth",
+   "updated": "2026-12-30",
+   "title": "Faster loading: lift the upload limits, more cache in RAM",
+   "note": "Switches for both are written and can be changed while the game runs.\nFirst test: the fast city drive, 30 Dec.",
+   "why": "Two settings, no build. Others report no more frames over 100 ms.",
+   "links": [
+    "https://github.com/recompdev/tequila/issues/457",
+    "https://github.com/recompdev/tequila/pull/449"
+   ]
+  },
+  "version-lock": {
+   "col": "done",
+   "kind": "fix",
+   "pri": 2,
+   "order": 3,
+   "updated": "2026-12-29",
+   "title": "Driver, kernel and Proton can't change unnoticed",
+   "note": "Driver and kernel packages are held. Every run records its versions and stops if they changed.",
+   "why": "",
+   "links": []
+  },
+  "vkc-ports": {
+   "col": "leads",
+   "kind": "fix",
+   "pri": 3,
+   "order": 4,
+   "updated": "2026-12-29",
+   "title": "Fixes to look at from Vodka Continued and LarpCity",
+   "note": "Vodka Continued #739, #429, #788, #802, #884, #885, #904, #905. LarpCity guards ce219ef2 and 3a4cf54b. Port with credit, after checking Tequila has nothing for the same problem.",
+   "why": "",
+   "links": []
+  }
+ },
+ "combos": {
+  "u3-5800": {
+   "status": "reference",
+   "minutes": 55,
+   "fps": 29.2,
+   "card": 6982,
+   "errors": 1566,
+   "worst": 322,
+   "hitches": 17,
+   "order": 7,
+   "updated": "2026-12-29",
+   "name": "u3, limit 5,800, spill at 6,700",
+   "settings": "CARD_BUDGET=5800 LARP_PC_SPACE_SPILL_AT_MB=6700 LARP_PC_STATIC_ANISO=0",
+   "runs": "Run LG3",
+   "note": ""
+  },
+  "u4-5800": {
+   "status": "out",
+   "minutes": 55,
+   "fps": 29.1,
+   "card": 6965,
+   "errors": 4050,
+   "worst": 318,
+   "hitches": 34,
+   "order": 6,
+   "updated": "2026-12-29",
+   "name": "u4, limit 5,800, spill at 6,700",
+   "settings": "CARD_BUDGET=5800 LARP_PC_SPACE_SPILL_AT_MB=6700 LARP_PC_STATIC_ANISO=0",
+   "runs": "Run LG4",
+   "note": "Held 30 fps, but the most driver errors of any long session. Not shown to be better than u3."
+  },
+  "u6-5800": {
+   "status": "reference",
+   "minutes": 55,
+   "fps": 29,
+   "card": 6928,
+   "errors": 0,
+   "worst": 344,
+   "hitches": 8,
+   "order": 1,
+   "updated": "2026-12-30",
+   "name": "u6, limit 5,800, spill at 6,700",
+   "settings": "CARD_BUDGET=5800 LARP_PC_SPACE_SPILL_AT_MB=6700 LARP_PC_STATIC_ANISO=0",
+   "runs": "Runs LG6, LG7 (and VK1 off)",
+   "note": "Worst figures of two long sessions."
+  },
+  "u6-5800-l0": {
+   "status": "out",
+   "minutes": 19,
+   "fps": 21.9,
+   "card": 6462,
+   "errors": 0,
+   "worst": 253,
+   "hitches": 10,
+   "order": 5,
+   "updated": "2026-12-29",
+   "name": "u6, limit 5,800, with our vkd3d-proton memory fix",
+   "settings": "CARD_BUDGET=5800 LARP_PC_SPACE_SPILL_AT_MB=6700 LARP_PC_STATIC_ANISO=0 NATIVE_VKD3D=vkd3d-l0-on",
+   "runs": "Run VK1 on",
+   "note": "Frees card memory but is too slow at Jason's."
+  },
+  "u6-6800": {
+   "status": "reference",
+   "minutes": 55,
+   "fps": 28.8,
+   "card": 6951,
+   "errors": 34,
+   "worst": 306,
+   "hitches": 9,
+   "order": 2,
+   "updated": "2026-12-29",
+   "name": "u6, limit 6,800, no spill level",
+   "settings": "CARD_BUDGET=6800 LARP_PC_STATIC_ANISO=0",
+   "runs": "Run LG10 (and CB4 twice)",
+   "note": "55 minutes on plain Proton: 30 fps nearly everywhere, 34 error lines (11 refused requests). One other run with these settings hung the card (CB2)."
+  },
+  "u6-6800-l0": {
+   "status": "reference",
+   "minutes": 55,
+   "fps": 26.3,
+   "card": 6327,
+   "errors": 0,
+   "worst": 210,
+   "hitches": 8,
+   "order": 3,
+   "updated": "2026-12-29",
+   "name": "u6, limit 6,800, with our vkd3d-proton memory fix",
+   "settings": "CARD_BUDGET=6800 LARP_PC_STATIC_ANISO=0 NATIVE_VKD3D=vkd3d-l0-on",
+   "runs": "Run LG8",
+   "note": "No driver errors, but 26.3 to 29.6 fps at Jason's in 6 of 9 visits."
+  },
+  "u6-7200-l0": {
+   "status": "out",
+   "minutes": 55,
+   "fps": 26.2,
+   "card": 6954,
+   "errors": 2180,
+   "worst": 236,
+   "hitches": 51,
+   "order": 4,
+   "updated": "2026-12-29",
+   "name": "u6, limit 7,200, with our vkd3d-proton memory fix",
+   "settings": "CARD_BUDGET=7200 LARP_PC_STATIC_ANISO=0 NATIVE_VKD3D=vkd3d-l0-on",
+   "runs": "Run LG9 (and CB3)",
+   "note": "Fills the card. 47 of the 51 stutters came in one 7.5-second burst together with nearly all the errors. A 19-minute run had looked clean."
+  },
+  "u6r-6400": {
+   "status": "reference",
+   "minutes": 37,
+   "fps": 18.2,
+   "card": 6684,
+   "errors": 13947,
+   "worst": 289,
+   "hitches": 362,
+   "order": 9,
+   "updated": "2026-12-30",
+   "name": "u6r (our memory fix), limit 6,400",
+   "settings": "CARD_BUDGET=6400 LARP_PC_FILES_BACK_MB=128 LARP_PC_SPACE_SPILL_AT_MB=6700 LARP_PC_STATIC_ANISO=0 LARP_PC_RENDER_PIPELINES=4096 NATIVE_VKD3D=vkd3d-l0-on",
+   "runs": "Run MC1",
+   "note": "Second terminal visit 24.2 fps on average, worst stop 18.2. The first visit is its strong side: 29.1.\nMeasured on the newer, harder route, so don't compare its frame rate with the older rows."
+  },
+  "u6r-6800": {
+   "status": "out",
+   "minutes": 37,
+   "fps": 4.7,
+   "card": 6766,
+   "errors": 59175,
+   "worst": 639,
+   "hitches": 553,
+   "order": 10,
+   "updated": "2026-12-30",
+   "name": "u6r (our memory fix), limit 6,800",
+   "settings": "CARD_BUDGET=6800 LARP_PC_FILES_BACK_MB=128 LARP_PC_SPACE_SPILL_AT_MB=6700 LARP_PC_STATIC_ANISO=0 LARP_PC_RENDER_PIPELINES=4096 NATIVE_VKD3D=vkd3d-l0-on",
+   "runs": "Run MC1",
+   "note": "Fills the card completely and drops to 5 fps at the lamps.\nMeasured on the newer, harder route, so don't compare its frame rate with the older rows."
+  },
+  "u6w-k": {
+   "status": "out",
+   "minutes": 57,
+   "fps": 7.1,
+   "card": 6671,
+   "errors": 49697,
+   "worst": 365,
+   "hitches": 580,
+   "order": 11,
+   "updated": "2026-12-30",
+   "name": "u6w, the first candidate, limit 5,800",
+   "settings": "CARD_BUDGET=5800 LARP_PC_SPACE_SPILL_AT_MB=6700 LARP_PC_STATIC_ANISO=0 LARP_PC_RENDER_PIPELINES=4096 NATIVE_VKD3D=vkd3d-l0-on",
+   "runs": "Run LK1",
+   "note": "Failed the long test: the second terminal visit dropped to 7 fps.\nMeasured on the newer, harder route, so don't compare its frame rate with the older rows."
+  },
+  "v100-6400": {
+   "status": "reference",
+   "minutes": 37,
+   "fps": 22,
+   "card": 6308,
+   "errors": 3351,
+   "worst": 283,
+   "hitches": 207,
+   "order": 8,
+   "updated": "2026-12-30",
+   "name": "Tequila v1.0.0 with our memory fix, limit 6,400",
+   "settings": "CARD_BUDGET=6400 LARP_PC_FILES_BACK_MB=128 LARP_PC_STATIC_ANISO=0 LARP_PC_RENDER_PIPELINES=4096 NATIVE_VKD3D=vkd3d-l0-on",
+   "runs": "Run VM1",
+   "note": "Best second terminal visit so far: 26.7 fps on average, worst stop 23.3. It leaves about 1 GB of the card unused, so higher limits are being tested.\nMeasured on the newer, harder route, so don't compare its frame rate with the older rows."
+  },
+  "v100-6800": {
+   "status": "reference",
+   "minutes": 37,
+   "fps": 21.8,
+   "card": 6420,
+   "errors": 291,
+   "worst": 175,
+   "hitches": 137,
+   "order": 8,
+   "updated": "2026-12-30",
+   "name": "Tequila v1.0.0 with our memory fix, limit 6,800",
+   "settings": "CARD_BUDGET=6800 LARP_PC_FILES_BACK_MB=128 LARP_PC_STATIC_ANISO=0 LARP_PC_RENDER_PIPELINES=4096 NATIVE_VKD3D=vkd3d-l0-on",
+   "runs": "Run LL1",
+   "note": "Far fewer driver errors and shorter stutters than at 6,400, and 28.5 fps at Jason's at the end instead of 22.7. The terminal is no better: 25.7 on average.\nMeasured on the newer, harder route, so don't compare its frame rate with the older rows."
+  },
+  "v100c-6800": {
+   "status": "candidate",
+   "minutes": 37,
+   "fps": 26,
+   "card": 6180,
+   "errors": 0,
+   "worst": 278,
+   "hitches": 76,
+   "order": 2,
+   "updated": "2026-12-30",
+   "name": "Tequila v1.0.0 with the ray tracing fix, limit 6,800",
+   "settings": "Build v100c. CARD_BUDGET=6800 LARP_PC_FILES_BACK_MB=128 LARP_PC_STATIC_ANISO=0 LARP_PC_RENDER_PIPELINES=4096 NATIVE_VKD3D=vkd3d-l0-on",
+   "runs": "Run RS1",
+   "note": "The crowded terminal holds 29.9 fps on both visits, without driver errors.\nBadmanMassive played it on 30 Dec, 37 minutes: it felt worse than the old build, and was. The deep drops are fewer: under 20 fps 0.7 % of the time, the old one 6.7 %. No driver errors.\nLikely cause: it moves data off the card too early, with about 1 GB free. The city drive with a limit of 7,200 tests that.\nNot yet: the rest of the water runs, the 55-minute test."
+  },
+  "v100e-7200": {
+   "status": "playing",
+   "minutes": 55,
+   "fps": 26.6,
+   "card": 6330,
+   "errors": 0,
+   "worst": 191,
+   "hitches": 53,
+   "order": 0,
+   "updated": "2026-12-30",
+   "name": "Tequila v1.0.0 with both ray tracing fixes, limit 7,200",
+   "settings": "Build v100e. CARD_BUDGET=7200 LARP_PC_FILES_BACK_MB=128 LARP_PC_STATIC_ANISO=0 LARP_PC_RENDER_PIPELINES=4096 NATIVE_VKD3D=vkd3d-l0-on",
+   "runs": "Run LK2",
+   "note": "The crowded terminal still ran at 30 after 55 minutes. The slowest view is Jason's place looking west, at 27.\nCity driving with it is not proven yet."
+  }
+ },
+ "prs": {
+  "darner-1250": {
+   "proj": "darner",
+   "num": 1250,
+   "use": "watch",
+   "why": "New find. Keeps evicted textures in PC memory instead of reading them from disk again. Aimed at 8 GB cards.",
+   "updated": "2026-12-29"
+  },
+  "darner-1307": {
+   "proj": "darner",
+   "num": 1307,
+   "use": "watch",
+   "why": "New find. Stops texture heaps being emptied and remade in a loop on a full card.",
+   "updated": "2026-12-29"
+  },
+  "darner-1391": {
+   "proj": "darner",
+   "num": 1391,
+   "use": "watch",
+   "why": "Makes ray tracing data smaller: about 480 MiB less on an RX 6600. Merged in Darner. Off by default on NVIDIA there and untested. To be ported to Tequila: card Smaller ray tracing data.",
+   "updated": "2026-12-30"
+  },
+  "darner-1392": {
+   "proj": "darner",
+   "num": 1392,
+   "use": "inuse",
+   "why": "Doubles the room for ray tracing data on the Series S settings. It solved our slow terminal. Offered to Tequila as #450, with credit.",
+   "updated": "2026-12-30"
+  },
+  "darner-1399": {
+   "proj": "darner",
+   "num": 1399,
+   "use": "watch",
+   "why": "One work buffer for ray tracing builds instead of six: 160 MiB less. Merged in Darner. To be ported to Tequila and tested on NVIDIA: it has a card in the backlog.",
+   "updated": "2026-12-30"
+  },
+  "lmb-1256": {
+   "proj": "lmb",
+   "num": 1256,
+   "use": "test",
+   "why": "New find. Breaks up long compute runs on NVIDIA under Wine, which can hang the card. Possible lead for our one hang (CB2).",
+   "updated": "2026-12-29"
+  },
+  "lmb-1345": {
+   "proj": "lmb",
+   "num": 1345,
+   "use": "watch",
+   "why": "New find. Releases empty texture heaps sooner on 8 GB cards.",
+   "updated": "2026-12-29"
+  },
+  "nvidia-1532": {
+   "proj": "nvidia",
+   "num": 1532,
+   "use": "test",
+   "why": "New find. The same error as ours, on a 4 GB laptop, with the fix ported to 620.70.06, which is close to our driver. Compare with #1705 and #1706.",
+   "updated": "2026-12-29"
+  },
+  "nvidia-1542": {
+   "proj": "nvidia",
+   "num": 1542,
+   "use": "inuse",
+   "why": "In our patched driver modules. Stops the driver locking up after a failed mapping.",
+   "updated": "2026-12-29"
+  },
+  "nvidia-1705": {
+   "proj": "nvidia",
+   "num": 1705,
+   "use": "test",
+   "why": "Aims at the cause of our mapping errors, together with #1706. Check that it fits 620.73.04.",
+   "updated": "2026-12-29"
+  },
+  "nvidia-1706": {
+   "proj": "nvidia",
+   "num": 1706,
+   "use": "test",
+   "why": "Its author went from 134 mapping errors to 0 on an RTX 4080 with this on top of #1542.",
+   "updated": "2026-12-29"
+  },
+  "nvidia-1733": {
+   "proj": "nvidia",
+   "num": 1733,
+   "use": "watch",
+   "why": "Another approach to the same mapping errors.",
+   "updated": "2026-12-29"
+  },
+  "tequila-161": {
+   "proj": "tequila",
+   "num": 161,
+   "use": "inuse",
+   "why": "The memory saver. The newer version is in Tequila v1.0.0, so today's runs test it.",
+   "updated": "2026-12-30"
+  },
+  "tequila-292": {
+   "proj": "tequila",
+   "num": 292,
+   "use": "inuse",
+   "why": "Keeps buffers on an 8 GB card while there is room. In Tequila v1.0.0, so today's runs test it.",
+   "updated": "2026-12-30"
+  },
+  "tequila-304": {
+   "proj": "tequila",
+   "num": 304,
+   "use": "inuse",
+   "why": "Evens out FSR frame spacing. Closed by its author: it is part of Tequila v1.0.0, so we have it with that build.",
+   "updated": "2026-12-30"
+  },
+  "tequila-309": {
+   "proj": "tequila",
+   "num": 309,
+   "use": "watch",
+   "why": "A Linux launcher. Could make our setup much easier for others to follow.",
+   "updated": "2026-12-29"
+  },
+  "tequila-328": {
+   "proj": "tequila",
+   "num": 328,
+   "use": "inuse",
+   "why": "Keeps the pipeline store when vkd3d-proton changes. In Tequila v1.0.0, closed.",
+   "updated": "2026-12-30"
+  },
+  "tequila-332": {
+   "proj": "tequila",
+   "num": 332,
+   "use": "inuse",
+   "why": "Two loading crashes, ported with credit from Darner. In Tequila v1.0.0 (one of them through #339), closed.",
+   "updated": "2026-12-30"
+  },
+  "tequila-334": {
+   "proj": "tequila",
+   "num": 334,
+   "use": "inuse",
+   "why": "The vehicle search crash. In Tequila v1.0.0, closed.",
+   "updated": "2026-12-30"
+  },
+  "tequila-352": {
+   "proj": "tequila",
+   "num": 352,
+   "use": "inuse",
+   "why": "Detects textures pushed off the card. In Tequila v1.0.0. Still to check: whether its counters mean anything under Proton.",
+   "updated": "2026-12-30"
+  },
+  "tequila-368": {
+   "proj": "tequila",
+   "num": 368,
+   "use": "inuse",
+   "why": "Buffer heaps of 2 MiB. Helped a lot on an RTX 4090 under Linux. In Tequila v1.0.0, closed.",
+   "updated": "2026-12-30"
+  },
+  "tequila-450": {
+   "proj": "tequila",
+   "num": 450,
+   "use": "ours",
+   "why": "Our offer of Avngr001's ray tracing fix from Darner, with our numbers: the crowded terminal goes from 22 to 30 fps.",
+   "updated": "2026-12-30"
+  },
+  "tequila-465": {
+   "proj": "tequila",
+   "num": 465,
+   "use": "ours",
+   "why": "Stops a clean-up program from looping almost for ever when there is nothing to clean. After Darner's trustno1-coder.",
+   "updated": "2026-12-30"
+  },
+  "vkc-429": {
+   "proj": "vkc",
+   "num": 429,
+   "use": "watch",
+   "why": "Puts render targets ahead of streamed textures.",
+   "updated": "2026-12-29"
+  },
+  "vkc-644": {
+   "proj": "vkc",
+   "num": 644,
+   "use": "inuse",
+   "why": "The original of a teleport crash fix in u6 and in our #332.",
+   "updated": "2026-12-29"
+  },
+  "vkc-645": {
+   "proj": "vkc",
+   "num": 645,
+   "use": "inuse",
+   "why": "The original of a loading crash fix in u6 and in our #332.",
+   "updated": "2026-12-29"
+  },
+  "vkc-739": {
+   "proj": "vkc",
+   "num": 739,
+   "use": "watch",
+   "why": "Packs the fullest heaps first. Would need porting by hand.",
+   "updated": "2026-12-29"
+  },
+  "vkc-788": {
+   "proj": "vkc",
+   "num": 788,
+   "use": "watch",
+   "why": "Moves textures between heaps with less waste.",
+   "updated": "2026-12-29"
+  },
+  "vkc-802": {
+   "proj": "vkc",
+   "num": 802,
+   "use": "watch",
+   "why": "Reuses memory heaps after a settings change on 8 GB cards.",
+   "updated": "2026-12-29"
+  },
+  "vkc-884": {
+   "proj": "vkc",
+   "num": 884,
+   "use": "watch",
+   "why": "Steps textures down when over budget. Optional setting.",
+   "updated": "2026-12-29"
+  },
+  "vkc-885": {
+   "proj": "vkc",
+   "num": 885,
+   "use": "watch",
+   "why": "Sizes the NVIDIA shader heap by card memory.",
+   "updated": "2026-12-29"
+  },
+  "vkc-904": {
+   "proj": "vkc",
+   "num": 904,
+   "use": "watch",
+   "why": "Makes card memory before it is needed. Optional setting.",
+   "updated": "2026-12-29"
+  },
+  "vkc-905": {
+   "proj": "vkc",
+   "num": 905,
+   "use": "watch",
+   "why": "Commits hair memory only on demand. Optional setting.",
+   "updated": "2026-12-29"
+  }
+ },
+ "prstatus": {
+  "checked": "2026-12-30",
+  "items": {
+   "darner-1250": {
+    "title": "[pr-performance][MULDER][memory] Native: cache evicted file textures in GPU-visible RAM",
+    "author": "hungryshark",
+    "state": "merged",
+    "changed": "2026-12-29"
+   },
+   "darner-1307": {
+    "title": "WIP: [pr-fix][MULDER][memory][rendering] Native: a heap of file textures is only emptied when the others have room for what is in it",
+    "author": "Jesper-A",
+    "state": "merged",
+    "changed": "2026-12-28"
+   },
+   "darner-1391": {
+    "title": "[pr-performance][MULDER][rendering][memory][RAYTRACING] Ray structures of the game's files end up as small as they get: 480 MiB less in an apartment",
+    "author": "Avngr001",
+    "state": "merged",
+    "changed": "2026-12-30"
+   },
+   "darner-1392": {
+    "title": "[pr-performance][MULDER][rendering][memory][RAYTRACING] Series S profile: 500 MiB for ray structures, so that large ones are not built anew every frame",
+    "author": "Avngr001",
+    "state": "merged",
+    "changed": "2026-12-30"
+   },
+   "darner-1399": {
+    "title": "[pr-performance][MULDER][rendering][memory][RAYTRACING] Builds of ray structures work in one buffer instead of six: 160 MiB less on the card in an apartment",
+    "author": "Avngr001",
+    "state": "merged",
+    "changed": "2026-12-30"
+   },
+   "lmb-1256": {
+    "title": "fix(gpu): break up long compute runs on NVIDIA under Wine",
+    "author": "kalashnikxvxiii",
+    "state": "open",
+    "changed": "2026-12-27"
+   },
+   "lmb-1345": {
+    "title": "perf(gpu): bound empty texture heaps and reduce allocation overhead on 8 GB GPUs",
+    "author": "MoncefAfif",
+    "state": "open",
+    "changed": "2026-12-29"
+   },
+   "nvidia-1532": {
+    "title": "Port VA mapping fixes to 620.70.06: partial unmap granularity and failure paths",
+    "author": "QiE2035",
+    "state": "open",
+    "changed": "2026-12-30"
+   },
+   "nvidia-1542": {
+    "title": "fix: keep the VirtualMemory in DevMemoryTable when a DMA mapping insert fails",
+    "author": "brunofgmag",
+    "state": "open",
+    "changed": "2026-12-30"
+   },
+   "nvidia-1705": {
+    "title": "rm: align partial VirtualMemory unmaps to mapping page size",
+    "author": "yzhelezko",
+    "state": "open",
+    "changed": "2026-12-28"
+   },
+   "nvidia-1706": {
+    "title": "rm: normalize sub-big-page shifted full VirtualMemory unmaps",
+    "author": "yzhelezko",
+    "state": "open",
+    "changed": "2026-12-29"
+   },
+   "nvidia-1733": {
+    "title": "RM: preallocate DMA mapping nodes before partial unmap",
+    "author": "maseckt",
+    "state": "open",
+    "changed": "2026-12-28"
+   },
+   "tequila-161": {
+    "title": "Native and Classic: tight-VRAM (< 10 GiB) management and cold alias-pool target reclamation",
+    "author": "FarelX",
+    "state": "open",
+    "changed": "2026-12-30"
+   },
+   "tequila-292": {
+    "title": "Native: on a card of 8 GB, buffers and copy reserves stay on the card while room is safe to take",
+    "author": "MagdalenaBaie",
+    "state": "open",
+    "changed": "2026-12-29"
+   },
+   "tequila-304": {
+    "title": "Native: with FSR frame generation, space the pictures evenly when the GPU is the limit",
+    "author": "napfkuchen1",
+    "state": "closed",
+    "changed": "2026-12-30"
+   },
+   "tequila-309": {
+    "title": "Launcher: add native Linux support (Proton/umu-run & Wine runner, PC Setup, updater, CI)",
+    "author": "frostv22",
+    "state": "open",
+    "changed": "2026-12-30"
+   },
+   "tequila-328": {
+    "title": "Native: under Wine, keep the pipeline store of another vkd3d-proton build instead of emptying it",
+    "author": "BadmanMassive",
+    "state": "closed",
+    "changed": "2026-12-30"
+   },
+   "tequila-332": {
+    "title": "Native: two crashes of the game's own code while much is loaded (from Darner, by TrustNo1)",
+    "author": "BadmanMassive",
+    "state": "closed",
+    "changed": "2026-12-30"
+   },
+   "tequila-334": {
+    "title": "Native: the vehicle search passes over a vehicle whose model information is gone (crash at +0x4bebb60)",
+    "author": "BadmanMassive",
+    "state": "closed",
+    "changed": "2026-12-30"
+   },
+   "tequila-352": {
+    "title": "Native: detect evicted VRAM from both Dedicated Usage and Shared Usage, and skip UMA adapters",
+    "author": "MagdalenaBaie",
+    "state": "open",
+    "changed": "2026-12-30"
+   },
+   "tequila-368": {
+    "title": "Native: buffer heaps of 2 MiB, so that vkd3d-proton gives their memory back (Linux)",
+    "author": "BadmanMassive",
+    "state": "closed",
+    "changed": "2026-12-30"
+   },
+   "tequila-450": {
+    "title": "Native: at Low ray tracing a crowd no longer has its structures rebuilt every frame (22 to 30 fps at the airport terminal)",
+    "author": "BadmanMassive",
+    "state": "open",
+    "changed": "2026-12-30"
+   },
+   "tequila-465": {
+    "title": "Shaders: no endless loop in the visibility heap's clean-up when its count is 0",
+    "author": "BadmanMassive",
+    "state": "open",
+    "changed": "2026-12-30"
+   },
+   "vkc-429": {
+    "title": "fix(native): prioritize render targets over streamed textures",
+    "author": "Sinkleberg",
+    "state": "open",
+    "changed": "2026-12-28"
+   },
+   "vkc-644": {
+    "title": "fix(native): stop a crash after a teleport when the loading list runs empty",
+    "author": "Shorty",
+    "state": "open",
+    "changed": "2026-12-28"
+   },
+   "vkc-645": {
+    "title": "fix(native): stop a crash when an object request is emptied while in work",
+    "author": "Shorty",
+    "state": "open",
+    "changed": "2026-12-28"
+   },
+   "vkc-739": {
+    "title": "fix(native/render): pack fullest heaps first and lower idle heap residency priority",
+    "author": "Sinkleberg",
+    "state": "open",
+    "changed": "2026-12-30"
+   },
+   "vkc-788": {
+    "title": "perf(gpu/texheap): directed block-sorted relocation, draining-victim protection, and pressure-scaled compaction",
+    "author": "adwen-007",
+    "state": "open",
+    "changed": "2026-12-29"
+   },
+   "vkc-802": {
+    "title": "fix(poolheap): reuse retired alias pool heaps across settings changes on 8 GB cards",
+    "author": "adwen-007",
+    "state": "open",
+    "changed": "2026-12-29"
+   },
+   "vkc-884": {
+    "title": "perf(native): add opt-in over-budget streamed texture step-down",
+    "author": "Sinkleberg",
+    "state": "open",
+    "changed": "2026-12-30"
+   },
+   "vkc-885": {
+    "title": "perf(native): size NVIDIA shader heap by VRAM tier and keep smaller choices",
+    "author": "Sinkleberg",
+    "state": "open",
+    "changed": "2026-12-30"
+   },
+   "vkc-904": {
+    "title": "perf(gpu): opt-in card memory made ahead of its use (LARP_MEMORY_AHEAD)",
+    "author": "BUZZARDGTA",
+    "state": "open",
+    "changed": "2026-12-30"
+   },
+   "vkc-905": {
+    "title": "perf(vram): opt-in demand-committed tiled strand hair buffer (LARP_HAIR_TILED)",
+    "author": "BUZZARDGTA",
+    "state": "open",
+    "changed": "2026-12-30"
+   }
+  }
+ },
+ "loop": {
+  "now": {
+   "step": 11,
+   "action": "Fast city drive, with and without police, five settings",
+   "updated": "2026-12-30",
+   "log": [
+    {
+     "at": "2026-12-30",
+     "text": "The Architecture tab now ranks every open idea by gain, certainty and effort, and the backlog follows it. Smaller ray tracing data moved up, two of Darner's memory fixes are new cards."
+    },
+    {
+     "at": "2026-12-30",
+     "text": "Found in old logs: about 600 MiB of card memory disappear in the first ten minutes of every run. The limit shrinks with it. Now the first card in the backlog."
+    },
+    {
+     "at": "2026-12-30",
+     "text": "First switchable test: textures off the card do cost speed. Jason's place goes from 21 fps at 6,000 MiB to 28 to 30 at 7,200, with nothing else changed."
+    },
+    {
+     "at": "2026-12-30",
+     "text": "Two stars downtown don't stutter while standing still: 29.9 fps with police there. The other five runs are stopped, and the question goes to the fast city drive."
+    }
+   ]
+  },
+  "steps": {
+   "steps": [
+    {
+     "title": "Check that the test was valid",
+     "text": "The right build with the right settings, run to its end. A test that was not valid proves nothing and is run again.",
+     "done": "The build, the settings and the end of the run are checked."
+    },
+    {
+     "title": "Read the result",
+     "text": "Crashes, errors, frame rate, stutters and memory, against the last run of the same kind. One run is a hint, not proof.",
+     "done": "Every stop is compared, and there is one sentence on what it means."
+    },
+    {
+     "title": "Write it down",
+     "text": "In the findings, in Best builds, and on the card the test belongs to. A failed test counts as much as a good one.",
+     "done": "The result is in every place where somebody would look for it."
+    },
+    {
+     "title": "Clean up",
+     "text": "What a ruled-out build leaves behind goes, between two runs and never during one.",
+     "done": "Nothing of a ruled-out build takes up space."
+    },
+    {
+     "title": "Check for news",
+     "text": "Replies, the project itself, projects with the same problem, drivers and libraries. Projects often take code in without closing the pull request, so the code decides, not the label.",
+     "done": "Every new item is answered, on the board, or not for us."
+    },
+    {
+     "title": "Follow up",
+     "text": "Has what each waiting card waits for happened? Then it moves on.",
+     "done": "Every waiting card names something that is still to come."
+    },
+    {
+     "title": "Share what is solid",
+     "text": "Tested results go to the project they help, saying what was not tested. Work of others keeps their name.",
+     "done": "It is posted, or the reason to wait is on the card."
+    },
+    {
+     "title": "Put the backlog in order",
+     "text": "Is the first card still the right one? Gain, times how sure we are, divided by effort. Crashes first, then the frame rate, then what other tests depend on.",
+     "done": "The cards and the test queue are in the same order."
+    },
+    {
+     "title": "Look for the answer without a test",
+     "text": "Old logs, the code and other projects come first. If someone has a fix, use or port it, with credit, before writing another.",
+     "done": "We know what only a test can answer, and whose work we build on."
+    },
+    {
+     "title": "Make the test earn its time",
+     "text": "One question, what each answer decides, the shortest run that can answer it, and when to stop early. If every answer leads to the same next step, it isn't run. Long tests are for a proposed build only.",
+     "done": "The question, what it decides and when it ends early are in the queue."
+    },
+    {
+     "title": "Check that it is safe, then start it",
+     "text": "The PC is free, versions are unchanged, there is disk space, and nothing is being built during a measurement.",
+     "done": "It runs, the next one is queued, and In progress shows only this."
+    },
+    {
+     "title": "Look for what was missed",
+     "text": "Runs without a result, cards that are stuck, a backlog out of order. python3 board.py check finds the last two.",
+     "done": "Nothing was missed."
+    }
+   ],
+   "stops": [
+    "The computer or the graphics driver hangs: find out why before the next run.",
+    "A version changed by itself: nothing measured before can be compared.",
+    "The disk is nearly full.",
+    "Someone wants to use the PC."
+   ]
+  },
+  "arch": {
+   "updated": "2026-12-30",
+   "layers": [
+    {
+     "name": "NVIDIA driver, open part",
+     "what": "Sits right on the card. Hands out its memory and addresses, and notices when the card hangs.",
+     "maker": "NVIDIA, source is public",
+     "reach": "We run our own patched copy",
+     "cost": "A rebuild and a reboot. A mistake can lock up the whole PC.",
+     "up": "asks for memory",
+     "down": "gives memory, or refuses",
+     "items": [
+      {
+       "t": "Whole PC locked up when the driver ran out of addresses",
+       "state": "Patched here, NVIDIA tracks it",
+       "url": "https://github.com/NVIDIA/open-gpu-kernel-modules/issues/1542"
+      },
+      {
+       "t": "Errors when the card is nearly full",
+       "card": "driver-errors"
+      },
+      {
+       "t": "More patches from others, if we need them",
+       "card": "nvidia-patches"
+      },
+      {
+       "t": "Move to the next driver version",
+       "card": "driver-62085"
+      }
+     ]
+    },
+    {
+     "name": "NVIDIA driver, closed part",
+     "what": "Turns drawing orders into work for the card and does the final build of every shader.",
+     "maker": "NVIDIA, source is secret",
+     "reach": "None. We can only work around it",
+     "cost": "Not possible for us",
+     "up": "passes on the Vulkan calls",
+     "down": "says how much card memory is left",
+     "items": [
+      {
+       "t": "Doesn't move a game's data off a full card, two developers say. We haven't tested it",
+       "state": "Watching",
+       "url": "https://github.com/NVIDIA/open-gpu-kernel-modules/issues/1652"
+      },
+      {
+       "t": "600 MiB of card memory disappear. It may sit here or one of the two levels below",
+       "card": "lost-memory"
+      }
+     ]
+    },
+    {
+     "name": "Proton and Wine",
+     "what": "Let a Windows program run on Linux: files, threads, sound, controllers, and the way to the driver.",
+     "maker": "Valve and the Wine project",
+     "reach": "We choose the version",
+     "cost": "Small, but every change can shift our results, so we check the version before each test",
+     "up": "makes Vulkan calls",
+     "down": "brings back the answers",
+     "items": [
+      {
+       "t": "Steam updates it by itself. Our tests stop if the version changes",
+       "state": "Guarded"
+      }
+     ]
+    },
+    {
+     "name": "vkd3d-proton",
+     "what": "Translates Microsoft's graphics language, Direct3D 12, into Vulkan, which the Linux driver speaks.",
+     "maker": "Hans-Kristian Arntzen and others",
+     "reach": "We run our own build",
+     "cost": "A rebuild, then about 8 minutes to prepare the shaders again",
+     "up": "draws with Direct3D 12",
+     "down": "reports the memory limit and errors",
+     "items": []
+    },
+    {
+     "name": "Tequila's renderer",
+     "what": "Stands in for the Xbox's graphics system. Decides which textures stay on the card and which go to normal memory.",
+     "maker": "The Tequila project, with some of our code",
+     "reach": "Full. This is where most of our work goes",
+     "cost": "A new build, then tests",
+     "up": "asks for textures and draws a frame",
+     "down": "says when things are loaded",
+     "items": [
+      {
+       "t": "Which textures stay on the card",
+       "card": "memory-gate"
+      },
+      {
+       "t": "Jason's place is slow on the first visit",
+       "card": "jason-north"
+      },
+      {
+       "t": "Lamps flash on and off",
+       "card": "terminal-shadows"
+      },
+      {
+       "t": "Crash fix for ray tracing data",
+       "card": "keep-whole"
+      },
+      {
+       "t": "A cleaning program that could run almost for ever",
+       "state": "Fixed, offered as #465",
+       "url": "https://github.com/recompdev/tequila/pull/465"
+      },
+      {
+       "t": "Move pictures nobody draws any more off the card",
+       "card": "idle-pictures"
+      },
+      {
+       "t": "Smaller ray tracing data",
+       "card": "small-rays"
+      },
+      {
+       "t": "One work buffer in place of six",
+       "card": "one-buffer"
+      },
+      {
+       "t": "Half-empty memory blocks",
+       "card": "buffer-holes"
+      },
+      {
+       "t": "Keep textures that left the card in RAM",
+       "card": "ram-shelf"
+      },
+      {
+       "t": "Rain can't be seen",
+       "card": "rain"
+      }
+     ]
+    },
+    {
+     "name": "The game itself",
+     "what": "Rockstar's Xbox code. Decides what is in the world, what gets loaded and how much room each thing may take.",
+     "maker": "Rockstar",
+     "reach": "Single numbers, changed while it starts",
+     "cost": "Finding the right number is slow. Changing it is quick",
+     "up": "follows the limits it is given",
+     "down": "reports frame rate and memory",
+     "items": [
+      {
+       "t": "Too little room for ray tracing made the crowded terminal slow",
+       "state": "Solved, offered as #450",
+       "url": "https://github.com/recompdev/tequila/pull/450"
+      }
+     ]
+    },
+    {
+     "name": "Settings and small tweaks",
+     "what": "The launcher's switches: memory limit, sharpness, frame cap, how many shader programs to keep.",
+     "maker": "Us",
+     "reach": "Full",
+     "cost": "Seconds. Some can change while the game runs",
+     "up": "",
+     "down": "",
+     "items": [
+      {
+       "t": "Memory limit of 7,200 in place of 6,800",
+       "card": "cr1"
+      },
+      {
+       "t": "Frame generation",
+       "card": "framegen"
+      },
+      {
+       "t": "Lift the upload limits, more cache in RAM",
+       "card": "upload-limits"
+      },
+      {
+       "t": "DLSS 5",
+       "card": "dlss5"
+      }
+     ]
+    }
+   ]
+  },
+  "plan": {
+   "blocks": [
+    {
+     "id": "mc1b",
+     "title": "Old code, for comparison",
+     "card": "jason-slow",
+     "state": "done",
+     "day": "2026-12-30",
+     "ask": "",
+     "then": "",
+     "stop": "",
+     "note": ""
+    },
+    {
+     "id": "mc1c",
+     "title": "Memory fix, limit 6,800",
+     "card": "jason-slow",
+     "state": "done",
+     "day": "2026-12-30",
+     "ask": "",
+     "then": "",
+     "stop": "",
+     "note": ""
+    },
+    {
+     "id": "pr1",
+     "title": "One button instead of the menu",
+     "card": "method",
+     "state": "done",
+     "day": "2026-12-30",
+     "ask": "",
+     "then": "",
+     "stop": "",
+     "note": ""
+    },
+    {
+     "id": "gb",
+     "title": "Endless-loop guard: check and build",
+     "card": "endless-loop",
+     "state": "done",
+     "day": "2026-12-30",
+     "ask": "",
+     "then": "",
+     "stop": "",
+     "note": ""
+    },
+    {
+     "id": "vf1",
+     "title": "First start of Tequila v1.0.0 (failed)",
+     "card": "jason-slow",
+     "state": "stopped",
+     "day": "2026-12-30",
+     "ask": "",
+     "then": "",
+     "stop": "",
+     "note": "Fell back to the wrong renderer: a DLL was missing in our build"
+    },
+    {
+     "id": "fixdll",
+     "title": "Repair the v1.0.0 build and check it",
+     "card": "jason-slow",
+     "state": "done",
+     "day": "2026-12-30",
+     "ask": "",
+     "then": "",
+     "stop": "",
+     "note": ""
+    },
+    {
+     "id": "vf2",
+     "title": "First start of v1.0.0, second try",
+     "card": "jason-slow",
+     "state": "done",
+     "day": "2026-12-30",
+     "ask": "",
+     "then": "",
+     "stop": "",
+     "note": ""
+    },
+    {
+     "id": "vm1",
+     "title": "Tequila v1.0.0 on the two-visit test",
+     "card": "jason-slow",
+     "state": "done",
+     "day": "2026-12-30",
+     "ask": "",
+     "then": "",
+     "stop": "",
+     "note": ""
+    },
+    {
+     "id": "vf3",
+     "title": "First start of v1.0.0 with the guard",
+     "card": "endless-loop",
+     "state": "done",
+     "day": "2026-12-30",
+     "ask": "",
+     "then": "",
+     "stop": "",
+     "note": ""
+    },
+    {
+     "id": "ll",
+     "title": "Higher memory limit on v1.0.0, 6,800",
+     "card": "memory-gate",
+     "state": "done",
+     "day": "2026-12-30",
+     "ask": "",
+     "then": "",
+     "stop": "",
+     "note": "First 6,800, then 7,200"
+    },
+    {
+     "id": "ll2",
+     "title": "Limit 7,200 (stopped for the ray tracing fix)",
+     "card": "memory-gate",
+     "state": "stopped",
+     "day": "2026-12-30",
+     "ask": "",
+     "then": "",
+     "stop": "",
+     "note": ""
+    },
+    {
+     "id": "rs1",
+     "title": "Two-visit test with the ray tracing fix",
+     "card": "jason-slow",
+     "state": "done",
+     "day": "2026-12-30",
+     "ask": "Does the terminal stay at 30 on the second visit with the ray tracing fix?",
+     "then": "",
+     "stop": "A hang",
+     "note": "Yes: 29.9 fps on both visits, no driver errors"
+    },
+    {
+     "id": "gw",
+     "title": "Water, 16 runs with the guard, on the winner",
+     "card": "endless-loop",
+     "state": "done",
+     "day": "2026-12-30",
+     "ask": "Does the game still hang on the first jump out over the sea?",
+     "then": "16 clean: on to the long test. A hang: the guard isn't the cure, back to the logs.",
+     "stop": "The first hang",
+     "note": ""
+    },
+    {
+     "id": "jn",
+     "title": "Jason's place with a higher memory limit",
+     "card": "jason-north",
+     "state": "done",
+     "day": "2026-12-30",
+     "ask": "Does Jason's place hold 30 if the game may use more of the card?",
+     "then": "",
+     "stop": "A hang",
+     "note": "Short, so that the long test runs with the right setting"
+    },
+    {
+     "id": "bn1",
+     "title": "Two stars downtown: upload limits, and a larger cache in RAM",
+     "card": "memory-gate",
+     "state": "stopped",
+     "day": "2026-12-30",
+     "ask": "Does the game stutter when the police come, and does it help to lift the upload limits or to keep more in RAM?",
+     "then": "",
+     "stop": "A hang",
+     "note": "Stopped after the first run: two stars while standing still do not stutter. The question moves to the city drive."
+    },
+    {
+     "id": "tx1",
+     "title": "Four memory limits in one running game, two places",
+     "card": "memory-gate",
+     "state": "done",
+     "day": "2026-12-30",
+     "ask": "Does the frame rate follow the textures when only the limit changes?",
+     "then": "Yes: we look for the best limit and a smarter choice. No: textures are not the cause, and we time the city instead.",
+     "stop": "A hang",
+     "note": "The first test that switches settings while the game runs"
+    },
+    {
+     "id": "cd1",
+     "title": "City drive with both memory limits",
+     "card": "memory-gate",
+     "state": "done",
+     "day": "2026-12-30",
+     "ask": "Is driving through the city faster if the game may use more of the card?",
+     "then": "Yes, without driver errors: the higher limit goes into the long test. No: the limit is not why the new build felt worse, and the timers in the city come next.",
+     "stop": "A hang",
+     "note": "From BadmanMassive's session: the new build held 30 for 51 % of the time, the old one for 74 %"
+    },
+    {
+     "id": "long",
+     "title": "Long test of the proposed build: v100e at 7,200",
+     "card": "cr1",
+     "state": "done",
+     "day": "2026-12-30",
+     "ask": "Does the proposed build hold for 55 minutes, without hangs and with few driver errors?",
+     "then": "",
+     "stop": "A hang",
+     "note": ""
+    },
+    {
+     "id": "bg",
+     "title": "Build with switches for textures",
+     "card": "method",
+     "state": "done",
+     "day": "2026-12-30",
+     "ask": "Does it build and pass its tests?",
+     "then": "Yes: the fast drive runs. No: repair it.",
+     "stop": "An error",
+     "note": "No game runs meanwhile"
+    },
+    {
+     "id": "fd1",
+     "title": "Fast city drive, with and without police, five settings",
+     "card": "memory-gate",
+     "state": "running",
+     "day": "2026-12-30",
+     "ask": "Does fast driving or the police cause BadmanMassive's stutter, and which setting helps?",
+     "then": "",
+     "stop": "A hang",
+     "note": "101 km/h on average; the drive tested before went 32"
+    }
+   ]
+  },
+  "news": {
+   "checked": "2026-12-30",
+   "items": [
+    {
+     "at": "2026-12-30",
+     "proj": "NVIDIA driver",
+     "title": "On Linux the driver probably never makes room on a full card by itself",
+     "text": "kakra, who works on patches for NVIDIA's open driver, is fairly sure that it can't move a game's memory off a full card. Games can say which data matters least, but the driver seems to ignore it. maseckt saw the same: 23 failed requests, and not one attempt to make room. They are building a tool to see how fragmented the card's memory is.",
+     "us": "So the game has to choose what leaves the card. That is the smarter gate BadmanMassive wants, and it matters more on Linux than on Windows.",
+     "url": "https://github.com/NVIDIA/open-gpu-kernel-modules/issues/1652#issuecomment-8226853222"
+    },
+    {
+     "at": "2026-12-30",
+     "proj": "NVIDIA driver",
+     "title": "The older 610 driver never had the memory bug we patch",
+     "text": "giacomoguiduzzi compared the source code: driver 610.57.04 doesn't have the faulty step that pull request #1542 repairs. Checked by reading and building it, not by running it. Ubuntu 26.04 has no real 610 package, only one that installs 615.",
+     "us": "Nothing to do. Our 620 driver already has the repair built in, and the older one isn't easy to install here.",
+     "url": "https://github.com/NVIDIA/open-gpu-kernel-modules/pull/1542#issuecomment-8226136106"
+    },
+    {
+     "at": "2026-12-30",
+     "proj": "Darner",
+     "title": "Loading a place takes about 400 MiB less of the card",
+     "text": "Avngr001 lets fewer new ray tracing structures be built at once. On an RX 6600 the peak while a place loads falls from about 1 GB to 590 MiB. Still open.",
+     "us": "Same author as the fix that solved our airport terminal. A candidate to port if loading still fills our card.",
+     "url": "https://git.gtahub.st/TrustNo1/Darner/pulls/1407"
+    },
+    {
+     "at": "2026-12-30",
+     "proj": "Tequila",
+     "title": "Freezes when the card is nearly full come from the new upload limits",
+     "text": "A player with an RTX 5080 found that Tequila 1.0.0 lets textures queue up once the card is nearly full, which freezes the game for 100 to 250 ms. With two limits switched off, the same route had no frame over 100 ms. One run each.",
+     "us": "We can try it without a new build. It goes into our texture tests.",
+     "url": "https://github.com/recompdev/tequila/issues/457"
+    },
+    {
+     "at": "2026-12-30",
+     "proj": "Tequila",
+     "title": "A fix for a rare crash, tested on Linux",
+     "text": "Elinchi found that the game reads a missing part of an object and crashes. The change skips that part. It ran 24 minutes on Linux with an RTX 5070 Ti without a crash, but the crash is rare, so that proves little.",
+     "us": "Someone else is fixing and testing Tequila on Linux with an NVIDIA card.",
+     "url": "https://github.com/recompdev/tequila/pull/455"
+    },
+    {
+     "at": "2026-12-30",
+     "proj": "Tequila",
+     "title": "Driving fast should no longer leave textures seconds behind",
+     "text": "ardu01 found thousands of textures waiting in line at driving speed. With this change the game drops its new speed limit on uploads while the line is long. Still open.",
+     "us": "Fits our city driving problem. One of the settings in our texture tests.",
+     "url": "https://github.com/recompdev/tequila/pull/449"
+    },
+    {
+     "at": "2026-12-30",
+     "proj": "Vodka Continued",
+     "title": "DLSS frame generation on Linux with an older NVIDIA library",
+     "text": "sanjxz54 found that the newest NVIDIA Streamline fails under Proton, with 52,971 errors in one log. Version 2.12 avoids them. Still open.",
+     "us": "Useful when we get to frame generation. Our RTX 3070 can't run DLSS frame generation itself, so only for others on Linux.",
+     "url": "https://git.gtahub.st/ClemEsBot1/vodka-continued/pulls/21"
+    },
+    {
+     "at": "2026-12-29",
+     "proj": "Darner",
+     "title": "Unused pictures leave a full card first, not street textures",
+     "text": "relaymlg measured that Windows pushes out whatever was made last, mostly street textures, while pictures nobody uses stay on the card. Darner now moves the unused ones out. On an 8 GB RTX 3060 Ti the card was 139 MiB over its limit on average instead of 378. Higher fps is only shown after long sessions.",
+     "us": "The idea we need: choose by use, not by arrival. A candidate to port.",
+     "url": "https://git.gtahub.st/TrustNo1/Darner/pulls/1331"
+    },
+    {
+     "at": "2026-12-29",
+     "proj": "Darner",
+     "title": "The drop from 30 to 15 fps with a full card is solved there",
+     "text": "Players fell from 30 to about 15 fps after some minutes until they paused. After several changes to how a full card is handled, one of them played 138 minutes and another 62 without a long slow stretch.",
+     "us": "Very close to our city slowdown, on a similar renderer. It shows this can be solved.",
+     "url": "https://git.gtahub.st/TrustNo1/Darner/issues/1342"
+    },
+    {
+     "at": "2026-12-27",
+     "proj": "Darner",
+     "title": "Spare PC memory as a shelf for textures",
+     "text": "hungryshark's change keeps textures that leave the card ready to use in normal memory, instead of reading and unpacking them again. On a real 8 GB card relaymlg measured about 3 % more fps, fewer long frames and 70 % fewer texture reads, for about 4 GB of memory. It is in Darner since 27 Dec.",
+     "us": "We have about 16 GB of memory to spare. A candidate to port once our texture tests show it is worth it. Not tested on Linux yet.",
+     "url": "https://git.gtahub.st/TrustNo1/Darner/pulls/1250"
+    },
+    {
+     "at": "2026-12-10",
+     "proj": "larpcity",
+     "title": "A known way to lose an NVIDIA card on Linux, and its fix",
+     "text": "dekrom traced crashes to ray tracing data that is shrunk and then changed in place. On an RTX 4070 the game crashed in 8 of 8 runs without the fix and in 0 of 5 with it. Found on 30 Dec in our search across all projects.",
+     "us": "Tequila's newer renderer lacks it. Our port is being built now.",
+     "url": "https://git.gtahub.st/gamingwithhomie69/larpcity/pulls/4021"
+    }
+   ]
+  }
+ }
+}

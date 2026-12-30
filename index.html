@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Port board</title>
+<meta name="description" content="A board for porting, testing and fixing things: cards, best builds, test queue, pull requests, news and the easiest gains first.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--head:#ff8391;--headink:#2a0a30;--bg:#1d1038;--on:#ffeee9;--col:#2a1850;--card:#3a2466;--ink:#fff3ee;--soft:#d9c4ea;--line:#5a3f8a;--hot:#ff93c0;--btn:#d0206f}
+.layer.on,#now,#steps li.on,.slot.running div,.slot.play div{--hot:#7a0b45;--soft:#4a1450;--ink:#2a0a30;--line:#2a0a3055}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--on);font:17px/1.5 Barlow,system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:Anton,Impact,"Arial Narrow",sans-serif;font-weight:400;letter-spacing:.012em;line-height:1.15;margin:0}
+button,input,select,textarea{font:inherit;color:inherit}
+::placeholder{color:var(--soft);opacity:1}
+button{cursor:pointer;min-height:44px;border-radius:8px}
+:focus-visible{outline:3px solid #ffd08a;outline-offset:2px}
+[hidden]{display:none!important}
+.in{max-width:1500px;margin:auto;padding-inline:max(16px,2.5vw)}
+header{background:linear-gradient(#321465,#7a1f7c 38%,#d93a86 68%,#ff8f6b 92%) 0 0/100% calc(100% - 56px) no-repeat var(--bg);color:#fff;position:relative;isolation:isolate}
+header>svg{position:absolute;inset:0 0 56px;width:100%;height:calc(100% - 56px);z-index:-1}
+.nav{background:var(--bg)}
+.top{padding-block:26px 104px}
+h1{font-size:clamp(38px,6vw,64px);line-height:1.05}
+#playing{margin:8px 0 0;max-width:62ch;font-weight:500}#playing b{font-weight:700}
+nav{display:flex;gap:4px;min-height:56px;align-items:end;overflow-x:auto}
+nav a{color:var(--on);text-decoration:none;font-weight:600;padding:10px 18px;border-radius:10px;min-height:44px;flex:none}
+nav a[aria-current]{background:var(--head);color:var(--headink)}
+.bar{display:flex;flex-wrap:wrap;gap:10px;padding-block:16px}
+.bar input{flex:1 1 180px}
+.bar input,.bar select{min-height:44px;border:0;border-radius:8px;padding:0 12px;background:var(--card);color:var(--ink);font-size:16px}
+.go{background:var(--btn);color:#fff;border:0;padding:0 18px;font-weight:600}
+.pdf{background:var(--card);color:var(--ink);border:0;padding:0 18px;font-weight:600}
+#note{margin:0 0 14px;font-weight:600}
+.jump{display:none;gap:8px;overflow-x:auto;padding-bottom:12px}
+.jump button{flex:none;background:var(--col);border:0;padding:0 14px}
+#cols{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px;align-items:start;padding-bottom:40px}
+.col{background:var(--col);border-radius:12px;padding:12px;min-height:180px}
+.col.over{outline:3px dashed #ffd08a}
+.col h2{font-size:20px;display:flex;justify-content:space-between;padding:4px 2px 0}
+.col>p{font-size:14px;margin:2px 2px 12px;opacity:.85}
+.card{background:var(--card);color:var(--ink);border-radius:9px;padding:12px;margin-bottom:10px}
+.card h3{font-size:16px;line-height:1.3;margin:0 0 4px;font-weight:700;overflow-wrap:anywhere}
+.card p{font-size:14px;margin:0 0 8px;color:var(--soft);overflow-wrap:anywhere;white-space:pre-line}
+.card p.waits{color:var(--ink)}.card p.stuck{color:var(--hot);font-weight:600}
+.tag{font-size:13px;font-weight:600;color:var(--soft)}.tag.first{color:var(--hot)}
+.card a{overflow-wrap:anywhere;color:var(--hot);font-size:14px;display:inline-block;padding:6px 0;margin-right:12px}
+.act{display:flex;gap:6px;margin-top:8px}
+.act button,.act select{background:transparent;border:1px solid var(--line);font-size:14px;min-height:44px;border-radius:8px;padding:0 10px}
+.act select{flex:1;background:var(--card)}
+#results{padding-bottom:48px}
+#results h2{font-size:26px;margin:8px 0 6px}#results>p{max-width:75ch;margin:0 0 16px}
+.combo{background:var(--card);color:var(--ink);border-radius:12px;padding:16px;margin-bottom:12px;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:12px 28px}
+.combo h3{margin:2px 0 4px;font-size:19px;line-height:1.25}.combo p{margin:0 0 6px;font-size:15px;color:var(--soft)}
+.combo code{font-size:13px;overflow-wrap:anywhere;color:var(--ink)}
+.combo .act{max-width:220px}
+dl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 20px;margin:0;align-content:start}
+dt{font-size:13px;color:var(--soft)}dd{margin:0;font-size:22px;font-weight:700;line-height:1.2}dd.bad{color:var(--hot)}
+dialog{border:0;border-radius:14px;background:var(--card);color:var(--ink);width:min(560px,calc(100vw - 24px));padding:20px;max-height:92vh;overflow:auto}
+dialog::backdrop{background:#000a}
+dialog h2{font-size:26px;margin-bottom:12px}
+dialog label{display:block;font-size:14px;font-weight:600;margin-bottom:12px}
+dialog input,dialog select,dialog textarea{display:block;width:100%;margin-top:4px;min-height:44px;padding:9px 11px;border:1px solid var(--line);border-radius:8px;background:var(--card);font-size:16px;font-weight:400}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 12px}
+.end{display:flex;gap:10px;flex-wrap:wrap}.end button{padding:0 18px}.plain{background:transparent;border:1px solid var(--line)}#del{margin-left:auto;color:var(--hot)}
+#undo{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:#ffeee9;color:#2a0a30;border-radius:10px;padding:8px 8px 8px 16px;display:flex;gap:12px;align-items:center;max-width:calc(100vw - 32px)}
+#undo button{background:var(--btn);color:#fff;border:0;font-weight:700;padding:0 14px}
+#newsview{padding-bottom:48px}#newsinfo{max-width:75ch;margin:0 0 12px}#newslist .pr{grid-template-columns:minmax(0,1fr)}#newslist .pr p{max-width:80ch}#newslist .pr p.why{margin-top:4px}
+#archview{padding-bottom:48px}#archview>p{max-width:75ch;margin:0 0 16px}
+#archview h2{font-size:26px;margin:0 0 6px}#archview .layer h2{font-size:23px;margin:2px 0 4px}
+#fruit{display:grid;grid-template-columns:320px minmax(0,1fr);gap:20px 28px;align-items:start;max-width:1080px;margin-bottom:34px}
+#grid{display:grid;grid-template-columns:auto repeat(3,minmax(0,1fr));gap:4px;font-size:14px}#grid>span{align-self:center;text-align:center;padding:2px 4px}#grid .cell{background:var(--col);border-radius:8px;min-height:78px;padding:8px;display:flex;flex-wrap:wrap;gap:5px;align-content:flex-start}#grid .cell.best{background:var(--head)}
+#grid b{background:var(--card);color:var(--ink);border-radius:999px;min-width:28px;height:28px;line-height:28px;text-align:center;font-size:14px}#grid .ax{grid-column:2/5;font-weight:600}
+#picks{list-style:none;counter-reset:p;margin:0;padding:0;background:var(--card);color:var(--ink);border-radius:12px;overflow:hidden}
+#picks li{counter-increment:p;display:grid;grid-template-columns:34px minmax(0,1fr);gap:0 8px;padding:11px 16px;border-top:1px solid var(--line)}#picks li:first-child{border-top:0}
+#picks li::before{content:counter(p);grid-row:span 3;font:400 22px/1.2 Anton,Impact,sans-serif;color:var(--hot)}#picks h3{margin:0;font-size:16px;line-height:1.35}#picks p{margin:0;font-size:14px;color:var(--soft)}#picks p.why{color:var(--ink)}
+#layers{list-style:none;margin:0;padding:0;max-width:1080px}
+.layer{background:var(--card);color:var(--ink);border-radius:12px;padding:16px 18px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px 32px}
+.layer h2{font-size:23px;margin:2px 0 4px}.layer p{margin:0 0 10px;font-size:15px;max-width:60ch}
+.layer dl{grid-template-columns:auto minmax(0,1fr);gap:4px 14px}.layer dt{font-size:14px;line-height:1.45}.layer dd{font-size:14px;font-weight:400;line-height:1.45}
+.layer ul{list-style:none;margin:0;padding:0}.layer li{padding:9px 0;border-top:1px solid var(--line);font-size:15px;line-height:1.4;overflow-wrap:anywhere}.layer li:first-child{border-top:0}
+.layer li span{display:block;font-size:14px;color:var(--soft)}.layer li a{color:inherit;text-decoration-color:var(--hot);text-underline-offset:3px}
+.layer.on{background:var(--head);color:var(--headink)}.layer.on dt,.layer.on li span{color:inherit}.layer.on li{border-color:currentColor}.layer .here{font-size:14px;font-weight:700;margin:0}
+.hop{display:flex;flex-wrap:wrap;gap:4px 32px;padding:8px 18px;font-size:15px}.hop span{display:flex;gap:8px;align-items:center}.hop svg{width:14px;height:30px;flex:none}
+@media(max-width:760px){#fruit{grid-template-columns:minmax(0,1fr)}.layer{grid-template-columns:minmax(0,1fr)}.hop{flex-direction:column}}
+#prview{padding-bottom:48px}#prview h2{font-size:24px;margin:22px 0 6px}#prview>p{max-width:75ch;margin:0 0 12px}
+.prlist{background:var(--card);color:var(--ink);border-radius:12px;overflow:hidden}
+.pr{display:grid;grid-template-columns:minmax(0,1fr) 170px;gap:6px 20px;padding:14px 16px;border-top:1px solid var(--line);align-items:center}.pr:first-child{border-top:0}
+.pr h3{font-size:16px;line-height:1.35;margin:0;overflow-wrap:anywhere}.pr h3 a{color:inherit;text-decoration-color:var(--hot);text-underline-offset:3px}
+.pr p{margin:2px 0 0;font-size:14px;color:var(--soft);overflow-wrap:anywhere}.pr p.why{color:var(--ink);font-size:15px}.pr b{color:var(--hot)}
+.pr select,.pr button{width:100%;min-height:44px;border:1px solid var(--line);border-radius:8px;padding:0 10px;background:var(--card);font-size:14px}
+#loopview{padding-bottom:48px}#loopview h2{font-size:24px;margin:26px 0 6px}#loopview>p{max-width:75ch;margin:0 0 14px}
+#now{background:var(--head);color:var(--headink);border-radius:12px;padding:16px 18px}#now h2{margin:0 0 4px}#now p{margin:4px 0 0;max-width:75ch}
+#steps{list-style:none;counter-reset:n;margin:0;padding:0;background:var(--card);color:var(--ink);border-radius:12px;overflow:hidden}
+#steps li{counter-increment:n;display:grid;grid-template-columns:40px minmax(0,1fr);gap:0 12px;padding:14px 16px;border-top:1px solid var(--line)}#steps li:first-child{border-top:0}
+#steps li::before{content:counter(n);grid-row:span 4;font:400 28px/1.1 Anton,Impact,sans-serif;color:var(--hot)}
+#steps h3{margin:0;font-size:17px;line-height:1.35}#steps p{margin:2px 0 0;font-size:15px;color:var(--soft);max-width:80ch}
+#steps p.ok{color:var(--ink)}#steps li.on{background:var(--head);color:var(--headink)}#steps li.on p,#steps li.on::before{color:inherit}
+#asks,#proms,#stops{margin:0;padding-left:20px;max-width:75ch}#asks li,#proms li,#stops li{margin-bottom:6px}
+#log{background:var(--card);color:var(--ink);border-radius:12px;padding:4px 16px}#log p{margin:0;padding:10px 0;border-top:1px solid var(--line);font-size:15px}#log p:first-child{border-top:0}#log span{color:var(--soft);margin-right:10px}
+#planview{padding-bottom:48px}#planview h2{font-size:24px;margin:22px 0 8px}#planview>p{max-width:75ch;margin:0 0 14px}
+#days{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:12px 20px;align-items:start}
+.slot{display:grid;grid-template-columns:52px minmax(0,1fr);gap:10px}.slot time{font-size:14px;font-weight:600;padding-top:9px;font-variant-numeric:tabular-nums}
+.slot div{background:var(--card);color:var(--ink);border-radius:9px;padding:8px 12px;margin-bottom:5px}.slot h3{margin:0;font-size:16px;line-height:1.3;overflow-wrap:anywhere}.slot p{margin:2px 0 0;font-size:14px;color:var(--soft)}
+.slot.done div,.slot.stopped div,.slot.free div{background:var(--col);color:var(--on)}.slot.done p,.slot.stopped p,.slot.free p{color:inherit}
+.slot.running div,.slot.play div{background:var(--head);color:var(--headink)}.slot.running p,.slot.play p{color:inherit}
+.slot.tentative div{background:transparent;color:var(--on);outline:2px dashed var(--on);outline-offset:-2px}.slot.tentative p{color:inherit}
+#planlog{background:var(--card);color:var(--ink);border-radius:12px;padding:4px 16px}#planlog p{margin:0;padding:10px 0;border-top:1px solid var(--line);font-size:15px}#planlog p:first-child{border-top:0}#planlog span{color:var(--soft);margin-right:10px}
+.when{display:block;font-size:14px;font-weight:700;color:var(--hot)}
+@media(max-width:1000px){.jump{display:flex}#cols{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;margin-inline:-16px;padding-inline:16px;scroll-padding-inline:16px}.col{flex:0 0 min(86%,340px);scroll-snap-align:start}}
+@media(max-width:640px){.pr{grid-template-columns:minmax(0,1fr)}nav{gap:0}nav a{padding:10px 12px;font-size:16px}.combo{grid-template-columns:minmax(0,1fr)}}
+#about{padding-block:16px 0;margin-block:0}#about a{color:var(--hot)}footer{padding-block:20px 32px;font-size:15px}footer p{max-width:80ch;margin:0 0 6px}footer a{color:var(--hot)}
+body:not(.edit) :is(.act,#add,.pr select,.pr button){display:none}body:not(.edit) .pr{grid-template-columns:minmax(0,1fr)}body:not(.edit) .card{cursor:default}.slot{grid-template-columns:minmax(0,1fr)}.slot time{display:none}
+</style></head><body>
+<header><svg viewBox="0 0 1440 260" preserveAspectRatio="xMaxYMax slice" aria-hidden="true"><defs><linearGradient id="sun" x2="0" y2="1"><stop stop-color="#ffe6a3"/><stop offset="1" stop-color="#ff9a5e"/></linearGradient><symbol id="palm" viewBox="-90 -70 180 290" overflow="visible"><path d="M-3 0Q13 90-9 220H7Q24 90 5 0z"/><path d="M0 0Q34 -34 74 -6Q30 -19 0 0z"/><path d="M0 0Q40 -14 80 24Q36 1 0 0z"/><path d="M0 0Q26 8 52 56Q22 23 0 0z"/><path d="M0 0Q12 -46 40 -62Q8 -31 0 0z"/><path d="M0 0Q-30 -38 -70 -14Q-34 -23 0 0z"/><path d="M0 0Q-40 -16 -78 20Q-44 -1 0 0z"/><path d="M0 0Q-24 8 -48 54Q-28 23 0 0z"/><path d="M0 0Q-10 -44 -32 -64Q-14 -29 0 0z"/></symbol></defs><circle cx="1215" cy="176" r="74" fill="url(#sun)"/><path d="M0 260V229h40V232h7v-9h16v9h7V197h43V187h11v-9h24v9h11V233h11v-9h24v9h11V188h28V200h39V198h28V218h45V191h10v-9h21v9h10V213h35V208h33V190h9v-9h18v9h9V190h28V228h31V222h40V203h33V202h28V202h44V194h22V219h33V212h31V202h24V201h10v-9h23v9h10V192h10v-9h21v9h10V222h11v-9h23v9h11V226h29V201h11v-9h22v9h11V224h11v-9h24v9h11V199h32V195h10v-9h21v9h10V201h8v-9h18v9h8V191h26V231h9v-9h19v9h9V187h41V206h25V229h29V206h10v-9h23v9h10V230h34V215h37V229h8v-9h19v9h8V260z" fill="#b8327f"/><path d="M0 260V218h47V230h63V215h13v-9h28v9h13V228h40V223h9v-9h19v9h9V213h57V241h9v-9h20v9h9V218h46V242h60V223h12v-9h24v9h12V231h35V225h10v-9h21v9h10V221h37V237h15v-9h33v9h15V220h38V222h50V236h39V243h15v-9h30v9h15V240h64V241h48V236h33V243h41V219h31V229h43V213h12v-9h27v9h12V241h46V232h11v-9h25v9h11V213h57V212h63V234h8v-9h19v9h8V243h63V260z" fill="#54185f"/><path d="M15 227h3v5h-3zM24 227h3v5h-3zM33 227h3v5h-3zM188 237h3v5h-3zM228 232h3v5h-3zM210 245h3v5h-3zM256 222h3v5h-3zM274 222h3v5h-3zM256 235h3v5h-3zM274 235h3v5h-3zM283 235h3v5h-3zM342 227h3v5h-3zM369 227h3v5h-3zM457 232h3v5h-3zM475 245h3v5h-3zM514 240h3v5h-3zM531 234h3v5h-3zM549 247h3v5h-3zM590 230h3v5h-3zM572 243h3v5h-3zM590 243h3v5h-3zM672 242h3v5h-3zM710 231h3v5h-3zM746 231h3v5h-3zM710 244h3v5h-3zM746 244h3v5h-3zM760 245h3v5h-3zM769 245h3v5h-3zM778 245h3v5h-3zM868 249h3v5h-3zM877 249h3v5h-3zM1063 228h3v5h-3zM1128 222h3v5h-3zM1146 222h3v5h-3zM1119 235h3v5h-3zM1119 248h3v5h-3zM1128 248h3v5h-3zM1137 248h3v5h-3zM1146 248h3v5h-3zM1155 248h3v5h-3zM1225 241h3v5h-3zM1281 222h3v5h-3zM1299 222h3v5h-3zM1272 248h3v5h-3zM1347 221h3v5h-3zM1347 234h3v5h-3zM1329 247h3v5h-3zM1347 247h3v5h-3zM1383 243h3v5h-3z" fill="#ffc98a"/><g fill="#1d1038"><path d="M0 252Q360 244 720 251T1440 248V262H0z"/><use href="#palm" x="1310" y="48" width="133" height="214"/><use href="#palm" x="1238" y="112" width="93" height="150" transform="translate(2569 0) scale(-1 1)"/><use href="#palm" x="1080" y="134" width="79" height="128"/><use href="#palm" x="700" y="150" width="70" height="112" transform="translate(1470 0) scale(-1 1)"/><use href="#palm" x="640" y="178" width="52" height="84"/><use href="#palm" x="250" y="166" width="60" height="96"/></g></svg><div class="in top"><h1 id="title">Port board</h1><p id="playing">Loading…</p></div>
+<div class="nav"><nav class="in" aria-label="Views"><a href="#board">Board</a><a href="#calendar">Test queue</a><a href="#news">News</a><a href="#builds">Best builds</a><a href="#prs">Pull requests</a><a href="#architecture">Architecture</a><a href="#loop">Loop</a></nav></div></header>
+<p id="about" class="in"></p>
+<main class="in">
+<div class="bar"><input id="q" type="search" placeholder="Search" aria-label="Search"><select id="kind" aria-label="Type of card"></select><select id="proj" aria-label="Project"></select><button class="go" id="add">Add card</button><button class="pdf" id="pdf" hidden>Export PDF</button><button class="pdf" id="file" hidden>Download file</button><button class="pdf" id="openfile" hidden>Open file</button><button class="pdf" id="reset" hidden>Start over</button><input type="file" id="pick" accept=".json,application/json" hidden aria-label="Board file"></div>
+<p id="note" role="status" hidden></p>
+<section id="boardview"><div class="jump" id="jump"></div><div id="cols"></div></section>
+<section id="results" hidden><h2>Tested combinations</h2><p>Ordered by status, then by driver errors. One run each unless the note says otherwise, so close results are not a ranking.</p><div id="combos"></div></section>
+<section id="prview" hidden><p id="checked"></p><div id="prlist"></div><h2>Not tracked yet</h2><p>Recent open or merged pull requests whose titles match our keywords. Nobody has read these yet.</p><div id="feed" class="prlist"></div></section>
+<section id="newsview" hidden><p id="newsinfo"></p><div id="newslist" class="prlist"></div></section>
+<section id="archview" hidden><h2>Easiest gains first</h2><p>Gain times how sure we are, divided by effort. The numbers in the grid are the places in the list.</p><div id="fruit"><div id="grid" role="img"></div><ol id="picks"></ol></div><h2>Where each one sits</h2><p id="archinfo"></p><ol id="layers"></ol></section>
+<section id="planview" hidden><p id="planinfo"></p><div id="days"></div><h2>What moved</h2><div id="planlog"></div></section>
+<section id="loopview" hidden><div id="now"></div><h2 id="h-asks">Questions</h2><ul id="asks"></ul><h2 id="h-proms">Promises</h2><ul id="proms"></ul><h2>Between every two actions</h2><p>An action is a test run, a build, a fix or a change to a setting. When one ends, these steps run in order before a new one is chosen. A run that is already queued may start while the last one is being written up, if it does not depend on its result.</p><ol id="steps"></ol><h2>What stops the loop</h2><ul id="stops"></ul><h2>Last actions</h2><div id="log"></div></section>
+</main>
+<footer class="in" id="foot"></footer>
+<dialog id="dlg" aria-labelledby="dt"><form id="f"><h2 id="dt">Card</h2>
+<label>Title<input id="f-title" required maxlength="160"></label>
+<label>Notes<textarea id="f-note" rows="5"></textarea></label>
+<label id="f-waitrow">Waiting for<input id="f-waits" maxlength="200" placeholder="A test, a person or another project"></label>
+<div class="two"><label>Column<select id="f-col"></select></label><label>Type<select id="f-kind"></select></label></div>
+<label>Priority<select id="f-pri"><option value="1">First</option><option value="2">Normal</option><option value="3">Later</option></select></label>
+<div class="two"><label>Gain<select id="f-gain"><option value="">Not rated</option><option value="1">Small</option><option value="2">Medium</option><option value="3">Large</option></select></label><label>Gain for<select id="f-helps"></select></label><label>Effort<select id="f-effort"><option value="">Not rated</option><option value="1">Small</option><option value="2">Medium</option><option value="3">Large</option></select></label><label>How sure<select id="f-sure"><option value="1">A guess</option><option value="2">Likely</option><option value="3">Measured</option></select></label></div>
+<label>Links, one per line<textarea id="f-links" rows="2" placeholder="https://"></textarea></label>
+<div class="end"><button class="go">Save</button><button type="button" class="plain" id="cancel">Cancel</button><button type="button" class="plain" id="del">Delete</button></div></form></dialog>
+<div id="undo" role="status" hidden><span id="undotext"></span><button id="undobtn">Undo</button></div>
+<script>
+(async()=>{
+// Where the board's data lives. data/board.json is the board. Served by `python3 board.py`, changes go straight into that file. On any other
+// server they stay in this browser until you download the file. With "edit": false in the file nobody can change anything.
+const store=await(async()=>{
+ const demo=new URLSearchParams(location.search).has('example'),path=demo?'example/board.json':'data/board.json';
+ const get=async()=>{const r=await fetch(path,{cache:'no-cache'});if(!r.ok)throw Error(r.status);return r.json()};
+ const good=b=>b&&typeof b==='object'&&typeof b.cards==='object'&&b.cards;
+ let board;try{board=await get();if(!good(board))throw Error('no cards')}catch(e){document.getElementById('playing').textContent=location.protocol==='file:'?'A browser does not read data from a double-clicked file. Run python3 board.py in this folder, then open http://localhost:8000.':'The board file '+path+' could not be read.';throw e}
+ const edit=board.config?.edit===true,home=edit&&!demo&&['localhost','127.0.0.1'].includes(location.hostname),key='port-board:'+location.pathname+':'+path,base=board.saved||'',hear=[];
+ let kept=null,note='';if(edit&&!home)try{kept=JSON.parse(localStorage.getItem(key))}catch{}
+ if(good(kept?.board)){if(kept.base!==base)note='The board file is newer than the changes in this browser. You see your own version. Press Start over to take the file.';board=kept.board}else kept=null;
+ const part=n=>n==='prstatus'?{all:board.prstatus||{}}:board[n]??={};
+ const tell=()=>hear.forEach(([n,f])=>f({docs:Object.entries(part(n)).map(([id,v])=>({id,data:()=>v})),metadata:{fromCache:false}}));
+ async function save(){
+  board.saved=new Date().toISOString();
+  if(home){const r=await fetch(path,{method:'PUT',headers:{'X-Port-Board':'1','Content-Type':'application/json'},body:JSON.stringify(board)});if(!r.ok)throw Error('save')}
+  else{localStorage.setItem(key,JSON.stringify({base,board}));kept=true}
+  tell();
+ }
+ const change=async f=>{if(!edit)throw{code:'invalid_argument'};const old=structuredClone(board);f();try{await save()}catch(e){board=old;tell();throw e}};
+ const db={collection:n=>({onSnapshot:f=>{hear.push([n,f]);f({docs:Object.entries(part(n)).map(([id,v])=>({id,data:()=>v})),metadata:{fromCache:false}})},add:v=>change(()=>{part(n)[Date.now().toString(36)+Math.random().toString(36).slice(2,6)]=v})}),
+  doc:p=>{const i=p.indexOf('/'),n=p.slice(0,i),id=p.slice(i+1);return{set:v=>change(()=>{part(n)[id]=v}),update:v=>change(()=>{part(n)[id]={...part(n)[id],...v}}),delete:()=>change(()=>{delete part(n)[id]})}}};
+ const give=(name,blob)=>{const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),60000)};
+ // A board that only shows looks for a newer file every five minutes.
+ if(!edit)setInterval(async()=>{if(document.hidden)return;try{const b=await get();if(good(b)&&b.saved!==board.saved){board=b;tell()}}catch{}},300000);
+ return{get config(){return board.config||{}},edit,home,demo,note,db,downloads:{save:async o=>give(o.filename,o.data)},
+  file:()=>give('board.json',new Blob([JSON.stringify(board,null,1)+'\n'],{type:'application/json'})),
+  open:async f=>{const b=JSON.parse(await f.text());if(!good(b))throw Error('no cards');await change(()=>{board=b})},
+  reset:()=>{localStorage.removeItem(key);location.reload()}};
+})();
+const CFG=store.config;
+const $=i=>document.getElementById(i),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const COLS=[['leads','Leads','Ideas and clues, not checked yet'],['backlog','Backlog','Can start now, in this order'],['doing','In progress','Running or being built'],['waiting','Waiting','Can\'t go on until something happens'],['done','Done','Finished, with the result']];
+const KINDS=[['issue','Issue'],['test','Test'],['fix','Fix'],['upstream','Upstream'],['feature','Feature']];
+const STAT=[['playing','In use now'],['candidate','Candidate'],['reference','Reference'],['out','Ruled out']];
+const USE=[['test','To test'],['ours','Ours'],['inuse','In our build'],['watch','Watching'],['later','Later'],['no','Not for us']];
+const PROJ=CFG.projects||{};
+const split=id=>{const i=id.lastIndexOf('-');return[id.slice(0,i),id.slice(i+1)]};
+const PRI={1:'First',2:'',3:'Later'};
+const GAIN={1:'Small',2:'Medium',3:'Large'},EFF={1:'small',2:'medium',3:'large'},SURE={1:'a guess so far',2:'likely',3:'measured'},FOR=[['fps','frame rate'],['smooth','smoothness'],['stability','stability'],['picture','the picture']];
+const rated=c=>[1,2,3].includes(+c.gain)&&[1,2,3].includes(+c.effort),score=c=>c.gain*(c.sure||1)/c.effort,rate=c=>rated(c)?`${GAIN[c.gain]} gain${c.helps?' for '+label(FOR,c.helps):''}, ${EFF[c.effort]} effort, ${SURE[c.sure]||SURE[1]}`:'';
+const fruit=()=>[...cards].filter(([,c])=>c.col!=='done'&&rated(c)).sort((a,b)=>score(b[1])-score(a[1])||a[1].effort-b[1].effort||b[1].gain-a[1].gain||String(a[1].title).localeCompare(String(b[1].title)));
+const opts=(a,v)=>a.map(([k,n])=>`<option value="${k}"${k===v?' selected':''}>${n}</option>`).join('');
+let db=null,cards=new Map(),combos=new Map(),prs=new Map(),stat=new Map(),loop=new Map(),editing=null,undo=null,ut=0,got={cards:false,combos:false};
+const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+const say=t=>{$('note').textContent=t||'';$('note').hidden=!t};
+$('kind').innerHTML='<option value="">All types</option>'+opts(KINDS);$('f-kind').innerHTML=opts(KINDS);$('f-helps').innerHTML=opts(FOR.map(([k,n])=>[k,n[0].toUpperCase()+n.slice(1)]));$('f-col').innerHTML=opts(COLS);
+$('cols').innerHTML=COLS.map(([k,n,d])=>`<section class="col" data-col="${k}" id="col-${k}"><h2>${n}<span></span></h2><p>${d}</p><div></div></section>`).join('');
+$('col-doing').insertAdjacentHTML('beforebegin','<section class="col" id="col-plan"><h2>Scheduled<span></span></h2><p>Next in the <a href="#calendar" style="color:inherit">test queue</a></p><div></div></section>');
+$('jump').innerHTML=COLS.toSpliced(2,0,['plan','Scheduled']).map(([k,n])=>`<button data-to="${k}">${n}</button>`).join('');
+$('proj').innerHTML='<option value="">All projects</option>'+opts(Object.entries(PROJ).map(([k,v])=>[k,v[0]]));
+const label=(list,k)=>(list.find(x=>x[0]===k)||[,''])[1];
+// What a waiting card waits for. `test`: the id of a planned test, whose time comes from the calendar; `look`: the day to look again.
+function waits(c){
+ const w=String(c.waits||'').trim();if(!w)return{text:'It doesn\'t say for what',when:'',stuck:true};
+ const b=(loop.get('plan')?.blocks||[]).filter(b=>b&&c.test&&b.id===c.test).at(-1);
+ if(b){const o={running:'running now',planned:'in the test queue',tentative:'provisionally in the test queue',done:'that test is over, so this can go on',stopped:'that test was stopped'}[b.state];return{text:w,when:o||'',stuck:b.state==='done'||b.state==='stopped'}}
+ const late=c.look&&c.look<today();return{text:w,when:!c.look?'':c.look===today()?'today':(late?'should have been looked at on ':'look again on ')+day(c.look),stuck:!!late}}
+const cardHTML=(id,c)=>`<h3>${esc(c.title)}</h3>${c.col==='waiting'?(w=>`<p class="waits${w.stuck?' stuck':''}"><b>Waiting for:</b> ${esc(w.text)}${w.when?` (${esc(w.when)})`:''}</p>`)(waits(c)):''}${c.note?`<p>${esc(c.note)}</p>`:''}<span class="tag${+c.pri===1?' first':''}">${esc([label(KINDS,c.kind),PRI[c.pri]].filter(Boolean).join(', '))}</span>${rated(c)&&c.col!=='done'?`<br><span class="tag">${esc(rate(c))}</span>`:''}<div>${(Array.isArray(c.links)?c.links:[]).filter(l=>/^https:\/\//.test(l)).map(l=>`<a href="${esc(l)}" target="_blank" rel="noopener">${esc(l.replace(/^https:\/\/(github\.com\/)?/,'').replace(/#.*/,'').slice(0,44))}</a>`).join('')}</div><div class="act"><select id="mv-${esc(id)}" aria-label="Move to column">${opts(COLS,c.col)}</select><button id="ed-${esc(id)}" data-edit="${esc(id)}">Edit</button></div>`;
+const els=new Map();
+function draw(){
+ const q=$('q').value.trim().toLowerCase(),k=$('kind').value,hit=o=>!q||JSON.stringify(o).toLowerCase().includes(q);
+ for(const [key] of COLS){
+  const box=$('col-'+key),list=box.querySelector('div');
+  const rows=[...cards].filter(([,c])=>(COLS.some(x=>x[0]===c.col)?c.col:'leads')===key&&hit(c)&&(!k||c.kind===k)).sort((a,b)=>key==='done'?String(b[1].updated).localeCompare(String(a[1].updated))||(a[1].order||0)-(b[1].order||0):(a[1].pri||2)-(b[1].pri||2)||(a[1].order||0)-(b[1].order||0));
+  box.querySelector('h2 span').textContent=rows.length;
+  const want=rows.map(([id,c])=>{const h=cardHTML(id,c);let e=els.get(id);if(!e){e=document.createElement('article');e.className='card';e.draggable=true;e.dataset.id=id;els.set(id,e)}if(e._h!==h){const f=e.contains(document.activeElement)&&document.activeElement.id;e.innerHTML=h;e._h=h;if(f)$(f)?.focus()}return e});
+  [...list.children].forEach(e=>want.includes(e)||e.remove());
+  want.forEach((e,i)=>{if(list.children[i]!==e)list.insertBefore(e,list.children[i]||null)});
+ }
+ const rank=s=>{const i=STAT.findIndex(x=>x[0]===s);return i<0?9:i};
+ const cs=[...combos].sort((a,b)=>rank(a[1].status)-rank(b[1].status)||(a[1].errors??1e9)-(b[1].errors??1e9)||(a[1].order||0)-(b[1].order||0));
+ const num=(t,v,u,bad)=>v==null?'':`<div><dt>${t}</dt><dd${bad?' class="bad"':''}>${esc(v)+(u||'')}</dd></div>`;
+ const h=cs.filter(([,c])=>hit(c)).map(([id,c])=>`<article class="combo"><div><span class="tag${c.status==='playing'?' first':''}">${esc(label(STAT,c.status))}</span><h3>${esc(c.name)}</h3><p>${esc(c.note)}</p><code>${esc(c.settings)}</code><p>${esc(c.runs)}</p><div class="act"><select id="st-${esc(id)}" data-combo="${esc(id)}" aria-label="Status">${opts(STAT,c.status)}</select></div></div><dl>${num('Driver errors',c.errors==null?null:Number(c.errors).toLocaleString('en-GB'),'',c.errors>0)}${num('Slowest view, average',c.fps,' fps',c.fps<28)}${num('Stutters over 100 ms',c.hitches)}${num('Longest stutter',c.worst,' ms')}${num('Most card memory',c.card==null?null:Number(c.card).toLocaleString('en-GB'),' MiB')}${num('Session',c.minutes,' min')}</dl></article>`).join('');
+ if($('combos')._h!==h){$('combos').innerHTML=h||'<p>No combinations match.</p>';$('combos')._h=h}
+ drawPrs(hit);drawNews(hit);drawArch();drawLoop();drawPlan(hit,k);
+ const now=cs.find(([,c])=>c.status==='playing');
+ if(got.combos)$('playing').innerHTML=now?`In use now: <b>${esc(now[1].name)}</b>`:'';
+ if(got.cards&&!cards.size)say('No cards yet. Add the first one.');
+}
+const when=t=>{const d=new Date(t);return isNaN(d)?'':d.toLocaleString('en-GB',{day:'numeric',month:'short',...(/T/.test(t)?{hour:'2-digit',minute:'2-digit'}:{})})};
+const day=t=>{const d=new Date(t+'T12:00');return isNaN(d)?'':d.toLocaleDateString('en-GB',{day:'numeric',month:'short'})};
+const put=(el,h)=>{if(el._h===h)return;const f=el.contains(document.activeElement)&&document.activeElement.id;el.innerHTML=h;el._h=h;if(f)$(f)?.focus()};
+function prRow(id,s,p){const[k,n]=split(id),P=PROJ[k];if(!P||!/^\d+$/.test(n))return'';const st=s?.state?s.state[0].toUpperCase()+s.state.slice(1):'State not fetched yet';return`<article class="pr"><div><h3><a href="${esc(P[1]+n)}" target="_blank" rel="noopener">${esc(s?.title||P[0]+' #'+n)}</a></h3>${p?.why?`<p class="why">${esc(p.why)}</p>`:''}<p>${esc([P[0]+' #'+n,s?.author,st,s?.changed&&'changed '+day(s.changed)].filter(Boolean).join(', '))}</p>${s?.news?`<p><b>Changed: ${esc(s.news)}</b></p>`:''}</div>${p?`<select id="use-${esc(id)}" data-use="${esc(id)}" aria-label="What we do with it">${opts(USE,p.use)}</select>`:`<button id="tr-${esc(id)}" data-track="${esc(id)}">Track</button>`}</article>`}
+function drawPrs(hit){
+ const all=stat.get('all')||{},items=all.items||{},want=$('proj').value,ok=(id,o)=>(!want||split(id)[0]===want)&&hit(o);
+ put($('prlist'),USE.map(([u,n])=>{const rows=[...prs].filter(([id,p])=>(USE.some(x=>x[0]===p.use)?p.use:'watch')===u&&ok(id,[id,PROJ[split(id)[0]]?.[0],p,items[id]])).sort((a,b)=>String(items[b[0]]?.changed||'').localeCompare(String(items[a[0]]?.changed||''))||a[0].localeCompare(b[0]));return rows.length?`<h2>${n} (${rows.length})</h2><div class="prlist">${rows.map(([id,p])=>prRow(id,items[id],p)).join('')}</div>`:''}).join('')||'<p>No tracked pull requests match.</p>');
+ const feed=(Array.isArray(all.feed)?all.feed:[]).filter(x=>!prs.has(x.id)&&ok(x.id,[x,PROJ[split(x.id)[0]]?.[0]]));
+ put($('feed'),feed.map(x=>prRow(x.id,x)).join('')||'<p style="padding:14px 16px">Nothing new here.</p>');
+ $('checked').textContent=all.checked?'Projects last checked '+when(all.checked)+'.'+(all.failed?.length?' Some could not be reached: '+all.failed.join('; '):''):'The projects have not been checked yet.';
+}
+function drawNews(hit){
+ const d=loop.get('news')||{},L=(Array.isArray(d.items)?d.items:[]).filter(x=>x&&hit(x)).sort((a,b)=>String(b.at).localeCompare(String(a.at)));
+ put($('newslist'),L.map(x=>`<article class="pr"><div><h3>${/^https:\/\//.test(x.url)?`<a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.title)}</a>`:esc(x.title)}</h3><p>${esc([x.proj,when(x.at)].filter(Boolean).join(', '))}</p><p class="why">${esc(x.text)}</p>${x.us?`<p class="why"><b>For us:</b> ${esc(x.us)}</p>`:''}</div></article>`).join('')||`<p style="padding:14px 16px">${$('q').value.trim()?'No news matches your search.':'No news yet.'}</p>`);
+ $('newsinfo').textContent=d.checked?'Newest first. Projects last searched '+when(d.checked)+'.':'';
+}
+const ARROW=u=>`<svg viewBox="0 0 14 30" aria-hidden="true"><path d="${u?'M7 29V3M2 9l5-7 5 7':'M7 1v26M2 21l5 7 5-7'}" fill="none" stroke="currentColor" stroke-width="2"/></svg>`;
+const layers=()=>{const a=loop.get('arch')?.layers;return(Array.isArray(a)?a:[]).filter(Boolean).map(l=>{const items=(Array.isArray(l.items)?l.items:[]).filter(Boolean).map(i=>{const c=i.card&&cards.get(i.card);return{...i,on:c?.col==='doing',s:c&&rated(c)&&c.col!=='done'?score(c):0,state:c?[label(COLS,c.col),c.col==='done'?'':rate(c)].filter(Boolean).join('. '):i.state||''}}).sort((a,b)=>b.s-a.s);return{...l,items,on:items.some(i=>i.on)}})};
+function drawArch(){
+ const F=fruit(),lv=id=>(loop.get('arch')?.layers||[]).find(l=>(l.items||[]).some(i=>i.card===id))?.name;
+ put($('picks'),F.map(([id,c])=>`<li><h3>${esc(c.title)}</h3><p>${esc(rate(c))}</p><p class="why">${esc([c.why,[lv(id)&&'Level: '+lv(id),label(COLS,c.col)].filter(Boolean).join('. ')+'.'].filter(Boolean).join(' '))}</p></li>`).join('')||'<li><h3>No open card is rated yet.</h3></li>');
+ put($('grid'),[3,2,1].map(g=>`<span>${GAIN[g]}<br>gain</span>`+[1,2,3].map(e=>`<div class="cell${g===3&&e===1?' best':''}">${F.map(([,c],i)=>+c.gain===g&&+c.effort===e?`<b>${i+1}</b>`:'').join('')}</div>`).join('')).join('')+'<span></span>'+[1,2,3].map(e=>`<span>${GAIN[e]}</span>`).join('')+'<span></span><span class="ax">Effort</span>');
+ $('grid').setAttribute('aria-label','Open cards by gain and effort. '+F.map(([,c],i)=>`${i+1}: ${GAIN[c.gain]} gain, ${EFF[c.effort]} effort`).join('. '));
+ const L=layers(),u=loop.get('arch')?.updated;
+ $('archinfo').textContent=L.length?'The way from the driver down to our settings. As a rule, the higher up a problem sits, the harder it is for us to change.'+(u?' Last updated '+day(u)+'.':''):'The diagram has not loaded.';
+ put($('layers'),L.map((l,i)=>`<li><div class="layer${l.on?' on':''}"><div>${l.on?'<p class="here">Being tested now</p>':''}<h2>${esc(l.name)}</h2><p>${esc(l.what)}</p><dl><dt>Made by</dt><dd>${esc(l.maker)}</dd><dt>Our reach</dt><dd>${esc(l.reach)}</dd><dt>A change costs</dt><dd>${esc(l.cost)}</dd></dl></div><ul>${l.items.map(x=>`<li>${/^https:\/\//.test(x.url)?`<a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.t)}</a>`:esc(x.t)}${x.state?`<span>${esc(x.state)}</span>`:''}</li>`).join('')}</ul></div>${i<L.length-1?`<div class="hop"><span>${ARROW(1)}${esc(l.up)}</span><span>${ARROW(0)}${esc(l.down)}</span></div>`:''}</li>`).join(''));
+}
+function drawLoop(){
+ const d=loop.get('steps')||{},n=loop.get('now')||{},L=a=>Array.isArray(a)?a:[];
+ put($('steps'),L(d.steps).map((x,i)=>`<li${i+1===+n.step?' class="on" aria-current="step"':''}><h3>${esc(x.title)}</h3><p>${esc(x.text)}</p>${x.done?`<p class="ok"><b>Done when:</b> ${esc(x.done)}</p>`:''}</li>`).join('')||'<li><p>The steps have not loaded.</p></li>');
+ const op=loop.get('open')||{};for(const[k,e]of[['asks',op.questions],['proms',op.promises]]){$('h-'+k).hidden=$(k).hidden=!L(e).length;put($(k),L(e).map(x=>`<li>${esc(x)}</li>`).join(''))}
+ put($('stops'),L(d.stops).map(x=>`<li>${esc(x)}</li>`).join(''));
+ put($('now'),`<h2>${esc(n.action||'Nothing is running')}</h2>${n.since?`<p>Since ${esc(when(n.since))}${n.until?', due about '+esc(when(n.until)):''}</p>`:''}${n.next?`<p>Next: ${esc(n.next)}</p>`:''}${n.updated?`<p>Board last updated ${esc(when(n.updated))}</p>`:''}${n.ordered?`<p>Backlog last put in order ${esc(when(n.ordered))}</p>`:''}`);
+ put($('log'),L(n.log).map(x=>`<p><span>${esc(when(x.at))}</span>${esc(x.text)}</p>`).join('')||'<p>No actions recorded yet.</p>');
+}
+const hm=t=>t.slice(11,16),mins=(a,b)=>Math.round((new Date(b)-new Date(a))/6e4),dur=m=>m<60?m+' min':Math.floor(m/60)+' h'+(m%60?' '+m%60+' min':'');
+const STATE={done:'Done',running:'Running now',planned:'Planned',tentative:'Provisional',stopped:'Stopped'};
+function drawPlan(hit,kind){
+ // A block may have times ("start", "end") or only a day, or neither: then it is a place in the queue.
+ const p=loop.get('plan')||{},L=(Array.isArray(p.blocks)?p.blocks:[]).filter(b=>b&&b.title&&STATE[b.state]),t=b=>/T\d\d:\d\d/.test(b.start||'')&&/T\d\d:\d\d/.test(b.end||'');
+ const span=b=>t(b)?[day(b.start.slice(0,10))+', '+hm(b.start)+' to '+hm(b.end),dur(mins(b.start,b.end))].join(', '):b.day?day(b.day):'';
+ const next=L.filter(b=>(b.state==='planned'||b.state==='tentative')&&hit(b)&&(!kind||cards.get(b.card)?.kind===kind)),box=$('col-plan');
+ box.querySelector('h2 span').textContent=next.length;
+ put(box.querySelector('div'),next.map(b=>`<article class="card">${t(b)?`<span class="when">${esc(span(b))}</span>`:''}<h3>${esc(b.title)}</h3>${cards.has(b.card)?`<p>For: ${esc(cards.get(b.card).title)}</p>`:''}${b.state==='tentative'?'<span class="tag">Provisional</span>':''}</article>`).join('')||'<p>Nothing is scheduled.</p>');
+ const row=b=>`<div class="slot ${esc(b.state)}"><time></time><div><h3>${esc(b.title)}</h3><p>${esc([STATE[b.state],span(b)].filter(Boolean).join(', '))}</p>${b.ask?`<p><b>Question:</b> ${esc(b.ask)}</p>`:''}${b.then&&b.state!=='done'?`<p><b>What it decides:</b> ${esc(b.then)}</p>`:''}${b.stop&&b.state!=='done'&&b.state!=='stopped'?`<p><b>Ends early on:</b> ${esc(b.stop)}</p>`:''}${b.note?`<p>${esc(b.note)}</p>`:''}</div></div>`;
+ const part=(n,a)=>a.length?`<section><h2>${n}</h2>${a.map(row).join('')}</section>`:'';
+ put($('days'),part('Now and next',[...L.filter(b=>b.state==='running'),...L.filter(b=>b.state==='planned'||b.state==='tentative')])+part('Finished',L.filter(b=>b.state==='done'||b.state==='stopped').reverse())||'<p>Nothing is planned.</p>');
+ $('planinfo').textContent='Every test has one question, and says beforehand what each answer decides.';
+}
+// The whole board as a short report on A4, whatever the search and filters show.
+const LIB='https://cdnjs.cloudflare.com/ajax/libs/',load=u=>new Promise((ok,no)=>{const e=document.createElement('script');e.src=LIB+u;e.onload=ok;e.onerror=()=>no(Error('library'));document.head.append(e)});
+const plain=t=>String(t??'').replace(/[\u2018\u2019]/g,"'").replace(/[\u201c\u201d]/g,'"').replace(/[\u2013\u2014]/g,'-').replace(/\u2026/g,'...').replace(/\u00a0/g,' ').replace(/[^\x09\x0a\x20-\x7e\xa1-\xff]/g,'');
+const gist=(t,min=110,max=240)=>{t=plain(t).replace(/\s*\n+\s*/g,' ').replace(/^((New, |Done )?\d{1,2} [A-Z][a-z]{2}(, \d\d:\d\d)?[.:,]\s*)+/,'').replace(/^priority check: /i,'').replace(/^./,c=>c.toUpperCase());let o='';for(const x of t.split(/(?<=[.!?]) +(?=[A-Z0-9#])/)){if(o&&(o.length>=min||(o+x).length>max))break;o+=(o?' ':'')+x}return o.length>max?o.slice(0,o.lastIndexOf(' ',max))+'...':o};
+function report(){
+ const {jsPDF}=window.jspdf,d=new jsPDF({unit:'mm',format:'a4'}),W=210,M=14,TITLE=[184,24,100],INK=[42,16,48],SOFT=[101,78,116];let y=0;
+ const L=a=>Array.isArray(a)?a:[],n=loop.get('now')||{},plan=loop.get('plan')||{},steps=loop.get('steps')||{},all=stat.get('all')||{},items=all.items||{};
+ const text=(t,size,o={})=>{d.setFont('helvetica',o.bold?'bold':'normal');d.setFontSize(size);d.setTextColor(...(o.color||INK));const ls=d.splitTextToSize(plain(t),o.w||W-2*M),h=size*.45;for(const l of ls){if(y+h>280){d.addPage();y=18}d.text(l,M,y+h*.8);y+=h}y+=o.gap??1.5};
+ const head=t=>{if(y>245){d.addPage();y=18}y+=5;text(t,16,{bold:1,color:TITLE,gap:1.5})},sub=t=>{if(y>262){d.addPage();y=18}y+=2;text(t,11,{bold:1,gap:1})};
+ const table=(cols,body,widths={},links)=>{if(!body.length){text('Nothing here.',9.5,{color:SOFT});return}d.autoTable({startY:y,margin:{left:M,right:M,top:16,bottom:16},head:cols?[cols]:undefined,body:body.map(r=>r.map(plain)),theme:'plain',styles:{font:'helvetica',fontSize:9,cellPadding:{top:1.4,bottom:1.4,left:1.5,right:1.5},textColor:INK,overflow:'linebreak',valign:'top'},headStyles:{fontStyle:'bold',textColor:SOFT,fontSize:8.5},columnStyles:widths,rowPageBreak:'avoid',didDrawCell:c=>{if(c.section!=='body')return;if(c.column.index===0){d.setDrawColor(228,214,234);d.setLineWidth(.2);d.line(M,c.cell.y,W-M,c.cell.y)}const u=links?.[c.row.index];if(u&&c.column.index===0)d.link(c.cell.x,c.cell.y,c.cell.width,c.cell.height,{url:u})}});y=d.lastAutoTable.finalY+2};
+ for(let i=0,S=[[50,20,101],[122,31,124],[217,58,134],[255,143,107]];i<60;i++){const k=i/60*3,a=S[k|0],b=S[(k|0)+1],f=k%1;d.setFillColor(...a.map((v,j)=>Math.round(v+(b[j]-v)*f)));d.rect(0,i/2,W,.8,'F')}d.setFont('helvetica','bold');d.setFontSize(22);d.setTextColor(255,255,255);d.text(plain(CFG.title||'Port board'),M,14);d.setFont('helvetica','normal');d.setFontSize(10.5);
+ d.text(plain('Report of '+new Date().toLocaleString('en-GB',{day:'numeric',month:'long',year:'numeric',hour:'2-digit',minute:'2-digit'})),M,21.5);y=35;
+ const pl=[...combos.values()].find(c=>c.status==='playing'),rows=k=>[...cards.values()].filter(c=>(COLS.some(x=>x[0]===c.col)?c.col:'leads')===k).sort((a,b)=>k==='done'?String(b.updated).localeCompare(String(a.updated)):(a.pri||2)-(b.pri||2)||(a.order||0)-(b.order||0));
+ table(null,[['In use now',pl?pl.name:'No build is marked'],['Running now',(n.action||'Nothing')+(n.since?', since '+when(n.since):'')],['Next',n.next||''],['Backlog order','Last checked '+(n.ordered?when(n.ordered):'at an unknown time')],['Cards',COLS.map(([k,t])=>rows(k).length+' '+t.toLowerCase()).join(', ')]],{0:{cellWidth:30,fontStyle:'bold'}});
+ const op=loop.get('open')||{};for(const[t,e]of[['Questions',L(op.questions)],['Promises to others',L(op.promises)]])if(e.length){sub(t);table(null,e.map(x=>[x]))}
+ head('Board');for(const k of ['doing','waiting','backlog','leads']){const c=rows(k);sub(label(COLS,k)+' ('+c.length+')');table(null,c.map(x=>[x.title,k==='waiting'?(w=>'Waiting for: '+w.text+(w.when?' ('+w.when+')':''))(waits(x)):gist(x.note),PRI[x.pri]||'Normal']),{0:{cellWidth:56,fontStyle:'bold'},2:{cellWidth:16,textColor:SOFT}})}
+ const dn=rows('done');sub('Done ('+dn.length+')');table(null,dn.map(x=>[x.title,gist(x.note,60,150)]),{0:{cellWidth:72}});
+ head('Test queue');table(['What','Question','Status'],L(plan.blocks).filter(x=>x&&x.title).map(x=>[x.title,x.ask||'',STATE[x.state]||'']),{0:{cellWidth:66,fontStyle:'bold'},2:{cellWidth:26}});
+ head('Best builds');text('One run each unless the note says otherwise, so close results are not a ranking.',9.5,{color:SOFT});
+ const rank=s=>{const i=STAT.findIndex(x=>x[0]===s);return i<0?9:i},num=v=>v==null?'-':Number(v).toLocaleString('en-GB');
+ table(['Build','Slowest view','Driver errors','Stutters','Longest','Card','Result'],[...combos.values()].sort((a,b)=>rank(a.status)-rank(b.status)||(a.errors??1e9)-(b.errors??1e9)).map(c=>[c.name+'\n'+label(STAT,c.status)+(c.minutes?', '+c.minutes+' min':''),c.fps==null?'-':c.fps+' fps',num(c.errors),num(c.hitches),c.worst==null?'-':c.worst+' ms',c.card==null?'-':num(c.card)+' MiB',gist(c.note,60,200)]),{0:{cellWidth:43,fontStyle:'bold'},1:{cellWidth:17},2:{cellWidth:16},3:{cellWidth:16},4:{cellWidth:16},5:{cellWidth:18}});
+ head('Pull requests');for(const[u,t]of USE){const P=[...prs].filter(([,p])=>(USE.some(x=>x[0]===p.use)?p.use:'watch')===u).sort((a,b)=>a[0].localeCompare(b[0]));if(!P.length)continue;sub(t+' ('+P.length+')');table(null,P.map(([id,p])=>{const[k,no]=split(id);return[(PROJ[k]?.[0]||k)+' #'+no,p.why?gist(p.why,40,170):items[id]?.title||'',items[id]?.state||'']}),{0:{cellWidth:44,fontStyle:'bold'},2:{cellWidth:16,textColor:SOFT}},P.map(([id])=>{const[k,no]=split(id);return PROJ[k]&&PROJ[k][1]+no}))}
+ head('News');table(null,[...L(loop.get('news')?.items)].sort((a,b)=>String(b.at).localeCompare(String(a.at))).slice(0,10).map(x=>[x.title+'\n'+[x.proj,when(x.at)].filter(Boolean).join(', '),gist(x.text,60,220)+(x.us?' For us: '+gist(x.us,40,160):'')]),{0:{cellWidth:62,fontStyle:'bold'}},[...L(loop.get('news')?.items)].sort((a,b)=>String(b.at).localeCompare(String(a.at))).slice(0,10).map(x=>x.url));
+ head('Easiest gains first');text('Gain times how sure we are, divided by effort.',9.5,{color:SOFT});table(null,fruit().map(([,c],i)=>[String(i+1),c.title,rate(c)+(c.why?'\n'+c.why:'')]),{0:{cellWidth:8,textColor:SOFT},1:{cellWidth:70,fontStyle:'bold'}});
+ head('Architecture');text('From the driver down to our settings. As a rule, the higher up a problem sits, the harder it is for us to change.',9.5,{color:SOFT});table(['Level','Our reach','What we know there'],layers().map(l=>[l.name,l.reach,l.items.map(i=>i.t+(i.state?' ('+i.state+')':'')).join('\n')]),{0:{cellWidth:44,fontStyle:'bold'},1:{cellWidth:44}});
+ head('The loop');table(['','Step','Done when'],L(steps.steps).map((x,i)=>[String(i+1),x.title,x.done||gist(x.text,40,150)]),{0:{cellWidth:8,textColor:SOFT},1:{cellWidth:56,fontStyle:'bold'}});
+ sub('Last actions');table(null,L(n.log).slice(0,5).map(x=>[when(x.at),x.text]),{0:{cellWidth:28,textColor:SOFT}});
+ const N=d.getNumberOfPages();for(let i=1;i<=N;i++){d.setPage(i);d.setFont('helvetica','normal');d.setFontSize(8.5);d.setTextColor(...SOFT);d.text(plain(CFG.title||'Port board'),M,290);d.text(i+' of '+N,W-M,290,{align:'right'})}
+ d.setProperties({title:CFG.title||'Port board'});return d.output('blob');
+}
+let saver=null;
+$('pdf').onclick=async()=>{const b=$('pdf');if(!got.cards||!got.combos){say('The board is still loading. Try again in a moment.');return}b.disabled=true;b.textContent='Making the PDF';say('');
+ try{if(!window.jspdf){await load('jspdf/2.5.2/jspdf.umd.min.js');await load('jspdf-autotable/3.8.4/jspdf.plugin.autotable.min.js')}const f=report();
+  try{await saver.save({filename:'board-'+today()+'.pdf',data:f})}catch{say('The PDF was not saved. Press Export PDF to try again.')}}
+ catch(e){console.error(e);say(e.message==='library'?'The PDF maker did not load. Check your connection and try again.':'The PDF could not be made.')}
+ b.disabled=false;b.textContent='Export PDF'};
+const fail=e=>say(e?.code==='invalid_argument'?'You can read this board but not change it.':e?.code==='quota_exceeded'?'The board is full. Delete some old cards.':'That did not save. Try again.');
+let chain=Promise.resolve();
+const write=fn=>{if(!db){say('Not connected, so nothing can be saved.');return Promise.resolve(false)}const p=chain.then(fn).then(()=>true,e=>{fail(e);draw();return false});chain=p;return p};
+const change=(id,p)=>write(()=>db.doc('cards/'+id).update({...p,updated:today()}));
+function offer(t,fn){undo=fn;$('undotext').textContent=t;$('undo').hidden=false;clearTimeout(ut);ut=setTimeout(()=>$('undo').hidden=true,9000)}
+async function move(id,col){const c=cards.get(id);if(!c||c.col===col)return;const old=c.col;if(await change(id,{col}))offer('Moved to '+label(COLS,col),()=>change(id,{col:old}))}
+function open(id,v){editing=id;const c=v||(id?cards.get(id):{col:'leads',kind:'issue',pri:2});$('dt').textContent=id?'Edit card':'Add card';$('f-title').value=c.title||'';$('f-note').value=c.note||'';$('f-waits').value=c.waits||'';$('f-col').value=c.col;$('f-waitrow').hidden=c.col!=='waiting';$('f-kind').value=c.kind;$('f-pri').value=c.pri||2;$('f-gain').value=c.gain||'';$('f-helps').value=c.helps||'fps';$('f-effort').value=c.effort||'';$('f-sure').value=c.sure||1;$('f-links').value=(Array.isArray(c.links)?c.links:[]).join('\n');$('del').hidden=!id;$('dlg').showModal()}
+$('f-col').onchange=()=>{$('f-waitrow').hidden=$('f-col').value!=='waiting';if(!$('f-waitrow').hidden)$('f-waits').focus()};
+const form=()=>({title:$('f-title').value.trim(),note:$('f-note').value.trim(),waits:$('f-waits').value.trim(),col:$('f-col').value,kind:$('f-kind').value,pri:+$('f-pri').value,gain:+$('f-gain').value||0,helps:$('f-helps').value,effort:+$('f-effort').value||0,sure:+$('f-sure').value,links:$('f-links').value.split('\n').map(s=>s.trim()).filter(Boolean)});
+$('add').onclick=()=>open(null);$('cancel').onclick=()=>$('dlg').close();
+$('f').onsubmit=async e=>{e.preventDefault();const v=form();if(!v.title)return;if(v.col==='waiting'&&!v.waits){$('dt').textContent='Say what it is waiting for';$('f-waits').focus();return}if(editing&&v.waits!==(cards.get(editing)?.waits||''))v.test='';const id=editing;const ok=id?await change(id,v):await write(()=>db.collection('cards').add({...v,order:Date.now(),updated:today()}));if(ok){say('');$('dlg').close()}else $('dt').textContent='Not saved: try again'};
+$('del').onclick=async()=>{const id=editing,old=cards.get(id);if(!old)return;if(await write(()=>db.doc('cards/'+id).delete())){$('dlg').close();offer('Card deleted',()=>write(()=>db.doc('cards/'+id).set({...old})))}};
+$('undobtn').onclick=()=>{$('undo').hidden=true;undo?.()};
+$('cols').addEventListener('click',e=>{const b=e.target.closest('[data-edit]');if(b)open(b.dataset.edit)});
+$('cols').addEventListener('change',e=>{if(e.target.id.startsWith('mv-'))move(e.target.id.slice(3),e.target.value)});
+$('combos').addEventListener('change',e=>{const id=e.target.dataset.combo;if(id)write(()=>db.doc('combos/'+id).update({status:e.target.value,updated:today()}))});
+$('prlist').addEventListener('change',e=>{const id=e.target.dataset.use;if(!id)return;const old=prs.get(id)?.use,use=e.target.value;write(()=>db.doc('prs/'+id).update({use,updated:today()})).then(ok=>ok&&offer('Moved to '+label(USE,use),()=>write(()=>db.doc('prs/'+id).update({use:old}))))});
+$('feed').addEventListener('click',e=>{const id=e.target.dataset.track;if(!id)return;const[proj,num]=split(id);write(()=>db.doc('prs/'+id).set({proj,num:+num,use:'watch',why:'',updated:today()})).then(ok=>ok&&offer('Now under Watching',()=>write(()=>db.doc('prs/'+id).delete())))});
+$('jump').onclick=e=>{const k=e.target.dataset.to;if(k)$('col-'+k).scrollIntoView({inline:'start',block:'nearest'})};
+$('cols').addEventListener('dragstart',e=>{const c=e.target.closest?.('.card');if(c)e.dataTransfer.setData('text/plain',c.dataset.id)});
+document.querySelectorAll('.col[data-col]').forEach(c=>{c.ondragover=e=>{e.preventDefault();c.classList.add('over')};c.ondragleave=()=>c.classList.remove('over');c.ondrop=e=>{e.preventDefault();c.classList.remove('over');move(e.dataTransfer.getData('text/plain'),c.dataset.col)}});
+$('q').oninput=draw;$('kind').onchange=draw;$('proj').onchange=draw;
+function route(){const v=['#builds','#prs','#loop','#calendar','#news','#architecture'].includes(location.hash)?location.hash:'#board';$('boardview').hidden=$('kind').hidden=$('add').hidden=v!=='#board';$('results').hidden=v!=='#builds';$('prview').hidden=$('proj').hidden=v!=='#prs';$('loopview').hidden=v!=='#loop';$('planview').hidden=v!=='#calendar';$('newsview').hidden=v!=='#news';$('archview').hidden=v!=='#architecture';$('q').hidden=['#loop','#calendar','#architecture'].includes(v);document.querySelectorAll('nav a').forEach(a=>{if(a.hash===v){a.setAttribute('aria-current','page');const n=a.parentNode;n.scrollLeft=a.offsetLeft-n.offsetLeft-(n.clientWidth-a.offsetWidth)/2}else a.removeAttribute('aria-current')})}
+addEventListener('hashchange',route);route();draw();
+let slow=0;
+saver=store.downloads;$('pdf').hidden=false;
+document.body.classList.toggle('edit',store.edit);document.title=$('title').textContent=CFG.title||'Port board';
+const web=u=>/^https:\/\//.test(u||''),who=CFG.owner?(web(CFG.owner_url)?`<a href="${esc(CFG.owner_url)}">${esc(CFG.owner)}</a>`:esc(CFG.owner)):'';
+$('about').innerHTML=esc(CFG.about||'')+(who?` By ${who}.`:'');
+$('foot').innerHTML=(CFG.footer?`<p>${esc(CFG.footer)}</p>`:'')+(web(CFG.tool_url)?`<p>Use this board for your own project: <a href="${esc(CFG.tool_url)}">get it on GitHub</a>${store.demo?'':', or <a href="?example">try an empty one</a>'}.</p>`:'')+(store.demo?'<p>This is a try-out. Changes stay in this browser.</p>':'');
+document.querySelectorAll('nav a').forEach(a=>a.hidden=Array.isArray(CFG.tabs)&&!CFG.tabs.includes(a.hash.slice(1)));
+$('file').hidden=$('openfile').hidden=!store.edit;$('reset').hidden=!store.edit||store.home;$('file').onclick=store.file;
+$('reset').onclick=()=>{if(confirm('Throw away the changes in this browser and take the board file again?'))store.reset()};
+$('openfile').onclick=()=>$('pick').click();$('pick').onchange=async()=>{const f=$('pick').files[0];$('pick').value='';if(f)try{if(confirm('Replace this board with the one in '+f.name+'?'))await store.open(f)}catch{say('That file is not a board.')}};
+(async()=>{
+ db=store.db;
+ const sub=(name,map)=>db.collection(name).onSnapshot(s=>{map.clear();s.docs.forEach(d=>map.set(d.id,d.data()));if(!s.metadata.fromCache){got[name]=true;if(got.cards&&got.combos){clearTimeout(slow);say('')}}draw()},e=>{clearTimeout(slow);say('The connection to the board was lost. Reopen the page.')});
+ sub('cards',cards);sub('combos',combos);sub('prs',prs);sub('prstatus',stat);sub('loop',loop);if(store.note)say(store.note);
+})();
+})();
+</script></body></html>

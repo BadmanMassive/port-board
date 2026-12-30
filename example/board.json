@@ -1,0 +1,210 @@
+{
+ "config": {
+  "title": "My port",
+  "about": "What we test, what came of it, and what comes next.",
+  "owner": "",
+  "owner_url": "",
+  "tool_url": "https://github.com/BadmanMassive/port-board",
+  "footer": "",
+  "edit": true,
+  "projects": {
+   "mine": [
+    "My project",
+    "https://github.com/owner/repo/pull/"
+   ]
+  },
+  "tabs": [
+   "board",
+   "calendar",
+   "news",
+   "builds",
+   "prs",
+   "architecture",
+   "loop"
+  ]
+ },
+ "cards": {
+  "example-crash": {
+   "col": "backlog",
+   "kind": "issue",
+   "pri": 1,
+   "order": 0,
+   "title": "Example: crash when loading a save",
+   "note": "Say what happens, how often, and what you already know.\nNext: the one thing to do now.",
+   "gain": 3,
+   "effort": 2,
+   "sure": 2,
+   "helps": "stability",
+   "why": "One crash in about ten loads.",
+   "links": []
+  },
+  "example-setting": {
+   "col": "leads",
+   "kind": "test",
+   "pri": 2,
+   "order": 1,
+   "title": "Example: a setting somebody else found useful",
+   "note": "Not checked yet.",
+   "gain": 1,
+   "effort": 1,
+   "sure": 1,
+   "helps": "fps",
+   "links": []
+  }
+ },
+ "combos": {
+  "example": {
+   "name": "Example: version 1.0 with default settings",
+   "status": "playing",
+   "settings": "SOME_SETTING=1",
+   "runs": "Run A1",
+   "note": "What the run showed. Leave out the numbers you did not measure.",
+   "fps": 58,
+   "errors": 0,
+   "worst": 90,
+   "minutes": 20,
+   "order": 0
+  }
+ },
+ "prs": {},
+ "prstatus": {
+  "items": {}
+ },
+ "loop": {
+  "now": {
+   "step": 0,
+   "action": "",
+   "log": []
+  },
+  "steps": {
+   "steps": [
+    {
+     "title": "Check that the test was valid",
+     "text": "The right build with the right settings, run to its end. A test that was not valid proves nothing and is run again.",
+     "done": "The build, the settings and the end of the run are checked."
+    },
+    {
+     "title": "Read the result",
+     "text": "Crashes, errors, frame rate, stutters and memory, against the last run of the same kind. One run is a hint, not proof.",
+     "done": "Every stop is compared, and there is one sentence on what it means."
+    },
+    {
+     "title": "Write it down",
+     "text": "In the findings, in Best builds, and on the card the test belongs to. A failed test counts as much as a good one.",
+     "done": "The result is in every place where somebody would look for it."
+    },
+    {
+     "title": "Clean up",
+     "text": "What a ruled-out build leaves behind goes, between two runs and never during one.",
+     "done": "Nothing of a ruled-out build takes up space."
+    },
+    {
+     "title": "Check for news",
+     "text": "Replies, the project itself, projects with the same problem, drivers and libraries. Projects often take code in without closing the pull request, so the code decides, not the label.",
+     "done": "Every new item is answered, on the board, or not for us."
+    },
+    {
+     "title": "Follow up",
+     "text": "Has what each waiting card waits for happened? Then it moves on.",
+     "done": "Every waiting card names something that is still to come."
+    },
+    {
+     "title": "Share what is solid",
+     "text": "Tested results go to the project they help, saying what was not tested. Work of others keeps their name.",
+     "done": "It is posted, or the reason to wait is on the card."
+    },
+    {
+     "title": "Put the backlog in order",
+     "text": "Is the first card still the right one? Gain, times how sure we are, divided by effort. Crashes first, then the frame rate, then what other tests depend on.",
+     "done": "The cards and the test queue are in the same order."
+    },
+    {
+     "title": "Look for the answer without a test",
+     "text": "Old logs, the code and other projects come first. If someone has a fix, use or port it, with credit, before writing another.",
+     "done": "We know what only a test can answer, and whose work we build on."
+    },
+    {
+     "title": "Make the test earn its time",
+     "text": "One question, what each answer decides, the shortest run that can answer it, and when to stop early. If every answer leads to the same next step, it isn't run. Long tests are for a proposed build only.",
+     "done": "The question, what it decides and when it ends early are in the queue."
+    },
+    {
+     "title": "Check that it is safe, then start it",
+     "text": "The PC is free, versions are unchanged, there is disk space, and nothing is being built during a measurement.",
+     "done": "It runs, the next one is queued, and In progress shows only this."
+    },
+    {
+     "title": "Look for what was missed",
+     "text": "Runs without a result, cards that are stuck, a backlog out of order. python3 board.py check finds the last two.",
+     "done": "Nothing was missed."
+    }
+   ],
+   "stops": [
+    "The computer or the graphics driver hangs: find out why before the next run.",
+    "A version changed by itself: nothing measured before can be compared.",
+    "The disk is nearly full.",
+    "Someone wants to use the PC."
+   ]
+  },
+  "arch": {
+   "layers": [
+    {
+     "name": "Driver",
+     "what": "Sits right on the hardware.",
+     "maker": "The maker of the card",
+     "reach": "Little",
+     "cost": "High",
+     "down": "",
+     "up": "",
+     "items": []
+    },
+    {
+     "name": "The project itself",
+     "what": "The code you work on.",
+     "maker": "You and others",
+     "reach": "Full",
+     "cost": "A build and a test",
+     "down": "",
+     "up": "",
+     "items": [
+      {
+       "t": "Crash when loading",
+       "card": "example-crash"
+      }
+     ]
+    },
+    {
+     "name": "Settings",
+     "what": "What anybody can change without a build.",
+     "maker": "Everybody",
+     "reach": "Full",
+     "cost": "A short test",
+     "down": "",
+     "up": "",
+     "items": [
+      {
+       "t": "A setting somebody else found useful",
+       "card": "example-setting"
+      }
+     ]
+    }
+   ]
+  },
+  "plan": {
+   "blocks": [
+    {
+     "id": "a1",
+     "title": "Example: load the same save ten times",
+     "card": "example-crash",
+     "state": "planned",
+     "ask": "Does it still crash?",
+     "then": "Yes: read the log. No: play for an hour.",
+     "stop": "The first crash"
+    }
+   ]
+  },
+  "news": {
+   "items": []
+  }
+ }
+}
