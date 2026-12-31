@@ -63,8 +63,25 @@
    "loop"
   ]
  },
- "saved": "2026-12-30T23:31:00Z",
+ "saved": "2026-12-31T00:37:59Z",
  "cards": {
+  "base-101": {
+   "col": "waiting",
+   "kind": "fix",
+   "pri": 1,
+   "gain": 2,
+   "effort": 2,
+   "sure": 2,
+   "helps": "fps",
+   "updated": "2026-12-31",
+   "title": "Move our build to Tequila v1.0.1",
+   "note": "Release candidate 1 came out on 30 Dec in Ememas07's (Marc's) fork. It has 246 changes since v1.0.0. The makers say it has passed automated tests but has not been played as a whole.\nIn it: three of ours, the ray tracing room (after Avngr001), the loop guard (after trustno1-coder) and the ray tracing data kept whole (after dekrom and lysergia25).\nUseful for us: freshdyn0's shaders loaded ahead of their first draw, freshdyn0's lighter 3D model data on NVIDIA, less processor work per draw, and a new limit for fast driving.\nTo watch: street lamps now light the road from afar, and nobody has measured what that costs.\nOur changes are merged on top of it (31 Dec), not built yet. Queued: the build, its first start, then the same short drive on both versions, two each.",
+   "why": "246 changes, among them shaders loaded earlier and less work per draw. Later tests should run on the newest base.",
+   "links": [
+    "https://github.com/Ememas07/tequila/releases/tag/v1.0.1-rc1"
+   ],
+   "waits": "Its build, first start and comparison, queued behind the long test"
+  },
   "buffer-holes": {
    "col": "backlog",
    "kind": "fix",
@@ -213,7 +230,7 @@
    "helps": "fps",
    "updated": "2026-12-30",
    "title": "Free the card from unused pictures that were pinned",
-   "note": "Tested on 30 Dec in the fast city drive: letting pinned pictures go again gave no gain, 24 to 27 fps against 28 to 30 unchanged. 53 were pinned.\nTequila had already given back 714 MiB by itself.\nDarner's change (#1331) isn't needed as it is: Tequila has its own way.",
+   "note": "Tested on 30 Dec in the fast city drive: letting pinned pictures go again gave no gain, 24 to 27 fps against 28 to 30 unchanged. 53 were pinned.\nTequila had already given back 714 MiB by itself.\nTequila already does this in its own way, so Darner's change (#1331) would add little here.",
    "why": "No gain on the fast drive. How much memory the pinned ones hold is in the log and still to be read.",
    "links": [
     "https://git.gtahub.st/TrustNo1/Darner/pulls/1331"
@@ -276,6 +293,22 @@
     "https://github.com/recompdev/tequila/pull/292"
    ]
   },
+  "light-stalls": {
+   "col": "waiting",
+   "kind": "issue",
+   "pri": 1,
+   "order": 2,
+   "gain": 3,
+   "effort": 1,
+   "sure": 3,
+   "helps": "smooth",
+   "updated": "2026-12-30",
+   "title": "Light stalls: shaders came too late, by our own setting",
+   "note": "Noticed in play on 30 Dec: short stalls while the fps stayed the same. The log has 139 of them, about 2.6 a minute.\nPart of it was our own doing. We capped the number of shaders at 4,096 to save card memory. That switched off Tequila's early loading.\nSix short drives, two for each setting: with 4,096 the game waited 2.1 and 2.6 seconds for shaders, with 8,192 0.03 and 0.\nThe fps stay the same with 8,192. Without a cap they fall by 3, as the shaders take up the card.\nStalls in the drives: 31 with 4,096, 13 with 8,192, 9 without a cap.\nThe rest have no name yet. The newest build shows how busy each thread is, which helps with that.",
+   "why": "Shader waits from over 2 seconds to none in the same drive, at the same fps.",
+   "links": [],
+   "waits": "Another test"
+  },
   "lost-memory": {
    "col": "waiting",
    "kind": "issue",
@@ -287,7 +320,7 @@
    "helps": "fps",
    "updated": "2026-12-30",
    "title": "Frame rate falls over an hour: card memory builds up (cause found)",
-   "note": "BadmanMassive's session on 30 Dec: at Jason's 29.5 fps at the start, 17.6 an hour later, and back at about 30 after a restart.\nCause found the same night: the game's command lists each keep as much card memory as the longest one they ever held. vkd3d-proton never gives it back.\nA switch that replaces that memory after 100 uses: the limit on the card rose from 6,805 to 7,023 MiB within two minutes and stayed there. Switched off, it fell again.\nFps in the same drive: 27.8 without, 28.5 with it.\nNot known yet: whether it holds for an hour, and how much of the 950 MiB in BadmanMassive's play it brings back.",
+   "note": "BadmanMassive's session on 30 Dec: at Jason's 29.5 fps at the start, 17.6 an hour later, and back at about 30 after a restart.\nCause found the same night: the game's command lists each keep as much card memory as the longest one they ever held. vkd3d-proton keeps it on purpose, to use it again.\nA switch that replaces that memory after 100 uses: the limit on the card rose from 6,805 to 7,023 MiB within two minutes and stayed there. Switched off, it fell again.\nFps in the same drive: 27.8 without, 28.5 with it.\nNot known yet: whether it holds for an hour, and how much of the 950 MiB in BadmanMassive's play it brings back.",
    "why": "17.6 fps after an hour, about 30 after a restart, at the same spot.",
    "links": [],
    "waits": "Another test"
@@ -497,6 +530,21 @@
     "https://github.com/recompdev/tequila/pull/449"
    ],
    "waits": "Tequila to take in #449"
+  },
+  "thread-times": {
+   "col": "backlog",
+   "kind": "fix",
+   "pri": 3,
+   "order": 9,
+   "gain": 1,
+   "effort": 1,
+   "sure": 3,
+   "helps": "smooth",
+   "updated": "2026-12-30",
+   "title": "Tequila can't measure how busy its threads are on Linux",
+   "note": "Tequila asks Windows how long a thread was working. Wine doesn't have that call and always answers 0.\nSo the log says \"at work for 0 %\" every time, the list of busy threads stays empty, and Tequila never notices when the driver has lost its stored shaders.\nFix: ask in another way when the answer is 0. It is in our newest test build, next is offering it to Tequila.",
+   "why": "Small, but every Linux player has it, and we need the numbers for the stalls.",
+   "links": []
   },
   "upload-limits": {
    "col": "done",
@@ -1197,9 +1245,25 @@
  "loop": {
   "now": {
    "step": 11,
-   "action": "",
-   "updated": "2026-12-30",
+   "action": "Hour-long test of the build with both fixes",
+   "updated": "2026-12-31",
    "log": [
+    {
+     "at": "2026-12-31",
+     "text": "Tequila v1.0.1-rc1: our changes merged on top, build and comparison queued behind the long test."
+    },
+    {
+     "at": "2026-12-31",
+     "text": "Shaders kept: 8,192 is best. The waits for shaders are gone and the fps stay the same. Without a cap the game loses 3 fps."
+    },
+    {
+     "at": "2026-12-31",
+     "text": "Tequila v1.0.1-rc1 is out in Ememas07's fork, with three of our contributions. We follow that fork now, and our build moves to it after the hour-long test."
+    },
+    {
+     "at": "2026-12-30",
+     "text": "The public board is live."
+    },
     {
      "at": "2026-12-30",
      "text": "Part of the light stalls is our own setting: the cap on shaders switched off Tequila's early loading. Old logs show it. A comparison comes after the memory drive."
@@ -1211,18 +1275,6 @@
     {
      "at": "2026-12-30",
      "text": "BadmanMassive felt light stalls. Found 139 in the log: the card waits for the processor, often for a shader from disk. New card, third in line after the hang and the lost memory."
-    },
-    {
-     "at": "2026-12-30",
-     "text": "BadmanMassive's second session: 29 fps on average over 46 minutes, one bad stretch of two and a half minutes, no hang. Our numbers for turn smoothing are on #449."
-    },
-    {
-     "at": "2026-12-30",
-     "text": "The frame rate falls over an hour of play because card memory builds up: 29.5 fps at Jason's at the start, 17.6 after an hour, about 30 again after a restart. Finding that memory comes right after the hang."
-    },
-    {
-     "at": "2026-12-30",
-     "text": "dd-drs tested our loop guard (#465) on Windows for over an hour: no hang."
     }
    ]
   },
@@ -1484,61 +1536,6 @@
   "plan": {
    "blocks": [
     {
-     "id": "vf1",
-     "title": "First start of Tequila v1.0.0 (failed)",
-     "card": "jason-slow",
-     "state": "stopped",
-     "day": "2026-12-30",
-     "ask": "",
-     "then": "",
-     "stop": "",
-     "note": "Fell back to the wrong renderer: a DLL was missing in our build"
-    },
-    {
-     "id": "fixdll",
-     "title": "Repair the v1.0.0 build and check it",
-     "card": "jason-slow",
-     "state": "done",
-     "day": "2026-12-30",
-     "ask": "",
-     "then": "",
-     "stop": "",
-     "note": ""
-    },
-    {
-     "id": "vf2",
-     "title": "First start of v1.0.0, second try",
-     "card": "jason-slow",
-     "state": "done",
-     "day": "2026-12-30",
-     "ask": "",
-     "then": "",
-     "stop": "",
-     "note": ""
-    },
-    {
-     "id": "vm1",
-     "title": "Tequila v1.0.0 on the two-visit test",
-     "card": "jason-slow",
-     "state": "done",
-     "day": "2026-12-30",
-     "ask": "",
-     "then": "",
-     "stop": "",
-     "note": ""
-    },
-    {
-     "id": "vf3",
-     "title": "First start of v1.0.0 with the guard",
-     "card": "endless-loop",
-     "state": "done",
-     "day": "2026-12-30",
-     "ask": "",
-     "then": "",
-     "stop": "",
-     "note": ""
-    },
-    {
      "id": "ll",
      "title": "Higher memory limit on v1.0.0, 6,800",
      "card": "memory-gate",
@@ -1672,9 +1669,9 @@
     },
     {
      "id": "bh",
-     "title": "Build with a shorter wait for textures",
+     "title": "Build: new memory for command lists, and turn smoothing off",
      "card": "texture-wait",
-     "state": "planned",
+     "state": "done",
      "day": "2026-12-30",
      "ask": "Does it build and pass its tests?",
      "then": "Yes: the fast drive runs with it. No: repair it.",
@@ -1693,13 +1690,68 @@
      "note": "Replaces the drive with 8 ms against 50 ms of waiting: with turn smoothing off hardly a draw waits any more"
     },
     {
+     "id": "bi",
+     "title": "Build that can also measure how busy threads are",
+     "card": "light-stalls",
+     "state": "done",
+     "day": "2026-12-30",
+     "ask": "Does it build and pass its checks?",
+     "then": "Yes: the next tests run on it. No: they run on the build before it.",
+     "stop": "A failed check",
+     "note": ""
+    },
+    {
+     "id": "sp",
+     "title": "Shaders kept: 4,096, 8,192 or 12,288, two short drives each",
+     "card": "light-stalls",
+     "state": "done",
+     "day": "2026-12-30",
+     "ask": "How many stalls does the first lap have with each, and what does it cost on the card?",
+     "then": "The smallest number that ends the stalls goes into the build for the long test; no difference: the cap stays and the unnamed stalls are next.",
+     "stop": "A hang",
+     "note": ""
+    },
+    {
      "id": "lk3",
      "title": "Hour-long test of the build with both fixes",
      "card": "lost-memory",
-     "state": "tentative",
+     "state": "running",
      "day": "2026-12-31",
      "ask": "Does the card keep its memory for an hour, without a hang?",
      "then": "",
+     "stop": "A hang",
+     "note": ""
+    },
+    {
+     "id": "b101",
+     "title": "Build on Tequila v1.0.1-rc1, with our changes",
+     "card": "base-101",
+     "state": "planned",
+     "day": "2026-12-31",
+     "ask": "Does it build and pass its checks?",
+     "then": "Yes: its first start. No: repair it.",
+     "stop": "An error",
+     "note": ""
+    },
+    {
+     "id": "fs",
+     "title": "First start of v1.0.1: prepares its shaders",
+     "card": "base-101",
+     "state": "planned",
+     "day": "2026-12-31",
+     "ask": "Does it start and reach the world?",
+     "then": "Yes: the comparison. No: read why.",
+     "stop": "A crash",
+     "note": ""
+    },
+    {
+     "id": "sq",
+     "title": "v1.0.0 against v1.0.1, two short drives each",
+     "card": "base-101",
+     "state": "planned",
+     "day": "2026-12-31",
+     "ask": "Is v1.0.1 as fast and as smooth as our build, with as much room on the card?",
+     "then": "As good or better: an hour of it, then we move. Worse: find which change costs it, and stay.",
      "stop": "A hang",
      "note": ""
     }
