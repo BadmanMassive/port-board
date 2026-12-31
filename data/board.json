@@ -67,7 +67,7 @@
    "loop"
   ]
  },
- "saved": "2026-12-31T19:35:31Z",
+ "saved": "2026-12-31T21:39:12Z",
  "cards": {
   "base-101": {
    "col": "waiting",
@@ -132,6 +132,21 @@
    "updated": "2026-12-29",
    "title": "Test build: police chase at the airport",
    "note": "Done 29 Dec. Yes, the slow stretch now happens without BadmanMassive, but the police are not the cause.\nAfter an 8-minute drive, arriving at the terminal ran at 17 to 25 fps for four minutes, with 5,318 refused mappings and up to 4,611 MiB in normal RAM (about 3,800 before).\nOne run so far. The new scene repeats the arrival, then looks at lamps at night, and has the police last.",
+   "why": "",
+   "links": []
+  },
+  "coarse-motion": {
+   "col": "leads",
+   "kind": "lead",
+   "pri": 3,
+   "order": 9,
+   "gain": 2,
+   "effort": 3,
+   "sure": 1,
+   "helps": "fps",
+   "updated": "2026-12-31",
+   "title": "Draw fast-moving parts of the picture more coarsely",
+   "note": "The game sets such a rate for the console. Tequila's new renderer leaves it out, so we don't have it.\nRTX cards can do it. NVIDIA names up to 15 % more fps for its own method in one game. Unknown: whether it goes well with DLSS, and how much of our frame it touches, as ray tracing is not part of it.\nThe older renderer had visible faults with it.",
    "why": "",
    "links": []
   },
@@ -267,7 +282,7 @@
    "col": "backlog",
    "kind": "fix",
    "pri": 2,
-   "order": 4,
+   "order": 2,
    "gain": 3,
    "effort": 1,
    "sure": 2,
@@ -579,21 +594,21 @@
    ]
   },
   "rain": {
-   "col": "leads",
+   "col": "backlog",
    "kind": "issue",
    "pri": 2,
-   "order": 5,
+   "order": 3,
    "gain": 2,
    "effort": 2,
-   "sure": 1,
+   "sure": 2,
    "helps": "picture",
-   "updated": "2026-12-30",
-   "title": "Rain can't be seen",
-   "note": "The game's log says drizzle, and Tequila's rain fix is on.\nA lead: in Warp, drops were thinner than a pixel at the lower resolution and came apart. They now draw them thicker. That is our guess only; it would not explain missing puddles.\nNext: read Warp's change, then compare heavy rain with the upscaler on and off.",
-   "why": "It isn't certain that anything is wrong.",
+   "updated": "2026-12-31",
+   "title": "Falling rain can't be seen",
+   "note": "No falling rain, though the game says it rains, the road looks wet and cars throw up spray. Seen on 30 Dec; not yet on v1.1.0.\nThe same was reported for Tequila 0.3 on Windows (#5): strong rain by the game's own number, no drops on screen, as the renderer could hand the drops an empty buffer. That was in the older renderer. Whether the new one has a fault like it is not known.\nA second lead, from Warp: drops thinner than a pixel at the lower resolution came apart.\nNext: pictures in heavy rain, by day and by night, at Tequila's own rain scene.",
+   "why": "Confirmed in play, and rain is part of the game's look.",
    "links": [
     "https://git.gtahub.st/Lumice/warp",
-    "https://github.com/recompdev/tequila/issues/5"
+    "https://github.com/recompdev/tequila/pull/5"
    ]
   },
   "ram-shelf": {
@@ -617,7 +632,7 @@
    "col": "backlog",
    "kind": "test",
    "pri": 1,
-   "order": 2,
+   "order": 3,
    "updated": "2026-12-31",
    "title": "The same card on Windows and Linux, side by side",
    "note": "Are we slower than Windows on the same card? Nobody has measured both on the same route yet.\nmariofonsek has an RTX 3070 under Windows and has agreed to run it (Tequila #410). No special build is needed: Tequila v1.1.0 has a benchmark of its own with fixed scenes.\nBoth sides run City Flight (Day), Crowd & Traffic and Streaming Glide, three times each, with the same settings. Our side is the official v1.1.0 with nothing but the start fix for Linux.\nThe processors differ, so the logs have to show whether card or processor sets the limit.",
@@ -658,6 +673,23 @@
     "https://git.gtahub.st/TrustNo1/Darner/pulls/1399"
    ]
   },
+  "speed-detail": {
+   "col": "backlog",
+   "kind": "test",
+   "pri": 2,
+   "order": 5,
+   "gain": 2,
+   "effort": 1,
+   "sure": 1,
+   "helps": "smooth",
+   "updated": "2026-12-31",
+   "title": "Lower texture detail at speed: move the game's own limit",
+   "note": "The game already does it: when the camera moves faster than a set speed, a texture that is about to get finer is held one step lower.\nThe Suspect project wrote a switch that turns this off for sharper roads, not tried in the game by them. We would go the other way: start saving at a lower speed, so that less has to be read and kept while driving.\nTo do: read the speed and the limit in our build, then try several limits in one running game.\nCredit: larp's people found the place in the game, Suspect the idea of moving the limit.",
+   "why": "Easy to try both ways.",
+   "links": [
+    "https://github.com/DKSus17/Suspect/blob/HEAD/legacy/1.x/engine/crates/bogdy-hle/src/speeddrop.rs"
+   ]
+  },
   "swap-bursts": {
    "col": "waiting",
    "kind": "fix",
@@ -678,24 +710,24 @@
   "terminal-shadows": {
    "col": "waiting",
    "kind": "issue",
-   "pri": 1,
+   "pri": 2,
    "order": 2,
    "gain": 3,
    "effort": 3,
    "sure": 2,
    "helps": "picture",
    "updated": "2026-12-31",
-   "look": "2027-01-01",
-   "title": "Lamps flash on and off: the light they throw, not the lamps",
-   "note": "30 Dec, BadmanMassive with the new build v100c, standing still in the port tunnel, in daylight: six pictures in 3 seconds. The lamps stay lit, but the light they throw on road and walls goes fully on and off, pair by pair.\nA full graphics card is not needed: about 1 GB was free and the game ran at 29.9 fps. Night isn't needed either.\nNext: put the test game in that tunnel, confirm the flashing, then switch things off one at a time until it stops. Short runs.\nFirst suspects: lamp shadows and what the renderer clears or keeps between frames. Nothing is proven yet.\nFirst try to find the tunnel on 31 Dec: the game's own driver took the bridges. Next the player is put straight at the place, at six depths.\nThe third looks below it.\nThe next build in play logs the position, and one drive through the tunnel gives the right one.",
-   "why": "Very visible, but the cause isn't known yet.",
+   "look": "2027-01-07",
+   "title": "Lamps flicker in the terminal, the club and at night",
+   "note": "The port tunnel is off this list: a video of 31 Dec shows a wave of light that runs through it every 1.7 seconds, smoothly and in order. That is very likely how the game means it. Our reading of 30 Dec, a fault, was wrong: six pictures in 3 seconds were too few to see a wave.\nStill open: flicker in the airport terminal, in the club and on a night mission, all seen on builds before v1.1.0.\nNext: when it shows again, a short video and the logged place, then a test there.",
+   "why": "Seen on older builds only. Not seen again on v1.1.0 so far.",
    "links": [
     "https://git.gtahub.st/ClemEsBot1/vodka-continued/pulls/754",
     "https://git.gtahub.st/ClemEsBot1/vodka-continued/issues/631",
     "https://github.com/recompdev/tequila/issues/249",
     "https://git.gtahub.st/TrustNo1/Darner/issues/1297"
    ],
-   "waits": "One drive through the port tunnel, on the build that logs the position"
+   "waits": "The next place where lamps flicker without a rhythm, on v1.1.0. The build logs where it happens."
   },
   "texture-trace": {
    "col": "backlog",
@@ -708,7 +740,7 @@
    "helps": "smooth",
    "updated": "2026-12-31",
    "title": "Record what the game asks for, then replay it without the game",
-   "note": "BadmanMassive's idea, 31 Dec: watch what the game would like to draw and work out from that what to keep on the card.\nThe game decides by itself which textures it wants and how fine. Our logs hold only totals of that. A small addition writes down every request: when, which texture, how large, wanted or let go.\nA program of ours then replays the list in seconds, without the game, with any rule for what stays. One of the rules knows the future, so it shows the best result possible. If today's rule is close to it, better sorting is not worth building.\nFrom the city drive of 31 Dec: 2.3 million reads with 154 GB in 36 minutes, and only 1 % was still on the card. How much of it had been read before is not in the log.\nIt covers the textures from the game's files, 0.9 of the 6.3 GB on the card then. Buffers, drawn pictures and ray tracing data need a record of their own.\nSearched on 31 Dec: no ready-made chooser found for GTA 5 or Red Dead 2. The tools for it exist: libCacheSim replays such a list, with the rule that knows the future and learning rules (GLCache, 3L-Cache) built in. Training needs GTA 6's own list, so the recorder comes first. It is written, and so is the replay program. Building is next, then the city drive with it.\njackgragas (#547) kept up to 2.5 GB of unused textures on an RTX 3060 12 GB: 84 % in place of 30 % were still on the card on a fast drive, and 0.6-1.0 GB in place of 4 GB was read again. The frame rate stayed the same, as the processor held it back there. Our card has no such room to spare: the question here is which ones to keep.\nFirst recording, 31 Dec, 8 minutes of city driving, same speed with it: 51 GB asked for, though all the textures together are 6.5 GB. With room for 512 MB of unused ones, 25 GB would be read when the oldest goes first, and 17 GB with the perfect choice. Whether that also makes play smoother is the next question.",
+   "note": "BadmanMassive's idea, 31 Dec: watch what the game would like to draw and work out from that what to keep on the card.\nThe game decides by itself which textures it wants and how fine. Our logs hold only totals of that. A small addition writes down every request: when, which texture, how large, wanted or let go.\nA program of ours then replays the list in seconds, without the game, with any rule for what stays. One of the rules knows the future, so it shows the best result possible. If today's rule is close to it, better sorting is not worth building.\nFrom the city drive of 31 Dec: 2.3 million reads with 154 GB in 36 minutes, and only 1 % was still on the card. How much of it had been read before is not in the log.\nIt covers the textures from the game's files, 0.9 of the 6.3 GB on the card then. Buffers, drawn pictures and ray tracing data need a record of their own.\nSearched on 31 Dec: no ready-made chooser found for GTA 5 or Red Dead 2. The tools for it exist: libCacheSim replays such a list, with the rule that knows the future and learning rules (GLCache, 3L-Cache) built in. Training needs GTA 6's own list, so the recorder comes first. It is written, and so is the replay program. Building is next, then the city drive with it.\njackgragas (#547) kept up to 2.5 GB of unused textures on an RTX 3060 12 GB: 84 % in place of 30 % were still on the card on a fast drive, and 0.6-1.0 GB in place of 4 GB was read again. The frame rate stayed the same, as the processor held it back there. Our card has no such room to spare: the question here is which ones to keep.\nFirst recording, 31 Dec, 8 minutes of city driving, same speed with it: 51 GB asked for, though all the textures together are 6.5 GB. With room for 512 MB of unused ones, 25 GB would be read when the oldest goes first, and 17 GB with the perfect choice. Whether that also makes play smoother is the next question.\nNext idea: use the player's position, direction and speed to guess what is needed soon. The recording and the position log share a clock, so the same recordings can test it. It could load early, and also tell which unused textures to keep.",
    "why": "An 8-minute drive asked for 51 GB of textures, of which 44 GB were repeats.",
    "links": [
     "https://github.com/recompdev/tequila/pull/547"
@@ -1278,14 +1310,28 @@
    "proj": "tequila",
    "num": 541,
    "use": "ours",
-   "why": "On a card of 8 GB, textures may use more of the memory: 28.7 instead of 25.8 fps in the city. Off by default. Our own finding.",
+   "why": "On a card of 8 GB, textures may use more of the memory: 28.7 instead of 25.8 fps in the city. Off by default. Our own finding. In Ememas07's version since 31 Dec (#141); still open here.",
+   "updated": "2026-12-31"
+  },
+  "tequila-547": {
+   "proj": "tequila",
+   "num": 547,
+   "use": "watch",
+   "why": "Keeps textures that are off screen on cards with room to spare. On 12 GB far fewer are read again, at the same fps. Our 8 GB card has no such room yet.",
    "updated": "2026-12-31"
   },
   "tequila-554": {
    "proj": "tequila",
    "num": 554,
    "use": "ours",
-   "why": "v1.1.0 came out with a check that ends the new renderer while it starts on Linux. This is our fix for it, the same as Ememas07/tequila #129. With it, v1.1.0-rc1 started 5 of 5 times here.",
+   "why": "v1.1.0 came out with a check that ends the new renderer while it starts on Linux. This is our fix for it. In Ememas07's version since 31 Dec (#130); still open here.",
+   "updated": "2026-12-31"
+  },
+  "tequila-571": {
+   "proj": "tequila",
+   "num": 571,
+   "use": "watch",
+   "why": "Leaves unused work out of the programs that draw shapes. On an RTX 3070 under Windows it saved about 0.3 ms a frame. A small gain to test once it has settled.",
    "updated": "2026-12-31"
   },
   "vkc-429": {
@@ -1536,9 +1582,21 @@
     "state": "open",
     "changed": "2026-12-31"
    },
+   "tequila-547": {
+    "title": "Native: a card with room keeps more of the textures nobody shows, if asked (LARP_PC_KEPT_ROOMY)",
+    "author": "jackgragas",
+    "state": "open",
+    "changed": "2026-12-31"
+   },
    "tequila-554": {
     "title": "Native: starts under Linux again (a list is closed before its allocator goes)",
     "author": "BadmanMassive",
+    "state": "open",
+    "changed": "2026-12-31"
+   },
+   "tequila-571": {
+    "title": "Native: unlock meshtrim shader_opt, trim depth-only mesh shaders, and compact dead varyings",
+    "author": "MagdalenaBaie",
     "state": "open",
     "changed": "2026-12-31"
    },
@@ -1606,10 +1664,14 @@
  },
  "loop": {
   "now": {
-   "step": 2,
+   "step": 8,
    "action": "",
    "updated": "2026-12-31",
    "log": [
+    {
+     "at": "2026-12-31",
+     "text": "The lamps in the port tunnel aren't broken: it's a wave of light, very likely meant so. BadmanMassive found it in another player's video too."
+    },
     {
      "at": "2026-12-31",
      "text": "First recording works: 44 of the 51 GB of textures asked for in an 8-minute drive were repeats."
@@ -1629,10 +1691,6 @@
     {
      "at": "2026-12-31",
      "text": "Our start fix for Linux is merged into Ememas07's version of Tequila (#130), so the next release should start there."
-    },
-    {
-     "at": "2026-12-31",
-     "text": "The cost of moving memory back onto the card is a straight line: 4 ms plus 0.34 ms for each MB."
     }
    ]
   },
@@ -1911,17 +1969,6 @@
   "plan": {
    "blocks": [
     {
-     "id": "rm",
-     "title": "More of the card for textures: one start, ten laps of the city",
-     "card": "card-room",
-     "state": "done",
-     "day": "2026-12-31",
-     "ask": "Does the city hold its fps when textures may use 350 MiB more of the card?",
-     "then": "Every new lap above every old one: into the next build. Otherwise it stays as it is.",
-     "stop": "Driver errors or a hang",
-     "note": "28.7 fps with the new rule, 25.8 with the old. Every new lap above every old one, no driver errors."
-    },
-    {
      "id": "wh",
      "title": "Name the shader that hangs over the sea: up to 24 starts of a minute",
      "card": "hang",
@@ -2120,6 +2167,17 @@
      "note": ""
     },
     {
+     "id": "rn1",
+     "title": "Is there falling rain in the picture?",
+     "card": "rain",
+     "state": "planned",
+     "day": "2026-12-31",
+     "ask": "Do drops show in pictures taken in heavy rain, by day and by night?",
+     "then": "No: the drops' data is followed through the renderer. Yes: only light rain or the stream hides them, and that is tested next.",
+     "stop": "The weather doesn't change",
+     "note": ""
+    },
+    {
      "id": "bv3",
      "title": "The benchmark's three full runs",
      "card": "same-card-windows",
@@ -2135,6 +2193,30 @@
   "news": {
    "checked": "2026-12-31",
    "items": [
+    {
+     "at": "2026-12-31",
+     "proj": "nvidia",
+     "title": "The beta driver 621.73.07 is better, but no cure",
+     "text": "agatha182's session on the beta driver ended after 2 hours 6 minutes with the same memory fault (Xid 13) at the same place in the same kind of program as on 620.85.02. There was no Xid 109. On the older driver that day it took 4 and 12 minutes.",
+     "us": "No reason to change our driver now. The fault itself is still in the game's renderer or the layer below it, and a newer driver only makes it rarer.",
+     "url": "https://github.com/recompdev/tequila/issues/223#issuecomment-8264975402"
+    },
+    {
+     "at": "2026-12-31",
+     "proj": "vodka-continued",
+     "title": "Keeping sharper textures for later use made things worse",
+     "text": "zx3467 let Vodka Continued use a sharp texture that is still on the card when only a coarser one is asked for. Measured in play, it read 17 % more, as the sharp ones pushed others out of the 128 MB set aside. The author withdrew it.",
+     "us": "The same question as in our texture replay. It shows that the room matters more than the matching, so we test rules offline first.",
+     "url": "https://git.gtahub.st/ClemEsBot1/vodka-continued/pulls/1117"
+    },
+    {
+     "at": "2026-12-31",
+     "proj": "other",
+     "title": "cnf, who began larp, is writing a new port from scratch",
+     "text": "Reports say it draws with DirectX 12 directly, without the old translation of the console's graphics. One test on an RTX 5090 gave 58 fps at 4K with DLSS Quality, but the slowest 1 % of frames ran at 9 fps. It is not out, and the reports disagree on whether the code will be open.",
+     "us": "Tequila's native renderer already works this way. Worth reading if the code comes out.",
+     "url": "https://handheld.guru/unofficial-gta-vi-pc-build-58-fps-rtx-5090-native-dx12/"
+    },
     {
      "at": "2026-12-31",
      "proj": "tequila",
