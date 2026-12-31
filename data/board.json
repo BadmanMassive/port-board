@@ -67,7 +67,7 @@
    "loop"
   ]
  },
- "saved": "2026-12-31T17:51:03Z",
+ "saved": "2026-12-31T18:36:16Z",
  "cards": {
   "base-101": {
    "col": "waiting",
@@ -80,7 +80,7 @@
    "updated": "2026-12-31",
    "look": "2027-01-01",
    "title": "Move our build to Tequila v1.1.0",
-   "note": "Release candidate 1 came out on 30 Dec in Ememas07's (Marc's) fork. It has 246 changes since v1.0.0. The makers say it has passed automated tests but has not been played as a whole.\nIn it: three of ours, the ray tracing room (after Avngr001), the loop guard (after trustno1-coder) and the ray tracing data kept whole (after dekrom and lysergia25).\nUseful for us: freshdyn0's shaders loaded ahead of their first draw, freshdyn0's lighter 3D model data on NVIDIA, less processor work per draw, and a new limit for fast driving.\nTo watch: street lamps now light the road from afar, and nobody has measured what that costs.\nRelease candidate 2 came out on 31 Dec: the lighter 3D model data is off by default, as it flickered on NVIDIA cards.\nBoth candidates end while starting on our PC and fall back to the old renderer. A new check closes a command list after letting go of its memory; vkd3d-proton can't take that. Our fix works: with it v1.0.1-rc2 starts and reaches the world (31 Dec). Reported on Tequila #223 with the fix.\nCompared on 31 Dec, two drives each at the same settings: 29.8 fps against 28.4 with our build on v1.0.0, and on the second lap of the hardest route 29.8 against 25.1. Fewer long frames too, 13 against 28, and no driver errors.\nAn hour of it on 31 Dec, 57 minutes: no crash, no driver errors, 29.7 fps. 9 frames over 100 ms, where the two hours before had 61 and 53. The best long test so far.\nNot into play yet: out over the sea it hung on the fourth start of up to 16. Builds on v1.0.0 passed 16 of 16 there, older ones hung 3 times in 32. Four starts are too few to say that v1.0.1 is worse.\nv1.1.0-rc1 came out on 31 Dec. It has our fix for the lost card memory, on by default under Linux. It still ends while starting on Linux; our fix is offered as Ememas07/tequila #129.\nIt also makes the card wait for unfinished work on ground, skin and cloth textures (from Darner). Our changes are merged with it.\nTequila v1.1.0 came out on 31 Dec. With our start fix its new renderer started 24 of 24 times on Linux, out over the sea without a hang. Its speed: 29.4 fps against 29.5 with the build in play, so the same.\nThe hour passed: 29.9 fps, 7 frames over 100 ms, no driver errors, like the build in play.\nReady for play.",
+   "note": "Release candidate 1 came out on 30 Dec in Ememas07's (Marc's) fork. It has 246 changes since v1.0.0. The makers say it has passed automated tests but has not been played as a whole.\nIn it: three of ours, the ray tracing room (after Avngr001), the loop guard (after trustno1-coder) and the ray tracing data kept whole (after dekrom and lysergia25).\nUseful for us: freshdyn0's shaders loaded ahead of their first draw, freshdyn0's lighter 3D model data on NVIDIA, less processor work per draw, and a new limit for fast driving.\nTo watch: street lamps now light the road from afar, and nobody has measured what that costs.\nRelease candidate 2 came out on 31 Dec: the lighter 3D model data is off by default, as it flickered on NVIDIA cards.\nBoth candidates end while starting on our PC and fall back to the old renderer. A new check closes a command list after letting go of its memory; vkd3d-proton can't take that. Our fix works: with it v1.0.1-rc2 starts and reaches the world (31 Dec). Reported on Tequila #223 with the fix.\nCompared on 31 Dec, two drives each at the same settings: 29.8 fps against 28.4 with our build on v1.0.0, and on the second lap of the hardest route 29.8 against 25.1. Fewer long frames too, 13 against 28, and no driver errors.\nAn hour of it on 31 Dec, 57 minutes: no crash, no driver errors, 29.7 fps. 9 frames over 100 ms, where the two hours before had 61 and 53. The best long test so far.\nNot into play yet: out over the sea it hung on the fourth start of up to 16. Builds on v1.0.0 passed 16 of 16 there, older ones hung 3 times in 32. Four starts are too few to say that v1.0.1 is worse.\nv1.1.0-rc1 came out on 31 Dec. It has our fix for the lost card memory, on by default under Linux. It still ends while starting on Linux; our fix is offered as Ememas07/tequila #129.\nIt also makes the card wait for unfinished work on ground, skin and cloth textures (from Darner). Our changes are merged with it.\nTequila v1.1.0 came out on 31 Dec. With our start fix its new renderer started 24 of 24 times on Linux, out over the sea without a hang. Its speed: 29.4 fps against 29.5 with the build in play, so the same.\nThe hour passed: 29.9 fps, 7 frames over 100 ms, no driver errors, like the build in play.\n36 minutes of fast city driving: no hang, 29.2 fps.",
    "why": "A clean hour at 29.7 fps with far fewer long frames, and it holds on the second lap where v1.0.0 falls to 25.",
    "links": [
     "https://github.com/recompdev/tequila/releases/tag/v1.1.0",
@@ -88,7 +88,7 @@
     "https://github.com/Ememas07/tequila/pull/129",
     "https://github.com/recompdev/tequila/issues/223"
    ],
-   "waits": "BadmanMassive's word on playing v1.1.0"
+   "waits": "BadmanMassive's judgement of v1.1.0 in play"
   },
   "buffer-holes": {
    "col": "backlog",
@@ -311,7 +311,7 @@
    "updated": "2026-12-31",
    "look": "2027-01-01",
    "title": "The card hangs on arriving over the sea: gone in v1.1.0?",
-   "note": "On 31 Dec the card hung on the ninth of the starts out over the sea, and this time vkd3d-proton had noted what it was working on: one lighting shader for reflections (009296cae0142ab1), and nothing else was left undone. It was the same shader on 28 Dec, on a much older build.\nElinchi's patch for vkd3d-proton was in that build. It rewrites only one of this shader's five loops, so it can't be expected to help here.\nTried on 31 Dec: a changed version in which each point goes through its own lights only. Six starts were clean, the seventh hung in the same shader. So those loops are not the cause.\nAlso on 31 Dec: ten clean starts with a layer that notes the size of each job, then a hang. The job the card stopped on had 78 groups, which is normal. So the size is not the cause either, and every loop in the shader has an upper limit.\nThen the lead that holds so far: the shader picks buffers and textures by number and never checks that they still exist. With all of those picks pointed at an empty slot, 24 of 24 starts were clean on 31 Dec. By luck that happens in about 3 of 100 cases. The test can't yet tell a bad buffer from the work that comes with it.\nThen only the buffers emptied, with the real textures: again 24 of 24 clean. So the textures are very likely not the cause.\nThen Tequila v1.1.0-rc1 with our changes and nothing emptied: 24 of 24 clean. It waits for unfinished work in more places, which may be what was missing. By luck that happens in about 4 of 100 cases. On 28 Dec keeping freed memory for longer made these hangs rarer, which fits.\nThe other kind of hang, in fast city driving, came once in 8.8 hours on v1.0.0, and we don't know its shader. agatha182 has hangs on an RTX 3060 with the newer driver 620.85.02 too, so a newer driver doesn't help.\nThe hour with v1.1.0 on 31 Dec: no hang.",
+   "note": "On 31 Dec the card hung on the ninth of the starts out over the sea, and this time vkd3d-proton had noted what it was working on: one lighting shader for reflections (009296cae0142ab1), and nothing else was left undone. It was the same shader on 28 Dec, on a much older build.\nElinchi's patch for vkd3d-proton was in that build. It rewrites only one of this shader's five loops, so it can't be expected to help here.\nTried on 31 Dec: a changed version in which each point goes through its own lights only. Six starts were clean, the seventh hung in the same shader. So those loops are not the cause.\nAlso on 31 Dec: ten clean starts with a layer that notes the size of each job, then a hang. The job the card stopped on had 78 groups, which is normal. So the size is not the cause either, and every loop in the shader has an upper limit.\nThen the lead that holds so far: the shader picks buffers and textures by number and never checks that they still exist. With all of those picks pointed at an empty slot, 24 of 24 starts were clean on 31 Dec. By luck that happens in about 3 of 100 cases. The test can't yet tell a bad buffer from the work that comes with it.\nThen only the buffers emptied, with the real textures: again 24 of 24 clean. So the textures are very likely not the cause.\nThen Tequila v1.1.0-rc1 with our changes and nothing emptied: 24 of 24 clean. It waits for unfinished work in more places, which may be what was missing. By luck that happens in about 4 of 100 cases. On 28 Dec keeping freed memory for longer made these hangs rarer, which fits.\nThe other kind of hang, in fast city driving, came once in 8.8 hours on v1.0.0, and we don't know its shader. agatha182 has hangs on an RTX 3060 with the newer driver 620.85.02 too, so a newer driver doesn't help.\nThe hour with v1.1.0 on 31 Dec: no hang.\n36 minutes of fast city driving on v1.1.0, on the route where v1.0.0 hung after 25 minutes: no hang.",
    "why": "A hang ends the game. The shader is known, and with only its buffers emptied it no longer hung.",
    "links": [
     "https://github.com/recompdev/tequila/issues/462",
@@ -322,7 +322,7 @@
    "waits": "Play on v1.1.0"
   },
   "heap-count": {
-   "col": "backlog",
+   "col": "done",
    "kind": "test",
    "pri": 2,
    "order": 5,
@@ -332,7 +332,7 @@
    "helps": "smooth",
    "updated": "2026-12-31",
    "title": "Moving card memory: few large blocks or many small ones?",
-   "note": "Suggested by maseckt in NVIDIA's thread. The driver brings memory back onto the card by priority, and other work waits about 14 ms for a block of 32 MiB.\nTo measure: one block of 32 MiB against eight of 4 MiB, asked for in one go, with a control in which nothing is moved. The call and the first small copy after it are timed apart.\nThe answer says whether Tequila should put textures into few large blocks or many small ones before it leaves the moving to the driver.\nMeasured on 31 Dec: one block of 32 MiB holds up the first work after it by 14.9 ms, 25.6 at most. The call itself takes no time, and without a move nothing waits. Blocks of 4 MiB can't be measured this way, so the comparison is repeated with 8 MiB.\nRepeated: one block of 32 MiB costs 15 ms again. With 8 MiB the test counted every block as on the card, because of a cut-off set wrongly in our own test program. Corrected, and queued again with 32, 8 and 4 MiB.\nAnswered on 31 Dec: the same 32 MiB hold up other work by 15 ms as one block, 21 ms as four and 35 ms as eight. So few large blocks, if they are moved at once.\nStill open: what one small block costs by itself. If that is little, small steps of one a frame could go unnoticed.",
+   "note": "Suggested by maseckt in NVIDIA's thread. The driver brings memory back onto the card by priority, and other work waits about 14 ms for a block of 32 MiB.\nTo measure: one block of 32 MiB against eight of 4 MiB, asked for in one go, with a control in which nothing is moved. The call and the first small copy after it are timed apart.\nThe answer says whether Tequila should put textures into few large blocks or many small ones before it leaves the moving to the driver.\nMeasured on 31 Dec: one block of 32 MiB holds up the first work after it by 14.9 ms, 25.6 at most. The call itself takes no time, and without a move nothing waits. Blocks of 4 MiB can't be measured this way, so the comparison is repeated with 8 MiB.\nRepeated: one block of 32 MiB costs 15 ms again. With 8 MiB the test counted every block as on the card, because of a cut-off set wrongly in our own test program. Corrected, and queued again with 32, 8 and 4 MiB.\nAnswered on 31 Dec: the same 32 MiB hold up other work by 15 ms as one block, 21 ms as four and 35 ms as eight. So few large blocks, if they are moved at once.\nStill open: what one small block costs by itself. If that is little, small steps of one a frame could go unnoticed.\nThe cost can be worked out: about 4 ms for any move, and 0.34 ms more for each MB. 4 MB cost 5 ms, 8 MB 6, 16 MB 10, 32 MB 15, 64 MB 26.\nAt 30 fps a frame has about 3 to 4 ms to spare in the busy city and about 10 in calm places. So: nothing in the busy city, 8 to 16 MB a frame in calm places, larger blocks behind a loading screen or a cut.\nHow Tequila would use this belongs to the card about texture balance.",
    "why": "A minute of test time, and the next memory step depends on it",
    "links": [
     "https://github.com/NVIDIA/open-gpu-kernel-modules/issues/1652#issuecomment-8256248989"
@@ -476,7 +476,7 @@
    "helps": "fps",
    "updated": "2026-12-31",
    "title": "Texture balance: what stays on the card, measured properly",
-   "note": "Textures off the card cost speed: Jason's place went from 21 fps at 6,000 MiB to 28 to 30 at 7,200.\nToday Tequila puts textures that don't fit in the PC's memory itself, and it picks the emptiest 32 MiB block, whatever is needed on the screen.\nFirst try, written on 31 Dec: put out the block whose textures the game asked for longest ago, and fetch back the one it asked for last. Tested on 31 Dec, ten laps of the city in one start: no gain, 28.5 fps against 28.9 and more long frames. It stays off.\nNext: all large blocks belong to the card, Tequila gives each a priority, and NVIDIA's driver moves them. The driver does that, measured on 31 Dec, also through Proton. One move holds up other work for about 15 ms, so one at a time.",
+   "note": "Textures off the card cost speed: Jason's place went from 21 fps at 6,000 MiB to 28 to 30 at 7,200.\nToday Tequila puts textures that don't fit in the PC's memory itself, and it picks the emptiest 32 MiB block, whatever is needed on the screen.\nFirst try, written on 31 Dec: put out the block whose textures the game asked for longest ago, and fetch back the one it asked for last. Tested on 31 Dec, ten laps of the city in one start: no gain, 28.5 fps against 28.9 and more long frames. It stays off.\nNext: all large blocks belong to the card, Tequila gives each a priority, and NVIDIA's driver moves them. The driver does that, measured on 31 Dec, also through Proton. One move holds up other work for about 15 ms, so one at a time.\nHow much to move at once, measured on 31 Dec: about 4 ms for any move plus 0.34 ms for each MB. The amount can follow the time a frame has left: none in the busy city, 8 to 16 MB in calm places, more behind a loading screen.",
    "why": "The driver moves memory by priority, measured on 31 Dec. Then only the choice is left to us.",
    "links": [
     "https://github.com/NVIDIA/open-gpu-kernel-modules/issues/1652#issuecomment-8250126733",
@@ -1000,7 +1000,7 @@
    "note": "Lost only 22 MiB of the card in an hour, the build before it 213. One freeze of 2.9 seconds, while Linux was swapping memory out. In another run the game crashed after 25 minutes."
   },
   "v100k-7200": {
-   "status": "playing",
+   "status": "reference",
    "minutes": 57,
    "fps": 29.9,
    "card": 6702,
@@ -1012,7 +1012,7 @@
    "name": "Tequila v1.0.0 with more of the card for textures, limit 7,200",
    "settings": "Build v100k. CARD_BUDGET=7200 LARP_PC_SPILL_FREE_MB=350 LARP_PC_FILES_BACK_MB=128 LARP_PC_LIST_USES=100 LARP_PC_STATIC_ANISO=0 LARP_PC_RENDER_PIPELINES=8192 LARP_PC_TURN_SMOOTH=0 NATIVE_VKD3D=vkd3d-l0-on, MemorySwapMax=0 for the game",
    "runs": "Runs PK and LK7",
-   "note": "The best hour so far: 29.9 fps on average over 36 places, none below 29.4, 6 frames over 100 ms.\nAgainst the build before it: more of the card for textures, 8,192 shader programs kept ready instead of 4,096, the fix for the card memory that got lost, and the game is no longer swapped out.\nNot judged in play yet. It does not log the position."
+   "note": "The best hour so far: 29.9 fps on average over 36 places, none below 29.4, 6 frames over 100 ms.\nAgainst the build before it: more of the card for textures, 8,192 shader programs kept ready instead of 4,096, the fix for the card memory that got lost, and the game is no longer swapped out.\nNot judged in play. It does not log the position."
   },
   "v101b-7200": {
    "status": "reference",
@@ -1030,19 +1030,19 @@
    "note": "The best long test so far: 29.7 fps on average, 9 frames over 100 ms where the build now in play had 53. The slowest place is the terminal entrance on the last visit, 27.\nNever went into play: with the position log added it hung in 4 of 32 starts out over the sea. Tequila v1.1.0 takes its place."
   },
   "v110b-7200": {
-   "status": "candidate",
+   "status": "playing",
    "minutes": 57,
    "fps": 29.9,
    "card": null,
    "errors": 0,
    "worst": 272,
    "hitches": 7,
-   "order": 1,
+   "order": 0,
    "updated": "2026-12-31",
    "name": "Tequila v1.1.0 with our changes, limit 7,200",
    "settings": "Build v110b. CARD_BUDGET=7200 LARP_PC_SPILL_FREE_MB=350 LARP_PC_FILES_BACK_MB=128 LARP_PC_LIST_USES=100 LARP_PC_STATIC_ANISO=0 LARP_PC_RENDER_PIPELINES=8192 NATIVE_VKD3D=vkd3d-wave (Elinchi's shader patch), MemorySwapMax=0 for the game",
-   "runs": "Runs WR, SV and LK9",
-   "note": "The hour passed on 31 Dec, level with the build in play: 29.9 fps on average over 36 places, none below 29.5, 7 frames over 100 ms, no driver errors.\nOut over the sea, 24 of 24 starts without a hang, with the same code but one setting less.\nNot judged in play yet. Another player's card stopped after 12 minutes of city driving on v1.1.0, so that is tested next."
+   "runs": "Runs WR, SV, LK9 and FD4",
+   "note": "The hour passed level with the build before it: 29.9 fps on average over 36 places, none below 29.5, 7 frames over 100 ms, no driver errors.\n36 minutes of fast city driving without a hang, at 29.2 fps on average. One pause of 2.4 seconds there, when five shader programs were made for the first time.\nOut over the sea, 24 of 24 starts without a hang, with the same code but one setting less.\nIt logs the position. Not judged in play yet."
   }
  },
  "prs": {
@@ -1092,7 +1092,7 @@
    "proj": "ememas",
    "num": 129,
    "use": "ours",
-   "why": "The new renderer starts on Linux again. Since v1.0.1-rc1 a check at the start ended it, also in v1.1.0-rc1. Tested in 69 starts on v1.0.1-rc2 with this fix. Taken into their collected fixes, #130, the same day.",
+   "why": "The new renderer starts on Linux again. Since v1.0.1-rc1 a check at the start ended it, also in v1.1.0. Tested in 69 starts on v1.0.1-rc2 with this fix. Their collected fixes with it, #130, were merged on 31 Dec.",
    "updated": "2026-12-31"
   },
   "lmb-1256": {
@@ -1261,7 +1261,7 @@
    "num": 429,
    "use": "watch",
    "why": "Puts render targets ahead of streamed textures.",
-   "updated": "2026-12-29"
+   "updated": "2026-12-31"
   },
   "vkc-644": {
    "proj": "vkc",
@@ -1303,14 +1303,14 @@
    "num": 884,
    "use": "watch",
    "why": "Steps textures down when over budget. Optional setting.",
-   "updated": "2026-12-29"
+   "updated": "2026-12-31"
   },
   "vkc-885": {
    "proj": "vkc",
    "num": 885,
    "use": "watch",
    "why": "Sizes the NVIDIA shader heap by card memory.",
-   "updated": "2026-12-29"
+   "updated": "2026-12-31"
   },
   "vkc-904": {
    "proj": "vkc",
@@ -1358,7 +1358,7 @@
     "title": "[pr-performance][MULDER][rendering][memory][RAYTRACING] Builds of ray structures work in one buffer instead of six: 160 MiB less on the card in an apartment",
     "author": "Avngr001",
     "state": "merged",
-    "changed": "2026-12-30"
+    "changed": "2026-12-31"
    },
    "ememas-121": {
     "title": "Consolidated: Bug fixes, Round 1 & 2 FPS opts, VRAM recovery, RR, DualSense, Screenshot hotkey, Benchmark v2, and Launcher fixes",
@@ -1513,8 +1513,8 @@
    "vkc-429": {
     "title": "fix(native): prioritize render targets over streamed textures",
     "author": "Sinkleberg",
-    "state": "open",
-    "changed": "2026-12-28"
+    "state": "closed",
+    "changed": "2026-12-31"
    },
    "vkc-644": {
     "title": "fix(native): stop a crash after a teleport when the loading list runs empty",
@@ -1549,14 +1549,14 @@
    "vkc-884": {
     "title": "perf(native): add opt-in over-budget streamed texture step-down",
     "author": "Sinkleberg",
-    "state": "open",
+    "state": "closed",
     "changed": "2026-12-31"
    },
    "vkc-885": {
     "title": "perf(native): size NVIDIA shader heap by VRAM tier and keep smaller choices",
     "author": "Sinkleberg",
-    "state": "open",
-    "changed": "2026-12-30"
+    "state": "closed",
+    "changed": "2026-12-31"
    },
    "vkc-904": {
     "title": "perf(gpu): opt-in card memory made ahead of its use (LARP_MEMORY_AHEAD)",
@@ -1575,9 +1575,17 @@
  "loop": {
   "now": {
    "step": 11,
-   "action": "Fast city driving with Tequila v1.1.0",
+   "action": "",
    "updated": "2026-12-31",
    "log": [
+    {
+     "at": "2026-12-31",
+     "text": "Our start fix for Linux is merged into Ememas07's version of Tequila (#130), so the next release should start there."
+    },
+    {
+     "at": "2026-12-31",
+     "text": "The cost of moving memory back onto the card is a straight line: 4 ms plus 0.34 ms for each MB."
+    },
     {
      "at": "2026-12-31",
      "text": "Memory blocks: moving 32 MB back onto the card holds up other work by 15 ms as one block, 21 ms as four, 35 ms as eight. Shared in NVIDIA's thread."
@@ -1589,18 +1597,6 @@
     {
      "at": "2026-12-31",
      "text": "The hour with Tequila v1.1.0 passed: 29.9 fps on average over 36 places, none below 29.5, 7 frames over 100 ms, no driver errors. Level with the build in play."
-    },
-    {
-     "at": "2026-12-31",
-     "text": "One block of 32 MiB holds up other work by 15 ms, confirmed twice. Small blocks were counted wrongly by our own test program; corrected and queued again."
-    },
-    {
-     "at": "2026-12-31",
-     "text": "Tequila v1.1.0 with our changes is as fast as the build in play: 29.4 against 29.5 fps on a short drive, two drives each. The card needs 29.2 ms a frame against 29.8. No driver errors."
-    },
-    {
-     "at": "2026-12-31",
-     "text": "City laps with our own settings one at a time: no clear difference in frame rate, 28.4 to 29.0 fps. The fix for lost card memory shows in another way: the card's room only shrank while it was off."
     }
    ]
   },
@@ -1879,6 +1875,17 @@
   "plan": {
    "blocks": [
     {
+     "id": "fd3",
+     "title": "The drive on which the card hung, now with Elinchi's patch",
+     "card": "hang",
+     "state": "done",
+     "day": "2026-12-31",
+     "ask": "Does the hang come back on the same drive?",
+     "then": "It hangs: the patch is not our cure, and we look on. Clean: it stays in, and the hours are counted.",
+     "stop": "A hang or a crash",
+     "note": "36 minutes without a hang. 9 frames over 100 ms, 367 the last time. The fps still falls from 30 to 24 in the first ten minutes."
+    },
+    {
      "id": "pc",
      "title": "Build with the position log, and a short check of the play settings",
      "card": "base-101",
@@ -2069,7 +2076,7 @@
      "id": "fd4",
      "title": "Fast city driving with Tequila v1.1.0",
      "card": "hang",
-     "state": "running",
+     "state": "done",
      "day": "2026-12-31",
      "ask": "Does the card stop in the city on v1.1.0, as it did for another player after 12 minutes?",
      "then": "No: nothing speaks against playing it. Yes: the build in play stays, and we have the crash here to look into.",
@@ -2085,17 +2092,6 @@
      "ask": "How fast is the same card on Linux, on the official v1.1.0, in three fixed scenes?",
      "then": "Slower than Windows: the scene with the largest gap is where we look next. Level: Linux itself costs nothing, and the work goes on with card memory.",
      "stop": "The build fails, or the scenes don't run",
-     "note": ""
-    },
-    {
-     "id": "hc4",
-     "title": "Moving card memory: one small block by itself",
-     "card": "heap-count",
-     "state": "planned",
-     "day": "2026-12-31",
-     "ask": "What does a single block of 4 or 8 MB cost?",
-     "then": "Under about 5 ms: textures come back in small steps, one a frame. More: one large block, at a moment that doesn't matter.",
-     "stop": "A driver error",
      "note": ""
     }
    ]
