@@ -67,7 +67,7 @@
    "loop"
   ]
  },
- "saved": "2026-12-31T07:16:09Z",
+ "saved": "2026-12-31T07:56:47Z",
  "cards": {
   "base-101": {
    "col": "waiting",
@@ -91,7 +91,7 @@
    "col": "backlog",
    "kind": "fix",
    "pri": 3,
-   "order": 9,
+   "order": 11,
    "gain": 1,
    "effort": 3,
    "sure": 2,
@@ -103,19 +103,20 @@
    "links": []
   },
   "card-room": {
-   "col": "doing",
-   "kind": "lead",
+   "col": "waiting",
+   "kind": "fix",
    "pri": 1,
    "order": 1,
    "gain": 2,
    "effort": 1,
-   "sure": 2,
+   "sure": 3,
    "helps": "fps",
    "updated": "2026-12-31",
-   "title": "A tenth of the card is never used for textures",
-   "note": "Found on 31 Dec. In the fast city drive the fps falls from 30 to 24 within ten minutes. The graphics card is the brake, yet about 700 MiB of its memory stay free.\nThe reason is a rule in Tequila: once 90 % of the limit is in use, new textures go to the PC's memory, which the card reads about 14 times more slowly.\nAn earlier test showed that 400 MiB more room bring 2 to 4 fps on a full card.\nThe new switch keeps 350 MiB free instead of 700. More would come too close to the point where the driver starts refusing memory.\nNot shown yet. The card slowing down from heat is possible too, so clock and temperature are logged from now on.",
-   "why": "Could be worth 2 to 4 fps in the busy city, for one small rule.",
-   "links": []
+   "title": "A tenth of the card was never used for textures: 2.9 fps in the city",
+   "note": "Found on 31 Dec. In the fast city drive the fps falls from 30 to 24 within ten minutes. The graphics card is the brake, yet about 700 MiB of its memory stay free.\nThe reason is a rule in Tequila: once 90 % of the limit is in use, new textures go to the PC's memory, which the card reads about 14 times more slowly.\nAn earlier test showed that 400 MiB more room bring 2 to 4 fps on a full card.\nThe new switch keeps 350 MiB free instead of 700. More would come too close to the point where the driver starts refusing memory.\nTested on 31 Dec, ten laps of the city in one start, the rule switched back and forth: 28.7 fps with the new rule, 25.8 with the old. Every new lap was better than every old one. No driver errors, and at most 7,534 MiB of the whole card in use.\nIt is not heat: clock and temperature were the same in both.\nNext: into the build that is proposed for play, and offered to Tequila.",
+   "why": "28.7 instead of 25.8 fps in the busy city, for one small rule.",
+   "links": [],
+   "waits": "Another test"
   },
   "chase-test": {
    "col": "done",
@@ -275,7 +276,7 @@
    "waits": "City driving that holds 30 fps first"
   },
   "hang": {
-   "col": "backlog",
+   "col": "doing",
    "kind": "issue",
    "pri": 1,
    "order": 0,
@@ -487,12 +488,12 @@
    "col": "backlog",
    "kind": "fix",
    "pri": 2,
-   "order": 0,
+   "order": 7,
    "gain": 2,
    "effort": 2,
    "sure": 1,
    "helps": "fps",
-   "updated": "2026-12-30",
+   "updated": "2026-12-31",
    "title": "One work buffer for ray tracing builds in place of six, after Darner",
    "note": "By Avngr001, about 170 lines, merged in Darner. Saved 160 MiB in an apartment on an RX 6600.\nTequila has its own version of these buffers. First look up how large they get on our card.",
    "why": "Up to 160 MiB on an RX 6600. How much it is here has to be looked up first.",
@@ -938,7 +939,7 @@
    "updated": "2026-12-31",
    "name": "Tequila v1.0.1-rc2 with our fixes, limit 7,200",
    "settings": "Build v101b. CARD_BUDGET=7200 LARP_PC_FILES_BACK_MB=128 LARP_PC_LIST_USES=100 LARP_PC_STATIC_ANISO=0 LARP_PC_RENDER_PIPELINES=8192 NATIVE_VKD3D=vkd3d-wave (Elinchi's shader patch), MemorySwapMax=0 for the game",
-   "runs": "Run LK6 (and SQ, WF)",
+   "runs": "Runs LK6 and FD3 (and SQ, WF)",
    "note": "The best long test so far: 29.7 fps on average, 9 frames over 100 ms where the build now in play had 53. The slowest place is the terminal entrance on the last visit, 27.\nNot into play yet: with the position log added it hung on the fourth start out over the sea."
   }
  },
@@ -1446,9 +1447,17 @@
  "loop": {
   "now": {
    "step": 11,
-   "action": "",
+   "action": "Name the shader that hangs over the sea: up to 24 starts of a minute",
    "updated": "2026-12-31",
    "log": [
+    {
+     "at": "2026-12-31",
+     "text": "More of the card for textures: 28.7 fps in the city, 25.8 with the old rule. Every new lap was better than every old one, without driver errors. It goes into the next build."
+    },
+    {
+     "at": "2026-12-31",
+     "text": "The version with more of the card for textures is ready. Ten laps of the city now, the rule switched back and forth while the game runs."
+    },
     {
      "at": "2026-12-31",
      "text": "The fourth start out over the sea hung, with both suspected cures in the build. v1.0.1 stays out of play for now. All four hangs there came in the same short moment, so the next water starts are to name the shader."
@@ -1468,14 +1477,6 @@
     {
      "at": "2026-12-31",
      "text": "The best hour so far: 57 minutes of v1.0.1 with all our fixes, 29.7 fps, no crash, no driver errors. 9 frames over 100 ms, the hours before had 61 and 53."
-    },
-    {
-     "at": "2026-12-31",
-     "text": "Elinchi's patch against the hang costs no speed: 29.8 fps with it and without it, no driver errors. Now the hour with everything together."
-    },
-    {
-     "at": "2026-12-31",
-     "text": "The memory fix is offered to Tequila as #515, after a full hour without a crash."
     }
    ]
   },
@@ -1737,17 +1738,6 @@
   "plan": {
    "blocks": [
     {
-     "id": "lu1",
-     "title": "Fast city drive: does the lost card memory come back? 10 laps",
-     "card": "lost-memory",
-     "state": "done",
-     "day": "2026-12-30",
-     "ask": "Does the card's limit rise again when the memory of command lists is replaced after 100 uses?",
-     "then": "It rises: that memory is what a long session loses, the switch goes on in our build after an hour's test, and Tequila gets it. It does not: next suspect is what the driver keeps for textures and heaps that come and go.",
-     "stop": "A hang",
-     "note": "Replaces the drive with 8 ms against 50 ms of waiting: with turn smoothing off hardly a draw waits any more"
-    },
-    {
      "id": "bi",
      "title": "Build that can also measure how busy threads are",
      "card": "light-stalls",
@@ -1927,18 +1917,18 @@
      "id": "rm",
      "title": "More of the card for textures: one start, ten laps of the city",
      "card": "card-room",
-     "state": "planned",
+     "state": "done",
      "day": "2026-12-31",
      "ask": "Does the city hold its fps when textures may use 350 MiB more of the card?",
      "then": "Every new lap above every old one: into the next build. Otherwise it stays as it is.",
      "stop": "Driver errors or a hang",
-     "note": ""
+     "note": "28.7 fps with the new rule, 25.8 with the old. Every new lap above every old one, no driver errors."
     },
     {
      "id": "wh",
      "title": "Name the shader that hangs over the sea: up to 24 starts of a minute",
      "card": "hang",
-     "state": "planned",
+     "state": "running",
      "day": "2026-12-31",
      "ask": "Which shader is the card working on when it hangs over the sea?",
      "then": "It is named: its loops are looked at and rewritten, or it is guarded. 16 clean: noting the work hides the hang, then the suspects are left out one by one.",
@@ -1955,12 +1945,39 @@
      "then": "Yes: it goes into the next build. No: it stays out.",
      "stop": "A hang or a crash",
      "note": ""
+    },
+    {
+     "id": "pk",
+     "title": "The same gain on the build in play now: build it, short check",
+     "card": "card-room",
+     "state": "planned",
+     "day": "2026-12-31",
+     "ask": "Does our build on v1.0.0 work with more of the card for textures?",
+     "then": "",
+     "stop": "The build or its tests fail",
+     "note": ""
     }
    ]
   },
   "news": {
    "checked": "2026-12-31",
    "items": [
+    {
+     "at": "2026-12-31",
+     "proj": "limberdev",
+     "title": "LimberDev, a port built on Darner, has our work in it too",
+     "text": "Its list of origins names Darner as its base and Tequila for later additions, one of ours among them, with credit.",
+     "us": "One more project where our fixes are used. We follow it from now on.",
+     "url": "https://github.com/rxmanocontact-del/LimberDev-main"
+    },
+    {
+     "at": "2026-12-31",
+     "proj": "tequila",
+     "title": "The third test version of v1.0.1 takes in our memory fix",
+     "text": "Among them are our fix for card memory lost over a long session (#515), napfkuchen1's fix for a crash under a wheel, and dev updates that are off by default. The authors say it has not been tried in the game yet.",
+     "us": "Our memory fix reaches everybody who takes v1.0.1. The bug that keeps the new renderer from starting under Linux is still in it; our fix for it is described on Tequila #223.",
+     "url": "https://github.com/Ememas07/tequila/pull/123"
+    },
     {
      "at": "2026-12-31",
      "proj": "Vodka Continued",
