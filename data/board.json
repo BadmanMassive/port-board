@@ -67,7 +67,7 @@
    "loop"
   ]
  },
- "saved": "2026-12-31T07:56:47Z",
+ "saved": "2026-12-31T08:47:14Z",
  "cards": {
   "base-101": {
    "col": "waiting",
@@ -276,18 +276,18 @@
    "waits": "City driving that holds 30 fps first"
   },
   "hang": {
-   "col": "doing",
+   "col": "backlog",
    "kind": "issue",
    "pri": 1,
    "order": 0,
    "gain": 3,
-   "effort": 1,
-   "sure": 2,
+   "effort": 2,
+   "sure": 1,
    "helps": "stability",
    "updated": "2026-12-31",
-   "title": "The card hangs once in a while, mostly on arriving over the sea",
-   "note": "On 31 Dec the fourth start out over the sea hung, on v1.0.1 with both suspected cures in it: Elinchi's patch for vkd3d-proton and the loop guard. So neither of them cures this hang here.\nAll four of our hangs over the sea, on three different builds, came in the same short moment: 160 to 270 frames after the jump there, a few seconds after the first jump of a start. That makes it something we can aim at.\nNext: up to 24 short starts with vkd3d-proton noting what the card is working on. It ends at the first hang, and names the shader.\nElinchi's patch stays in. Elinchi (Tequila #462, RTX 5070 Ti, same driver) went from 10 hangs in 14 runs to none in 8 with it, and it costs nothing here. It may well cure another hang than ours over the sea.\nThe other kind, in fast city driving, came once in 8.8 hours on v1.0.0. With the patch there were 1.8 hours without it, which proves nothing yet.\nagatha182 has these hangs on an RTX 3060 with the newer driver 620.85.02 too, so a newer driver doesn't help.",
-   "why": "A hang ends the game. We now know the moment it comes, so the shader can be named in under an hour of tests.",
+   "title": "The card hangs on arriving over the sea: the shader is named",
+   "note": "On 31 Dec the card hung on the ninth of the starts out over the sea, and this time vkd3d-proton had noted what it was working on: one lighting shader for reflections (009296cae0142ab1), and nothing else was left undone. It was the same shader on 28 Dec, on a much older build.\nElinchi's patch for vkd3d-proton was in that build. It rewrites only one of this shader's five loops, so it can't be expected to help here.\nTried on 31 Dec: a changed version in which each point goes through its own lights only. Six starts were clean, the seventh hung in the same shader. So those loops are not the cause.\nRead in the code: every loop in the shader has an upper limit, so it can't run for ever by itself. How large the job is comes from the game's own data on the card, and no log showed it so far.\nNext: up to 24 starts with a test layer that notes the size of each job. If it is garbage at the hang, the fault is in what the shader is given. If not, the texture tables are next.\nThe other kind of hang, in fast city driving, came once in 8.8 hours on v1.0.0, and we don't know its shader. agatha182 has hangs on an RTX 3060 with the newer driver 620.85.02 too, so a newer driver doesn't help.",
+   "why": "A hang ends the game. The shader is known, the cause is not: the first possible fix did not hold.",
    "links": [
     "https://github.com/recompdev/tequila/issues/462",
     "https://github.com/recompdev/tequila/issues/223",
@@ -578,7 +578,7 @@
    "effort": 3,
    "sure": 2,
    "helps": "fps",
-   "updated": "2026-12-30",
+   "updated": "2026-12-31",
    "title": "Smaller ray tracing data, after Darner",
    "note": "Moved up on 30 Dec.\nAvngr001's #1391 halves this data on an RX 6600. Here it holds 640 to 810 MiB. It adds about 960 lines, so it is a big change.\nIt must work together with the crash fix that keeps some of this data whole.",
    "why": "Halved this data on an RX 6600. Here it holds 640 to 810 MiB. 400 MiB more room gave about 2 to 4 fps at Jason's place.",
@@ -649,12 +649,12 @@
    "col": "backlog",
    "kind": "fix",
    "pri": 3,
-   "order": 9,
+   "order": 6,
    "gain": 1,
    "effort": 1,
    "sure": 3,
    "helps": "smooth",
-   "updated": "2026-12-30",
+   "updated": "2026-12-31",
    "title": "Tequila can't measure how busy its threads are on Linux",
    "note": "Tequila asks Windows how long a thread was working. Wine doesn't have that call and always answers 0.\nSo the log says \"at work for 0 %\" every time, the list of busy threads stays empty, and Tequila never notices when the driver has lost its stored shaders.\nFix: ask in another way when the answer is 0. It is in our newest test build, next is offering it to Tequila.",
    "why": "Small, but every Linux player has it, and we need the numbers for the stalls.",
@@ -1447,9 +1447,17 @@
  "loop": {
   "now": {
    "step": 11,
-   "action": "Name the shader that hangs over the sea: up to 24 starts of a minute",
+   "action": "",
    "updated": "2026-12-31",
    "log": [
+    {
+     "at": "2026-12-31",
+     "text": "The changed lighting shader did not hold: six clean starts over the sea, then a hang in the same shader. That suspicion is out."
+    },
+    {
+     "at": "2026-12-31",
+     "text": "The ninth start out over the sea hung, and this time we know where: in one lighting shader, the same as on 28 December. A changed version of that shader is ready and being tested."
+    },
     {
      "at": "2026-12-31",
      "text": "More of the card for textures: 28.7 fps in the city, 25.8 with the old rule. Every new lap was better than every old one, without driver errors. It goes into the next build."
@@ -1469,14 +1477,6 @@
     {
      "at": "2026-12-31",
      "text": "The build of v1.0.1 with the position log is ready, all 363 of its tests pass. Now five minutes in the game with the settings meant for play."
-    },
-    {
-     "at": "2026-12-31",
-     "text": "The city drive on which our card hung is clean this time: 36 minutes, 9 frames over 100 ms where there were 367. The fps still falls from 30 to 24 there."
-    },
-    {
-     "at": "2026-12-31",
-     "text": "The best hour so far: 57 minutes of v1.0.1 with all our fixes, 29.7 fps, no crash, no driver errors. 9 frames over 100 ms, the hours before had 61 and 53."
     }
    ]
   },
@@ -1738,28 +1738,6 @@
   "plan": {
    "blocks": [
     {
-     "id": "bi",
-     "title": "Build that can also measure how busy threads are",
-     "card": "light-stalls",
-     "state": "done",
-     "day": "2026-12-30",
-     "ask": "Does it build and pass its checks?",
-     "then": "Yes: the next tests run on it. No: they run on the build before it.",
-     "stop": "A failed check",
-     "note": ""
-    },
-    {
-     "id": "sp",
-     "title": "Shaders kept: 4,096, 8,192 or 12,288, two short drives each",
-     "card": "light-stalls",
-     "state": "done",
-     "day": "2026-12-30",
-     "ask": "How many stalls does the first lap have with each, and what does it cost on the card?",
-     "then": "The smallest number that ends the stalls goes into the build for the long test; no difference: the cap stays and the unnamed stalls are next.",
-     "stop": "A hang",
-     "note": ""
-    },
-    {
      "id": "lk3",
      "title": "Hour-long test, void: the route was not driven",
      "card": "lost-memory",
@@ -1928,12 +1906,23 @@
      "id": "wh",
      "title": "Name the shader that hangs over the sea: up to 24 starts of a minute",
      "card": "hang",
-     "state": "running",
+     "state": "done",
      "day": "2026-12-31",
      "ask": "Which shader is the card working on when it hangs over the sea?",
      "then": "It is named: its loops are looked at and rewritten, or it is guarded. 16 clean: noting the work hides the hang, then the suspects are left out one by one.",
      "stop": "The first hang",
-     "note": ""
+     "note": "The ninth start hung. The card was working on the same lighting shader as on 28 December, 009296cae0142ab1."
+    },
+    {
+     "id": "wk",
+     "title": "The fix for the shader that hangs over the sea: up to 24 starts",
+     "card": "hang",
+     "state": "stopped",
+     "day": "2026-12-31",
+     "ask": "Does the hang over the sea stay away when each point in that shader goes through its own lights only?",
+     "then": "24 clean, which happens by chance once in fifty: it goes into the build for play and to Tequila. A hang: the loops are not it, and what the shader is told to do is looked at next.",
+     "stop": "The first hang",
+     "note": "6 clean, the 7th hung in the same shader. The light loops are not the cause."
     },
     {
      "id": "ab",
@@ -1955,6 +1944,17 @@
      "ask": "Does our build on v1.0.0 work with more of the card for textures?",
      "then": "",
      "stop": "The build or its tests fail",
+     "note": ""
+    },
+    {
+     "id": "wa",
+     "title": "Sea starts: how large is the job the card hangs on?",
+     "card": "hang",
+     "state": "planned",
+     "day": "2026-12-31",
+     "ask": "When the card hangs over the sea, is the size of the job it was given garbage?",
+     "then": "Garbage: the fix is in what the job is given. Normal: the size is ruled out, the texture tables come next.",
+     "stop": "The first hang",
      "note": ""
     }
    ]
