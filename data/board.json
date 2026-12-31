@@ -67,7 +67,7 @@
    "loop"
   ]
  },
- "saved": "2026-12-31T08:47:14Z",
+ "saved": "2026-12-31T09:30:35Z",
  "cards": {
   "base-101": {
    "col": "waiting",
@@ -207,24 +207,40 @@
     "https://github.com/recompdev/tequila/pull/368"
    ]
   },
+  "driver-moves": {
+   "col": "done",
+   "kind": "test",
+   "pri": 2,
+   "order": 49,
+   "gain": 2,
+   "effort": 1,
+   "sure": 3,
+   "helps": "smooth",
+   "updated": "2026-12-31",
+   "title": "Does NVIDIA's driver move anything off a full card?",
+   "note": "Yes. A small program filled the card past its size. New blocks marked as important pushed unimportant ones off, and when the 16 slow blocks were marked as important, all 16 came onto the card. When all blocks count the same, nothing moves.\nOther work waits while a block moves: 4 to 9 ms for 16 MiB, 22 to 29 ms for 64 MiB, 86 to 103 ms for 256 MiB.\nPosted in NVIDIA's thread with the program. Tested with plain Vulkan on one RTX 3070, not yet with textures or in the game.",
+   "why": "It means Tequila can leave the moving to the driver and only has to say what matters.",
+   "links": [
+    "https://github.com/NVIDIA/open-gpu-kernel-modules/issues/1652#issuecomment-8250126733"
+   ]
+  },
   "ememas-119": {
-   "col": "waiting",
+   "col": "done",
    "kind": "lead",
    "pri": 2,
    "order": 3,
-   "gain": 2,
+   "gain": 1,
    "effort": 2,
-   "sure": 1,
+   "sure": 3,
    "helps": "smooth",
    "updated": "2026-12-31",
    "title": "albiiced's change against stalls (#119) on our build",
-   "note": "Found on 31 Dec in Ememas07's (Marc's) fork, where v1.0.1 is made. With it a finished shader is used at once and no longer waits behind a full write queue. It also takes fewer locks and keeps one spare of a large buffer.\nThe author says the picture stays the same. There are no before and after numbers yet, and 2 of 474 tests failed at the author's: one for a known reason, the other passes when run alone.\nBoth merge with our build without conflicts. Test: two short city drives each, with and without. #116 goes in with it, as it is small.",
-   "why": "It takes on two of the waits we still see. No numbers from anyone yet.",
+   "note": "Found on 31 Dec in Ememas07's (Marc's) fork, where v1.0.1 is made. With it a finished shader is used at once and no longer waits behind a full write queue. It also takes fewer locks and keeps one spare of a large buffer.\nThe author says the picture stays the same. There are no before and after numbers yet, and 2 of 474 tests failed at the author's: one for a known reason, the other passes when run alone.\nResult on 31 Dec, two short drives each: 27.4 fps with it and 27.2 without in the second round, with 72 long frames against 46. The first round went the other way, 17 against 29. No gain that repeats, so it stays out of our build. No crashes or driver errors with it.",
+   "why": "Tested: no gain that repeats on our card.",
    "links": [
     "https://github.com/Ememas07/tequila/pull/119",
     "https://github.com/Ememas07/tequila/pull/116"
-   ],
-   "waits": "Another test"
+   ]
   },
   "endless-loop": {
    "col": "done",
@@ -406,25 +422,25 @@
    "waits": "BadmanMassive's judgement in play"
   },
   "memory-gate": {
-   "col": "waiting",
+   "col": "backlog",
    "kind": "fix",
    "pri": 1,
-   "order": 2,
+   "order": 1,
    "gain": 3,
-   "effort": 3,
+   "effort": 2,
    "sure": 2,
    "helps": "fps",
    "updated": "2026-12-31",
    "title": "Texture balance: what stays on the card, measured properly",
-   "note": "Textures off the card cost speed: Jason's place went from 21 fps at 6,000 MiB to 28 to 30 at 7,200. The limit of 7,200 passed the long test.\nThe fast city drive on 30 Dec recreated the stutter. It is a wait for textures that don't come in time, which has its own card now.\nThe lost memory comes first: with it back, more textures fit without any choosing.",
-   "why": "The smarter gate: choose by size, last use and what is on the screen.",
+   "note": "Textures off the card cost speed: Jason's place went from 21 fps at 6,000 MiB to 28 to 30 at 7,200.\nToday Tequila puts textures that don't fit in the PC's memory itself, and fetches back the emptiest block, whatever is needed on the screen.\nNew plan: all large texture blocks belong to the card, Tequila says which were used last, and the driver moves them. The large blocks are 32 MiB, and one move should take 9 to 24 ms, so one at a time.\nSteps: 1) check that it works with textures through Proton, 2) note when each texture was last used, 3) switch it on and off in one running game and compare.",
+   "why": "The driver moves memory by priority, measured on 31 Dec. Then only the choice is left to us.",
    "links": [
+    "https://github.com/NVIDIA/open-gpu-kernel-modules/issues/1652#issuecomment-8250126733",
     "https://git.gtahub.st/TrustNo1/Darner/pulls/1331",
     "https://git.gtahub.st/TrustNo1/Darner/issues/1342",
     "https://github.com/recompdev/tequila/issues/457",
     "https://github.com/recompdev/tequila/pull/449"
-   ],
-   "waits": "The ten laps with more of the card for textures: they show what more room is worth"
+   ]
   },
   "method": {
    "col": "backlog",
@@ -1452,6 +1468,14 @@
    "log": [
     {
      "at": "2026-12-31",
+     "text": "NVIDIA's driver does move memory off a full card, and by priority: measured with a small program and posted in NVIDIA's thread. The stall fixes showed no gain that repeats and stay out."
+    },
+    {
+     "at": "2026-12-31",
+     "text": "The build with albiiced's stall fixes is done and passed its checks. The comparison drives are running."
+    },
+    {
+     "at": "2026-12-31",
      "text": "The changed lighting shader did not hold: six clean starts over the sea, then a hang in the same shader. That suspicion is out."
     },
     {
@@ -1473,10 +1497,6 @@
     {
      "at": "2026-12-31",
      "text": "v1.0.1 passed the check with the settings meant for play: 29.9 fps, and it logs the position again. Now the starts out over the sea."
-    },
-    {
-     "at": "2026-12-31",
-     "text": "The build of v1.0.1 with the position log is ready, all 363 of its tests pass. Now five minutes in the game with the settings meant for play."
     }
    ]
   },
@@ -1595,8 +1615,8 @@
        "card": "hang"
       },
       {
-       "t": "Doesn't move a game's data off a full card, two developers say. We haven't tested it",
-       "state": "Watching",
+       "t": "Moves a game's data off a full card, but only by what the game marks as important (measured 31 Dec)",
+       "card": "driver-moves",
        "url": "https://github.com/NVIDIA/open-gpu-kernel-modules/issues/1652"
       },
       {
@@ -1928,7 +1948,7 @@
      "id": "ab",
      "title": "albiiced's stall fixes: with and without, two short drives each",
      "card": "ememas-119",
-     "state": "planned",
+     "state": "done",
      "day": "2026-12-31",
      "ask": "Do long frames get rarer, or the fps higher, with #119 and #116 in our build?",
      "then": "Yes: it goes into the next build. No: it stays out.",
