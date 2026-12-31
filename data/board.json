@@ -67,7 +67,7 @@
    "loop"
   ]
  },
- "saved": "2026-12-31T09:53:20Z",
+ "saved": "2026-12-31T10:28:07Z",
  "cards": {
   "base-101": {
    "col": "waiting",
@@ -113,7 +113,7 @@
    "helps": "fps",
    "updated": "2026-12-31",
    "title": "A tenth of the card was never used for textures: 2.9 fps in the city",
-   "note": "Found on 31 Dec. In the fast city drive the fps falls from 30 to 24 within ten minutes. The graphics card is the brake, yet about 700 MiB of its memory stay free.\nThe reason is a rule in Tequila: once 90 % of the limit is in use, new textures go to the PC's memory, which the card reads about 14 times more slowly.\nAn earlier test showed that 400 MiB more room bring 2 to 4 fps on a full card.\nThe new switch keeps 350 MiB free instead of 700. More would come too close to the point where the driver starts refusing memory.\nTested on 31 Dec, ten laps of the city in one start, the rule switched back and forth: 28.7 fps with the new rule, 25.8 with the old. Every new lap was better than every old one. No driver errors, and at most 7,534 MiB of the whole card in use.\nIt is not heat: clock and temperature were the same in both.\nNext: into the build that is proposed for play, and offered to Tequila.",
+   "note": "Found on 31 Dec. In the fast city drive the fps falls from 30 to 24 within ten minutes. The graphics card is the brake, yet about 700 MiB of its memory stay free.\nThe reason is a rule in Tequila: once 90 % of the limit is in use, new textures go to the PC's memory, which the card reads about 14 times more slowly.\nAn earlier test showed that 400 MiB more room bring 2 to 4 fps on a full card.\nThe new switch keeps 350 MiB free instead of 700. More would come too close to the point where the driver starts refusing memory.\nTested on 31 Dec, ten laps of the city in one start, the rule switched back and forth: 28.7 fps with the new rule, 25.8 with the old. Every new lap was better than every old one. No driver errors, and at most 7,534 MiB of the whole card in use.\nIt is not heat: clock and temperature were the same in both.\nOn the build in play now, a short city drive on 31 Dec: 29.3 fps with the new rule, 27.9 and 27.5 without. The usual drop on the last stretch did not come.\nNext: an hour-long test, then it can go into play, and it is offered to Tequila.",
    "why": "28.7 instead of 25.8 fps in the busy city, for one small rule.",
    "links": [],
    "waits": "Another test"
@@ -302,8 +302,8 @@
    "helps": "stability",
    "updated": "2026-12-31",
    "title": "The card hangs on arriving over the sea: the shader is named",
-   "note": "On 31 Dec the card hung on the ninth of the starts out over the sea, and this time vkd3d-proton had noted what it was working on: one lighting shader for reflections (009296cae0142ab1), and nothing else was left undone. It was the same shader on 28 Dec, on a much older build.\nElinchi's patch for vkd3d-proton was in that build. It rewrites only one of this shader's five loops, so it can't be expected to help here.\nTried on 31 Dec: a changed version in which each point goes through its own lights only. Six starts were clean, the seventh hung in the same shader. So those loops are not the cause.\nRead in the code: every loop in the shader has an upper limit, so it can't run for ever by itself. How large the job is comes from the game's own data on the card, and no log showed it so far.\nNext: up to 24 starts with a test layer that notes the size of each job. If it is garbage at the hang, the fault is in what the shader is given. If not, the texture tables are next.\nThe other kind of hang, in fast city driving, came once in 8.8 hours on v1.0.0, and we don't know its shader. agatha182 has hangs on an RTX 3060 with the newer driver 620.85.02 too, so a newer driver doesn't help.",
-   "why": "A hang ends the game. The shader is known, the cause is not: the first possible fix did not hold.",
+   "note": "On 31 Dec the card hung on the ninth of the starts out over the sea, and this time vkd3d-proton had noted what it was working on: one lighting shader for reflections (009296cae0142ab1), and nothing else was left undone. It was the same shader on 28 Dec, on a much older build.\nElinchi's patch for vkd3d-proton was in that build. It rewrites only one of this shader's five loops, so it can't be expected to help here.\nTried on 31 Dec: a changed version in which each point goes through its own lights only. Six starts were clean, the seventh hung in the same shader. So those loops are not the cause.\nAlso on 31 Dec: ten clean starts with a layer that notes the size of each job, then a hang. The job the card stopped on had 78 groups, which is normal. So the size is not the cause either, and every loop in the shader has an upper limit.\nNext: the shader picks 53 buffers and 8 textures by number and never checks that they still exist. If one was given back in the meantime, the card may hang on it. On 28 Dec keeping freed memory for longer made these hangs rarer, which fits. Test: up to 24 starts with all of those picks pointed at an empty slot. If it still hangs, they are not the cause.\nThe other kind of hang, in fast city driving, came once in 8.8 hours on v1.0.0, and we don't know its shader. agatha182 has hangs on an RTX 3060 with the newer driver 620.85.02 too, so a newer driver doesn't help.",
+   "why": "A hang ends the game. The shader is known; its loops, its light lists and its size are ruled out.",
    "links": [
     "https://github.com/recompdev/tequila/issues/462",
     "https://github.com/recompdev/tequila/issues/223",
@@ -943,6 +943,21 @@
    "runs": "Run LK5 (and SQ)",
    "note": "Lost only 22 MiB of the card in an hour, the build before it 213. One freeze of 2.9 seconds, while Linux was swapping memory out. In another run the game crashed after 25 minutes."
   },
+  "v100k-7200": {
+   "status": "candidate",
+   "minutes": 7,
+   "fps": 28.8,
+   "card": null,
+   "errors": 0,
+   "worst": null,
+   "hitches": 4,
+   "order": 1,
+   "updated": "2026-12-31",
+   "name": "Tequila v1.0.0 with more of the card for textures, limit 7,200",
+   "settings": "Build v100k. CARD_BUDGET=7200 LARP_PC_SPILL_FREE_MB=350 LARP_PC_FILES_BACK_MB=128 LARP_PC_LIST_USES=100 LARP_PC_STATIC_ANISO=0 LARP_PC_RENDER_PIPELINES=8192 LARP_PC_TURN_SMOOTH=0 NATIVE_VKD3D=vkd3d-l0-on, MemorySwapMax=0 for the game",
+   "runs": "Run PK",
+   "note": "The build in play now, plus three things: 350 MiB more of the card for textures, 8,192 shader programs kept ready instead of 4,096, and the fix for the card memory that got lost.\nShort city drive on 31 Dec: 29.3 fps, 27.9 and 27.5 without the extra memory. No driver errors.\nNot yet: the hour-long test."
+  },
   "v101b-7200": {
    "status": "candidate",
    "minutes": 57,
@@ -1463,9 +1478,21 @@
  "loop": {
   "now": {
    "step": 11,
-   "action": "Sea starts: how large is the job the card hangs on?",
+   "action": "",
    "updated": "2026-12-31",
    "log": [
+    {
+     "at": "2026-12-31",
+     "text": "The version in play now, with more of the card for textures: 29.3 fps in the short city drive, 27.9 and 27.5 without. An hour-long test follows the sea starts."
+    },
+    {
+     "at": "2026-12-31",
+     "text": "The eleventh start out over the sea hung. The job the card stopped on had a normal size, 78 groups, so that suspicion is out too. The buffers and textures the shader picks by number come next."
+    },
+    {
+     "at": "2026-12-31",
+     "text": "The driver moves texture blocks by priority through Proton as well: 24 of 24 came back onto the card. Posted for Tequila and in NVIDIA's thread."
+    },
     {
      "at": "2026-12-31",
      "text": "NVIDIA's driver does move memory off a full card, and by priority: measured with a small program and posted in NVIDIA's thread. The stall fixes showed no gain that repeats and stay out."
@@ -1485,18 +1512,6 @@
     {
      "at": "2026-12-31",
      "text": "More of the card for textures: 28.7 fps in the city, 25.8 with the old rule. Every new lap was better than every old one, without driver errors. It goes into the next build."
-    },
-    {
-     "at": "2026-12-31",
-     "text": "The version with more of the card for textures is ready. Ten laps of the city now, the rule switched back and forth while the game runs."
-    },
-    {
-     "at": "2026-12-31",
-     "text": "The fourth start out over the sea hung, with both suspected cures in the build. v1.0.1 stays out of play for now. All four hangs there came in the same short moment, so the next water starts are to name the shader."
-    },
-    {
-     "at": "2026-12-31",
-     "text": "v1.0.1 passed the check with the settings meant for play: 29.9 fps, and it logs the position again. Now the starts out over the sea."
     }
    ]
   },
@@ -1758,17 +1773,6 @@
   "plan": {
    "blocks": [
     {
-     "id": "lk3",
-     "title": "Hour-long test, void: the route was not driven",
-     "card": "lost-memory",
-     "state": "done",
-     "day": "2026-12-31",
-     "ask": "Does the card keep its memory for an hour, without a hang?",
-     "then": "",
-     "stop": "A hang",
-     "note": "The route uses a step this build did not know. The game stood still for 57 minutes."
-    },
-    {
      "id": "bj",
      "title": "Build with the missing route step",
      "card": "lost-memory",
@@ -1959,22 +1963,33 @@
      "id": "wa",
      "title": "Sea starts: how large is the job the card hangs on?",
      "card": "hang",
-     "state": "running",
+     "state": "stopped",
      "day": "2026-12-31",
      "ask": "When the card hangs over the sea, is the size of the job it was given garbage?",
      "then": "Garbage: the fix is in what the job is given. Normal: the size is ruled out, the texture tables come next.",
      "stop": "The first hang",
-     "note": ""
+     "note": "Hung on the 11th start. The job had a normal size: 78 groups."
     },
     {
      "id": "pk",
      "title": "More of the card for textures on the build in play now: short check",
      "card": "card-room",
-     "state": "planned",
+     "state": "done",
      "day": "2026-12-31",
      "ask": "Does our build on v1.0.0 work with more of the card for textures?",
      "then": "",
      "stop": "The build or its tests fail",
+     "note": ""
+    },
+    {
+     "id": "ws",
+     "title": "Sea starts: the buffers and textures picked by number, all emptied",
+     "card": "hang",
+     "state": "planned",
+     "day": "2026-12-31",
+     "ask": "Does the card still hang when the shader can't touch any buffer or texture picked by number?",
+     "then": "It hangs: they are not the cause. It stays clean: they are, and buffers and textures are tested apart next.",
+     "stop": "The first hang",
      "note": ""
     }
    ]
