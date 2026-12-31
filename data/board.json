@@ -67,7 +67,7 @@
    "loop"
   ]
  },
- "saved": "2026-12-31T12:28:00Z",
+ "saved": "2026-12-31T12:40:20Z",
  "cards": {
   "base-101": {
    "col": "waiting",
@@ -85,7 +85,7 @@
     "https://github.com/Ememas07/tequila/releases/tag/v1.0.1-rc1",
     "https://github.com/recompdev/tequila/issues/223"
    ],
-   "waits": "The name of the shader that hangs over the sea"
+   "waits": "What the hang over the sea comes from: the next sea starts"
   },
   "buffer-holes": {
    "col": "backlog",
@@ -174,11 +174,12 @@
    "sure": 1,
    "helps": "picture",
    "updated": "2026-12-31",
+   "look": "2027-01-02",
    "title": "DLSS 5",
    "note": "Measure its card memory first.",
    "why": "Needs card memory that we don't have to spare.",
    "links": [],
-   "waits": "City driving that holds 30 fps first"
+   "waits": "BadmanMassive's judgement of the city with v100k in play"
   },
   "driver-62085": {
    "col": "leads",
@@ -286,13 +287,14 @@
    "sure": 1,
    "helps": "smooth",
    "updated": "2026-12-31",
+   "look": "2027-01-02",
    "title": "Frame generation",
    "note": "Measure its card memory first.\nTequila #304, which evens out the FSR frame spacing, is part of v1.0.0, so it comes with that build.",
    "why": "Looks like 60, but needs card memory and smeared car shadows before.",
    "links": [
     "https://github.com/recompdev/tequila/pull/304"
    ],
-   "waits": "City driving that holds 30 fps first"
+   "waits": "BadmanMassive's judgement of the city with v100k in play"
   },
   "hang": {
    "col": "backlog",
@@ -1013,27 +1015,6 @@
    "why": "One work buffer for ray tracing builds instead of six: 160 MiB less. Merged in Darner. To be ported to Tequila and tested on NVIDIA: it has a card in the backlog.",
    "updated": "2026-12-30"
   },
-  "ememas-116": {
-   "proj": "ememas",
-   "num": 116,
-   "use": "watch",
-   "why": "albiiced: a steadier memory allowance. Closed, now part of #121.",
-   "updated": "2026-12-31"
-  },
-  "ememas-118": {
-   "proj": "ememas",
-   "num": 118,
-   "use": "watch",
-   "why": "albiiced: textures that Windows moved off the card come back only when there is room. Closed, now part of #121. Not tested by us.",
-   "updated": "2026-12-31"
-  },
-  "ememas-119": {
-   "proj": "ememas",
-   "num": 119,
-   "use": "later",
-   "why": "albiiced: a finished shader no longer waits behind a full write queue, fewer locks. Aimed at stutter, picture unchanged. In the fork's main since 31 Dec, as part of #121.",
-   "updated": "2026-12-31"
-  },
   "ememas-121": {
    "proj": "ememas",
    "num": 121,
@@ -1292,24 +1273,6 @@
     "state": "merged",
     "changed": "2026-12-30"
    },
-   "ememas-116": {
-    "title": "Native: steadier video-memory allowance, no stale auto hold after paced presents",
-    "author": "albiiced",
-    "state": "closed",
-    "changed": "2026-12-31"
-   },
-   "ememas-118": {
-    "title": "VRAM governor: block file recovery while tight and thin earlier on demotion",
-    "author": "albiiced",
-    "state": "closed",
-    "changed": "2026-12-31"
-   },
-   "ememas-119": {
-    "title": "Native: cut dead raw_energy groups, widen buffer diffing, reduce pool and lock stalls",
-    "author": "albiiced",
-    "state": "closed",
-    "changed": "2026-12-31"
-   },
    "ememas-121": {
     "title": "Consolidated: Bug fixes, Round 1 & 2 FPS opts, VRAM recovery, RR, DualSense, Screenshot hotkey, Benchmark v2, and Launcher fixes",
     "author": "albiiced",
@@ -1507,7 +1470,7 @@
  "loop": {
   "now": {
    "step": 11,
-   "action": "",
+   "action": "City laps: textures the game asked for longest ago leave the card first",
    "updated": "2026-12-31",
    "log": [
     {
@@ -1966,7 +1929,7 @@
      "id": "ag",
      "title": "City laps: textures the game asked for longest ago leave the card first",
      "card": "memory-gate",
-     "state": "planned",
+     "state": "running",
      "day": "2026-12-31",
      "ask": "Does it help to put the textures beside the card that the engine asked for longest ago, instead of the emptiest block?",
      "then": "Yes: it is stacked on the build in play and gets an hour-long test. No: the wish is no measure of use, and the driver's own moving by priority is tried next.",
@@ -1988,20 +1951,20 @@
      "id": "tn",
      "title": "The port tunnel: find the place and see the lamps flash in a test",
      "card": "terminal-shadows",
-     "state": "tentative",
+     "state": "planned",
      "day": "2026-12-31",
      "ask": "Do the lamps flash in the test game too?",
      "then": "Yes: parts of the lighting are switched off one at a time until it stops. No: it needs what happened in play before, and we compare the settings.",
-     "stop": "The flashing is caught in pictures",
+     "stop": "No tunnel found on the way, or the flashing is caught in pictures",
      "note": ""
     },
     {
      "id": "sw",
      "title": "City laps: our own switches, one at a time",
      "card": "need-check",
-     "state": "tentative",
+     "state": "planned",
      "day": "2026-12-31",
-     "ask": "Which of our own settings still make the city faster or smoother?",
+     "ask": "Replacing list memory, bringing textures back earlier, letting revived render targets go again: which of the three still makes the city faster or smoother?",
      "then": "Those that give nothing are dropped, so there is less to keep up to date and less that can go wrong.",
      "stop": "The first measure shows nothing",
      "note": ""
