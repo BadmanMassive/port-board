@@ -67,7 +67,7 @@
    "loop"
   ]
  },
- "saved": "2026-12-31T17:42:06Z",
+ "saved": "2026-12-31T17:51:03Z",
  "cards": {
   "base-101": {
    "col": "waiting",
@@ -332,7 +332,7 @@
    "helps": "smooth",
    "updated": "2026-12-31",
    "title": "Moving card memory: few large blocks or many small ones?",
-   "note": "Suggested by maseckt in NVIDIA's thread. The driver brings memory back onto the card by priority, and other work waits about 14 ms for a block of 32 MiB.\nTo measure: one block of 32 MiB against eight of 4 MiB, asked for in one go, with a control in which nothing is moved. The call and the first small copy after it are timed apart.\nThe answer says whether Tequila should put textures into few large blocks or many small ones before it leaves the moving to the driver.\nMeasured on 31 Dec: one block of 32 MiB holds up the first work after it by 14.9 ms, 25.6 at most. The call itself takes no time, and without a move nothing waits. Blocks of 4 MiB can't be measured this way, so the comparison is repeated with 8 MiB.\nRepeated: one block of 32 MiB costs 15 ms again. With 8 MiB the test counted every block as on the card, because of a cut-off set wrongly in our own test program. Corrected, and queued again with 32, 8 and 4 MiB.",
+   "note": "Suggested by maseckt in NVIDIA's thread. The driver brings memory back onto the card by priority, and other work waits about 14 ms for a block of 32 MiB.\nTo measure: one block of 32 MiB against eight of 4 MiB, asked for in one go, with a control in which nothing is moved. The call and the first small copy after it are timed apart.\nThe answer says whether Tequila should put textures into few large blocks or many small ones before it leaves the moving to the driver.\nMeasured on 31 Dec: one block of 32 MiB holds up the first work after it by 14.9 ms, 25.6 at most. The call itself takes no time, and without a move nothing waits. Blocks of 4 MiB can't be measured this way, so the comparison is repeated with 8 MiB.\nRepeated: one block of 32 MiB costs 15 ms again. With 8 MiB the test counted every block as on the card, because of a cut-off set wrongly in our own test program. Corrected, and queued again with 32, 8 and 4 MiB.\nAnswered on 31 Dec: the same 32 MiB hold up other work by 15 ms as one block, 21 ms as four and 35 ms as eight. So few large blocks, if they are moved at once.\nStill open: what one small block costs by itself. If that is little, small steps of one a frame could go unnoticed.",
    "why": "A minute of test time, and the next memory step depends on it",
    "links": [
     "https://github.com/NVIDIA/open-gpu-kernel-modules/issues/1652#issuecomment-8256248989"
@@ -613,6 +613,17 @@
     "https://git.gtahub.st/TrustNo1/Darner/pulls/1250"
    ]
   },
+  "same-card-windows": {
+   "col": "backlog",
+   "kind": "test",
+   "pri": 1,
+   "order": 2,
+   "updated": "2026-12-31",
+   "title": "The same card on Windows and Linux, side by side",
+   "note": "Are we slower than Windows on the same card? Nobody has measured both on the same route yet.\nmariofonsek has an RTX 3070 under Windows and has agreed to run it (Tequila #410). No special build is needed: Tequila v1.1.0 has a benchmark of its own with fixed scenes.\nBoth sides run City Flight (Day), Crowd & Traffic and Streaming Glide, three times each, with the same settings. Our side is the official v1.1.0 with nothing but the start fix for Linux.\nThe processors differ, so the logs have to show whether card or processor sets the limit.",
+   "why": "",
+   "links": []
+  },
   "shadow-copies": {
    "col": "done",
    "kind": "idea",
@@ -665,7 +676,7 @@
    "waits": "More hours without the ban, to compare. It only runs along when a long test is due anyway"
   },
   "terminal-shadows": {
-   "col": "backlog",
+   "col": "waiting",
    "kind": "issue",
    "pri": 1,
    "order": 2,
@@ -674,16 +685,17 @@
    "sure": 2,
    "helps": "picture",
    "updated": "2026-12-31",
-   "look": "2026-12-30",
+   "look": "2027-01-01",
    "title": "Lamps flash on and off: the light they throw, not the lamps",
-   "note": "30 Dec, BadmanMassive with the new build v100c, standing still in the port tunnel, in daylight: six pictures in 3 seconds. The lamps stay lit, but the light they throw on road and walls goes fully on and off, pair by pair.\nA full graphics card is not needed: about 1 GB was free and the game ran at 29.9 fps. Night isn't needed either.\nNext: put the test game in that tunnel, confirm the flashing, then switch things off one at a time until it stops. Short runs.\nFirst suspects: lamp shadows and what the renderer clears or keeps between frames. Nothing is proven yet.\nFirst try to find the tunnel on 31 Dec: the game's own driver took the bridges. Next the player is put straight at the place, at six depths.\nThe third looks below it.",
+   "note": "30 Dec, BadmanMassive with the new build v100c, standing still in the port tunnel, in daylight: six pictures in 3 seconds. The lamps stay lit, but the light they throw on road and walls goes fully on and off, pair by pair.\nA full graphics card is not needed: about 1 GB was free and the game ran at 29.9 fps. Night isn't needed either.\nNext: put the test game in that tunnel, confirm the flashing, then switch things off one at a time until it stops. Short runs.\nFirst suspects: lamp shadows and what the renderer clears or keeps between frames. Nothing is proven yet.\nFirst try to find the tunnel on 31 Dec: the game's own driver took the bridges. Next the player is put straight at the place, at six depths.\nThe third looks below it.\nThe next build in play logs the position, and one drive through the tunnel gives the right one.",
    "why": "Very visible, but the cause isn't known yet.",
    "links": [
     "https://git.gtahub.st/ClemEsBot1/vodka-continued/pulls/754",
     "https://git.gtahub.st/ClemEsBot1/vodka-continued/issues/631",
     "https://github.com/recompdev/tequila/issues/249",
     "https://git.gtahub.st/TrustNo1/Darner/issues/1297"
-   ]
+   ],
+   "waits": "One drive through the port tunnel, on the build that logs the position"
   },
   "texture-wait": {
    "col": "waiting",
@@ -1563,9 +1575,17 @@
  "loop": {
   "now": {
    "step": 11,
-   "action": "",
+   "action": "Fast city driving with Tequila v1.1.0",
    "updated": "2026-12-31",
    "log": [
+    {
+     "at": "2026-12-31",
+     "text": "Memory blocks: moving 32 MB back onto the card holds up other work by 15 ms as one block, 21 ms as four, 35 ms as eight. Shared in NVIDIA's thread."
+    },
+    {
+     "at": "2026-12-31",
+     "text": "mariofonsek will run a test on the same card under Windows. We both use the benchmark that comes with Tequila v1.1.0, so nobody has to build anything."
+    },
     {
      "at": "2026-12-31",
      "text": "The hour with Tequila v1.1.0 passed: 29.9 fps on average over 36 places, none below 29.5, 7 frames over 100 ms, no driver errors. Level with the build in play."
@@ -1581,14 +1601,6 @@
     {
      "at": "2026-12-31",
      "text": "City laps with our own settings one at a time: no clear difference in frame rate, 28.4 to 29.0 fps. The fix for lost card memory shows in another way: the card's room only shrank while it was off."
-    },
-    {
-     "at": "2026-12-31",
-     "text": "Sea hang: 24 of 24 starts clean with Tequila v1.1.0-rc1 and our changes, with nothing emptied. By luck that happens in about 4 of 100 cases. v1.1.0 becomes the base of our next build."
-    },
-    {
-     "at": "2026-12-31",
-     "text": "Tequila v1.1.0-rc1 starts its new renderer on Linux with our fix: 5 of 5 starts, no driver errors. Four of our earlier pull requests are closed, as their changes are in v1.1.0."
     }
    ]
   },
@@ -1867,17 +1879,6 @@
   "plan": {
    "blocks": [
     {
-     "id": "fd3",
-     "title": "The drive on which the card hung, now with Elinchi's patch",
-     "card": "hang",
-     "state": "done",
-     "day": "2026-12-31",
-     "ask": "Does the hang come back on the same drive?",
-     "then": "It hangs: the patch is not our cure, and we look on. Clean: it stays in, and the hours are counted.",
-     "stop": "A hang or a crash",
-     "note": "36 minutes without a hang. 9 frames over 100 ms, 367 the last time. The fps still falls from 30 to 24 in the first ten minutes."
-    },
-    {
      "id": "pc",
      "title": "Build with the position log, and a short check of the play settings",
      "card": "base-101",
@@ -2065,25 +2066,36 @@
      "note": ""
     },
     {
-     "id": "hc3",
-     "title": "Moving card memory: blocks of 32, 8 and 4 MB, with the test corrected",
-     "card": "heap-count",
-     "state": "planned",
-     "day": "2026-12-31",
-     "ask": "Do many small blocks hold up other work less than one large one?",
-     "then": "Yes: textures go into small blocks before the driver moves them. No: large blocks stay.",
-     "stop": "A driver error",
-     "note": ""
-    },
-    {
      "id": "fd4",
      "title": "Fast city driving with Tequila v1.1.0",
      "card": "hang",
-     "state": "planned",
+     "state": "running",
      "day": "2026-12-31",
      "ask": "Does the card stop in the city on v1.1.0, as it did for another player after 12 minutes?",
      "then": "No: nothing speaks against playing it. Yes: the build in play stays, and we have the crash here to look into.",
      "stop": "A hang or a driver error",
+     "note": ""
+    },
+    {
+     "id": "bv1",
+     "title": "Tequila's own benchmark on Linux, against the same card on Windows",
+     "card": "same-card-windows",
+     "state": "planned",
+     "day": "2026-12-31",
+     "ask": "How fast is the same card on Linux, on the official v1.1.0, in three fixed scenes?",
+     "then": "Slower than Windows: the scene with the largest gap is where we look next. Level: Linux itself costs nothing, and the work goes on with card memory.",
+     "stop": "The build fails, or the scenes don't run",
+     "note": ""
+    },
+    {
+     "id": "hc4",
+     "title": "Moving card memory: one small block by itself",
+     "card": "heap-count",
+     "state": "planned",
+     "day": "2026-12-31",
+     "ask": "What does a single block of 4 or 8 MB cost?",
+     "then": "Under about 5 ms: textures come back in small steps, one a frame. More: one large block, at a moment that doesn't matter.",
+     "stop": "A driver error",
      "note": ""
     }
    ]
