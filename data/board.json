@@ -67,7 +67,7 @@
    "loop"
   ]
  },
- "saved": "2026-12-31T10:28:07Z",
+ "saved": "2026-12-31T11:19:40Z",
  "cards": {
   "base-101": {
    "col": "waiting",
@@ -432,7 +432,7 @@
    "helps": "fps",
    "updated": "2026-12-31",
    "title": "Texture balance: what stays on the card, measured properly",
-   "note": "Textures off the card cost speed: Jason's place went from 21 fps at 6,000 MiB to 28 to 30 at 7,200.\nToday Tequila puts textures that don't fit in the PC's memory itself, and fetches back the emptiest block, whatever is needed on the screen.\nNew plan: all large texture blocks belong to the card, Tequila says which were used last, and the driver moves them. The large blocks are 32 MiB, and one move holds up other work for about 15 ms, so one at a time.\nSteps: 1) check that it works with textures through Proton: done, it does, 2) note when each texture was last used, 3) switch it on and off in one running game and compare.",
+   "note": "Textures off the card cost speed: Jason's place went from 21 fps at 6,000 MiB to 28 to 30 at 7,200.\nToday Tequila puts textures that don't fit in the PC's memory itself, and it picks the emptiest 32 MiB block, whatever is needed on the screen.\nFirst try, written on 31 Dec: put out the block whose textures the game asked for longest ago, and fetch back the one it asked for last. It can be switched in a running game, and the test is queued.\nNext, if that isn't enough: all large blocks belong to the card, Tequila gives each a priority, and NVIDIA's driver moves them. The driver does that, measured on 31 Dec, also through Proton. One move holds up other work for about 15 ms, so one at a time.",
    "why": "The driver moves memory by priority, measured on 31 Dec. Then only the choice is left to us.",
    "links": [
     "https://github.com/NVIDIA/open-gpu-kernel-modules/issues/1652#issuecomment-8250126733",
@@ -1278,19 +1278,19 @@
    "ememas-116": {
     "title": "Native: steadier video-memory allowance, no stale auto hold after paced presents",
     "author": "albiiced",
-    "state": "open",
+    "state": "closed",
     "changed": "2026-12-31"
    },
    "ememas-118": {
     "title": "VRAM governor: block file recovery while tight and thin earlier on demotion",
     "author": "albiiced",
-    "state": "open",
+    "state": "closed",
     "changed": "2026-12-31"
    },
    "ememas-119": {
     "title": "Native: cut dead raw_energy groups, widen buffer diffing, reduce pool and lock stalls",
     "author": "albiiced",
-    "state": "open",
+    "state": "closed",
     "changed": "2026-12-31"
    },
    "lmb-1256": {
@@ -1453,7 +1453,7 @@
     "title": "perf(native): add opt-in over-budget streamed texture step-down",
     "author": "Sinkleberg",
     "state": "open",
-    "changed": "2026-12-30"
+    "changed": "2026-12-31"
    },
    "vkc-885": {
     "title": "perf(native): size NVIDIA shader heap by VRAM tier and keep smaller choices",
@@ -1478,9 +1478,25 @@
  "loop": {
   "now": {
    "step": 11,
-   "action": "",
+   "action": "Sea starts: the buffers and textures picked by number, all emptied",
    "updated": "2026-12-31",
    "log": [
+    {
+     "at": "2026-12-31",
+     "text": "The board showed nothing in progress and an empty afternoon. A card whose test runs now stands in progress by itself, and four more tests are planned after the city laps."
+    },
+    {
+     "at": "2026-12-31",
+     "text": "Decided: the build in play changes to v100k with more of the card for textures, once the hour-long test passes. 16 clean starts over the sea so far."
+    },
+    {
+     "at": "2026-12-31",
+     "text": "Two of Tequila's faster shaders are silently left out since the converter changed, on all NVIDIA cards as far as we can see. The loss is small. Reported to Tequila as #542."
+    },
+    {
+     "at": "2026-12-31",
+     "text": "The first sea start ran without its change, which its own check noticed. The patch is fixed and the series began again. More of the card for textures went to Tequila as pull request #541."
+    },
     {
      "at": "2026-12-31",
      "text": "The version in play now, with more of the card for textures: 29.3 fps in the short city drive, 27.9 and 27.5 without. An hour-long test follows the sea starts."
@@ -1496,22 +1512,6 @@
     {
      "at": "2026-12-31",
      "text": "NVIDIA's driver does move memory off a full card, and by priority: measured with a small program and posted in NVIDIA's thread. The stall fixes showed no gain that repeats and stay out."
-    },
-    {
-     "at": "2026-12-31",
-     "text": "The build with albiiced's stall fixes is done and passed its checks. The comparison drives are running."
-    },
-    {
-     "at": "2026-12-31",
-     "text": "The changed lighting shader did not hold: six clean starts over the sea, then a hang in the same shader. That suspicion is out."
-    },
-    {
-     "at": "2026-12-31",
-     "text": "The ninth start out over the sea hung, and this time we know where: in one lighting shader, the same as on 28 December. A changed version of that shader is ready and being tested."
-    },
-    {
-     "at": "2026-12-31",
-     "text": "More of the card for textures: 28.7 fps in the city, 25.8 with the old rule. Every new lap was better than every old one, without driver errors. It goes into the next build."
     }
    ]
   },
@@ -1773,61 +1773,6 @@
   "plan": {
    "blocks": [
     {
-     "id": "bj",
-     "title": "Build with the missing route step",
-     "card": "lost-memory",
-     "state": "done",
-     "day": "2026-12-31",
-     "ask": "Does it build and pass its checks?",
-     "then": "Yes: the hour again.",
-     "stop": "An error",
-     "note": ""
-    },
-    {
-     "id": "lk4",
-     "title": "Hour-long test: crashed after 25 minutes",
-     "card": "lost-memory",
-     "state": "done",
-     "day": "2026-12-31",
-     "ask": "Does the card keep its memory for an hour, without a hang?",
-     "then": "",
-     "stop": "A hang, or a route that is refused",
-     "note": "The memory held until then. The crash is a new one."
-    },
-    {
-     "id": "b101",
-     "title": "Build on Tequila v1.0.1-rc1, with our changes",
-     "card": "base-101",
-     "state": "done",
-     "day": "2026-12-31",
-     "ask": "Does it build and pass its checks?",
-     "then": "Yes: its first start. No: repair it.",
-     "stop": "An error",
-     "note": ""
-    },
-    {
-     "id": "fs",
-     "title": "First start of v1.0.1: did not start, cause found",
-     "card": "base-101",
-     "state": "done",
-     "day": "2026-12-31",
-     "ask": "Does it start and reach the world?",
-     "then": "Yes: the comparison. No: read why.",
-     "stop": "A crash",
-     "note": "One check in the release candidate ends the program under Linux. Fixed in our copy."
-    },
-    {
-     "id": "b101b",
-     "title": "Build v1.0.1-rc2 with the fix for Linux",
-     "card": "base-101",
-     "state": "done",
-     "day": "2026-12-31",
-     "ask": "Does it build and pass its checks?",
-     "then": "Yes: its first start.",
-     "stop": "An error",
-     "note": ""
-    },
-    {
      "id": "fs2",
      "title": "First start of v1.0.1-rc2 with the fix: works",
      "card": "base-101",
@@ -1985,11 +1930,66 @@
      "id": "ws",
      "title": "Sea starts: the buffers and textures picked by number, all emptied",
      "card": "hang",
-     "state": "planned",
+     "state": "running",
      "day": "2026-12-31",
      "ask": "Does the card still hang when the shader can't touch any buffer or texture picked by number?",
      "then": "It hangs: they are not the cause. It stays clean: they are, and buffers and textures are tested apart next.",
      "stop": "The first hang",
+     "note": ""
+    },
+    {
+     "id": "ag",
+     "title": "City laps: textures the game asked for longest ago leave the card first",
+     "card": "memory-gate",
+     "state": "planned",
+     "day": "2026-12-31",
+     "ask": "Does it help to put the textures beside the card that the engine asked for longest ago, instead of the emptiest block?",
+     "then": "Yes: it is stacked on the build in play and gets an hour-long test. No: the wish is no measure of use, and the driver's own moving by priority is tried next.",
+     "stop": "The build or its tests fail, or the first measure shows nothing",
+     "note": ""
+    },
+    {
+     "id": "wb",
+     "title": "Sea starts: only the buffers emptied",
+     "card": "hang",
+     "state": "tentative",
+     "day": "2026-12-31",
+     "ask": "Is it one of the 53 buffers that hangs the card?",
+     "then": "Clean: a buffer, and we look at how their memory is given back. It hangs: one of the 8 textures.",
+     "stop": "The first hang",
+     "note": ""
+    },
+    {
+     "id": "tn",
+     "title": "The port tunnel: find the place and see the lamps flash in a test",
+     "card": "terminal-shadows",
+     "state": "tentative",
+     "day": "2026-12-31",
+     "ask": "Do the lamps flash in the test game too?",
+     "then": "Yes: parts of the lighting are switched off one at a time until it stops. No: it needs what happened in play before, and we compare the settings.",
+     "stop": "The flashing is caught in pictures",
+     "note": ""
+    },
+    {
+     "id": "sw",
+     "title": "City laps: our own switches, one at a time",
+     "card": "need-check",
+     "state": "tentative",
+     "day": "2026-12-31",
+     "ask": "Which of our own settings still make the city faster or smoother?",
+     "then": "Those that give nothing are dropped, so there is less to keep up to date and less that can go wrong.",
+     "stop": "The first measure shows nothing",
+     "note": ""
+    },
+    {
+     "id": "lk8",
+     "title": "An hour with the new texture choice",
+     "card": "memory-gate",
+     "state": "tentative",
+     "day": "2026-12-31",
+     "ask": "Does the new choice of textures hold for an hour?",
+     "then": "Yes: it is the next build for play. No: it stays out. Only runs if the city laps show a gain.",
+     "stop": "A crash, or the scene measures nothing",
      "note": ""
     }
    ]
