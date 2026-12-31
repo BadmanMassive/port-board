@@ -67,7 +67,7 @@
    "loop"
   ]
  },
- "saved": "2026-12-31T09:30:35Z",
+ "saved": "2026-12-31T09:53:20Z",
  "cards": {
   "base-101": {
    "col": "waiting",
@@ -218,7 +218,7 @@
    "helps": "smooth",
    "updated": "2026-12-31",
    "title": "Does NVIDIA's driver move anything off a full card?",
-   "note": "Yes. A small program filled the card past its size. New blocks marked as important pushed unimportant ones off, and when the 16 slow blocks were marked as important, all 16 came onto the card. When all blocks count the same, nothing moves.\nOther work waits while a block moves: 4 to 9 ms for 16 MiB, 22 to 29 ms for 64 MiB, 86 to 103 ms for 256 MiB.\nPosted in NVIDIA's thread with the program. Tested with plain Vulkan on one RTX 3070, not yet with textures or in the game.",
+   "note": "Yes. A small program filled the card past its size. New blocks marked as important pushed unimportant ones off, and blocks marked as important later came back onto the card. When all blocks count the same, nothing moves.\nThe same with textures through Proton, in blocks of 32 MiB as Tequila makes them: 24 of 24 came back, and all textures stayed intact. Other work waited 14.5 ms for each block, 21.6 at most.\nPosted in NVIDIA's thread with the program. One RTX 3070 on Linux, not yet in the game.",
    "why": "It means Tequila can leave the moving to the driver and only has to say what matters.",
    "links": [
     "https://github.com/NVIDIA/open-gpu-kernel-modules/issues/1652#issuecomment-8250126733"
@@ -432,7 +432,7 @@
    "helps": "fps",
    "updated": "2026-12-31",
    "title": "Texture balance: what stays on the card, measured properly",
-   "note": "Textures off the card cost speed: Jason's place went from 21 fps at 6,000 MiB to 28 to 30 at 7,200.\nToday Tequila puts textures that don't fit in the PC's memory itself, and fetches back the emptiest block, whatever is needed on the screen.\nNew plan: all large texture blocks belong to the card, Tequila says which were used last, and the driver moves them. The large blocks are 32 MiB, and one move should take 9 to 24 ms, so one at a time.\nSteps: 1) check that it works with textures through Proton, 2) note when each texture was last used, 3) switch it on and off in one running game and compare.",
+   "note": "Textures off the card cost speed: Jason's place went from 21 fps at 6,000 MiB to 28 to 30 at 7,200.\nToday Tequila puts textures that don't fit in the PC's memory itself, and fetches back the emptiest block, whatever is needed on the screen.\nNew plan: all large texture blocks belong to the card, Tequila says which were used last, and the driver moves them. The large blocks are 32 MiB, and one move holds up other work for about 15 ms, so one at a time.\nSteps: 1) check that it works with textures through Proton: done, it does, 2) note when each texture was last used, 3) switch it on and off in one running game and compare.",
    "why": "The driver moves memory by priority, measured on 31 Dec. Then only the choice is left to us.",
    "links": [
     "https://github.com/NVIDIA/open-gpu-kernel-modules/issues/1652#issuecomment-8250126733",
@@ -1463,7 +1463,7 @@
  "loop": {
   "now": {
    "step": 11,
-   "action": "",
+   "action": "Sea starts: how large is the job the card hangs on?",
    "updated": "2026-12-31",
    "log": [
     {
@@ -1956,25 +1956,25 @@
      "note": ""
     },
     {
+     "id": "wa",
+     "title": "Sea starts: how large is the job the card hangs on?",
+     "card": "hang",
+     "state": "running",
+     "day": "2026-12-31",
+     "ask": "When the card hangs over the sea, is the size of the job it was given garbage?",
+     "then": "Garbage: the fix is in what the job is given. Normal: the size is ruled out, the texture tables come next.",
+     "stop": "The first hang",
+     "note": ""
+    },
+    {
      "id": "pk",
-     "title": "The same gain on the build in play now: build it, short check",
+     "title": "More of the card for textures on the build in play now: short check",
      "card": "card-room",
      "state": "planned",
      "day": "2026-12-31",
      "ask": "Does our build on v1.0.0 work with more of the card for textures?",
      "then": "",
      "stop": "The build or its tests fail",
-     "note": ""
-    },
-    {
-     "id": "wa",
-     "title": "Sea starts: how large is the job the card hangs on?",
-     "card": "hang",
-     "state": "planned",
-     "day": "2026-12-31",
-     "ask": "When the card hangs over the sea, is the size of the job it was given garbage?",
-     "then": "Garbage: the fix is in what the job is given. Normal: the size is ruled out, the texture tables come next.",
-     "stop": "The first hang",
      "note": ""
     }
    ]
