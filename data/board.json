@@ -67,7 +67,7 @@
    "loop"
   ]
  },
- "saved": "2026-12-31T13:44:10Z",
+ "saved": "2026-12-31T13:46:56Z",
  "cards": {
   "base-101": {
    "col": "waiting",
@@ -2036,10 +2036,10 @@
     {
      "at": "2026-12-31",
      "proj": "vodka-continued",
-     "title": "Vodka Continued has disappeared from GitHub",
-     "text": "The project's page no longer opens. The reason is not known: it may have been removed, made private or moved.",
-     "us": "Nothing we use depends on it: its faster shaders are already in Tequila. Beware of copies that offer a download under the same name.",
-     "url": "https://github.com/ClemEsBot1/vodka-continued"
+     "title": "Correction: Vodka Continued is not gone",
+     "text": "We wrote here that the project had disappeared from GitHub. That was our mistake: its home is git.gtahub.st, and we had looked in the wrong place. It is active; the newest version is 1.1.6 Beta 1 of 30 December, and people sent in changes today.",
+     "us": "We follow it there, as before. Get it only from that address.",
+     "url": "https://git.gtahub.st/ClemEsBot1/vodka-continued"
     },
     {
      "at": "2026-12-31",
