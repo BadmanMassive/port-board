@@ -67,7 +67,7 @@
    "loop"
   ]
  },
- "saved": "2026-12-31T12:40:20Z",
+ "saved": "2026-12-31T13:13:10Z",
  "cards": {
   "base-101": {
    "col": "waiting",
@@ -78,14 +78,16 @@
    "sure": 3,
    "helps": "fps",
    "updated": "2026-12-31",
-   "title": "Move our build to Tequila v1.0.1",
-   "note": "Release candidate 1 came out on 30 Dec in Ememas07's (Marc's) fork. It has 246 changes since v1.0.0. The makers say it has passed automated tests but has not been played as a whole.\nIn it: three of ours, the ray tracing room (after Avngr001), the loop guard (after trustno1-coder) and the ray tracing data kept whole (after dekrom and lysergia25).\nUseful for us: freshdyn0's shaders loaded ahead of their first draw, freshdyn0's lighter 3D model data on NVIDIA, less processor work per draw, and a new limit for fast driving.\nTo watch: street lamps now light the road from afar, and nobody has measured what that costs.\nRelease candidate 2 came out on 31 Dec: the lighter 3D model data is off by default, as it flickered on NVIDIA cards.\nBoth candidates end while starting on our PC and fall back to the old renderer. A new check closes a command list after letting go of its memory; vkd3d-proton can't take that. Our fix works: with it v1.0.1-rc2 starts and reaches the world (31 Dec). Reported on Tequila #223 with the fix.\nCompared on 31 Dec, two drives each at the same settings: 29.8 fps against 28.4 with our build on v1.0.0, and on the second lap of the hardest route 29.8 against 25.1. Fewer long frames too, 13 against 28, and no driver errors.\nAn hour of it on 31 Dec, 57 minutes: no crash, no driver errors, 29.7 fps. 9 frames over 100 ms, where the two hours before had 61 and 53. The best long test so far.\nNot into play yet: out over the sea it hung on the fourth start of up to 16. Builds on v1.0.0 passed 16 of 16 there, older ones hung 3 times in 32. Four starts are too few to say that v1.0.1 is worse.",
+   "title": "Move our build to Tequila v1.1.0",
+   "note": "Release candidate 1 came out on 30 Dec in Ememas07's (Marc's) fork. It has 246 changes since v1.0.0. The makers say it has passed automated tests but has not been played as a whole.\nIn it: three of ours, the ray tracing room (after Avngr001), the loop guard (after trustno1-coder) and the ray tracing data kept whole (after dekrom and lysergia25).\nUseful for us: freshdyn0's shaders loaded ahead of their first draw, freshdyn0's lighter 3D model data on NVIDIA, less processor work per draw, and a new limit for fast driving.\nTo watch: street lamps now light the road from afar, and nobody has measured what that costs.\nRelease candidate 2 came out on 31 Dec: the lighter 3D model data is off by default, as it flickered on NVIDIA cards.\nBoth candidates end while starting on our PC and fall back to the old renderer. A new check closes a command list after letting go of its memory; vkd3d-proton can't take that. Our fix works: with it v1.0.1-rc2 starts and reaches the world (31 Dec). Reported on Tequila #223 with the fix.\nCompared on 31 Dec, two drives each at the same settings: 29.8 fps against 28.4 with our build on v1.0.0, and on the second lap of the hardest route 29.8 against 25.1. Fewer long frames too, 13 against 28, and no driver errors.\nAn hour of it on 31 Dec, 57 minutes: no crash, no driver errors, 29.7 fps. 9 frames over 100 ms, where the two hours before had 61 and 53. The best long test so far.\nNot into play yet: out over the sea it hung on the fourth start of up to 16. Builds on v1.0.0 passed 16 of 16 there, older ones hung 3 times in 32. Four starts are too few to say that v1.0.1 is worse.\nv1.1.0-rc1 came out on 31 Dec. It has our fix for the lost card memory, on by default under Linux. It still ends while starting on Linux; our fix is offered as Ememas07/tequila #129.\nIt also makes the card wait for unfinished work on ground, skin and cloth textures (from Darner). Whether that ends the hang over the sea is the next test. Our changes are merged with it.",
    "why": "A clean hour at 29.7 fps with far fewer long frames, and it holds on the second lap where v1.0.0 falls to 25.",
    "links": [
+    "https://github.com/Ememas07/tequila/releases/tag/v1.1.0-rc1",
+    "https://github.com/Ememas07/tequila/pull/129",
     "https://github.com/Ememas07/tequila/releases/tag/v1.0.1-rc1",
     "https://github.com/recompdev/tequila/issues/223"
    ],
-   "waits": "What the hang over the sea comes from: the next sea starts"
+   "waits": "Sea starts with v1.1.0-rc1"
   },
   "buffer-holes": {
    "col": "backlog",
@@ -407,6 +409,23 @@
    "links": [],
    "waits": "BadmanMassive's judgement in play, on v1.0.1"
   },
+  "lists-527": {
+   "col": "leads",
+   "kind": "lead",
+   "pri": 2,
+   "order": 1,
+   "gain": 2,
+   "effort": 2,
+   "sure": 1,
+   "helps": "fps",
+   "updated": "2026-12-31",
+   "title": "Fewer command lists a frame (Tequila #527)",
+   "note": "MagdalenaBaie's change joins the command lists of a frame, 134 become 53, and sends less ray tracing data to the card. Measured so far on one PC with Windows and an RTX 3070, the same card as ours.\nNot tried on Linux yet. There every list costs extra work in vkd3d-proton, so it could help more than on Windows. That is a guess.\nTo do: read the code, then a short city test with and without.",
+   "why": "Written for the same card, but not measured on Linux",
+   "links": [
+    "https://github.com/recompdev/tequila/pull/527"
+   ]
+  },
   "lost-memory": {
    "col": "waiting",
    "kind": "issue",
@@ -419,7 +438,7 @@
    "updated": "2026-12-31",
    "look": "2027-01-01",
    "title": "Frame rate falls over an hour: card memory builds up (cause found)",
-   "note": "BadmanMassive's session on 30 Dec: at Jason's 29.5 fps at the start, 17.6 an hour later, and back at about 30 after a restart.\nCause found the same night: the game's command lists each keep as much card memory as the longest one they ever held. vkd3d-proton keeps it on purpose, to use it again.\nA switch that replaces that memory after 100 uses: the limit on the card rose from 6,805 to 7,023 MiB within two minutes and stayed there. Switched off, it fell again.\nFps in the same drive: 27.8 without, 28.5 with it.\nHour-long test, first try: the limit stayed at 7,033 MiB from minute 10 to 25, where the older build fell to 6,801. Then the game crashed, so the hour is not proven yet.\nSecond try, 31 Dec: a full hour without a crash or driver errors. The limit went from 7,004 to 6,982 MiB. The older build lost 213 MiB in the same hour, this one 22.\nThe fps in that test are not better: 29.2 on average against 29.5. The older build doesn't lose enough there to get slow.\nNot known yet: how much of the 950 MiB in BadmanMassive's play it brings back.\nOffered to Tequila as #515.\nThe hour on v1.0.1 with the same fix, 31 Dec: 25 MiB lost, from 7,080 to 7,055.",
+   "note": "BadmanMassive's session on 30 Dec: at Jason's 29.5 fps at the start, 17.6 an hour later, and back at about 30 after a restart.\nCause found the same night: the game's command lists each keep as much card memory as the longest one they ever held. vkd3d-proton keeps it on purpose, to use it again.\nA switch that replaces that memory after 100 uses: the limit on the card rose from 6,805 to 7,023 MiB within two minutes and stayed there. Switched off, it fell again.\nFps in the same drive: 27.8 without, 28.5 with it.\nHour-long test, first try: the limit stayed at 7,033 MiB from minute 10 to 25, where the older build fell to 6,801. Then the game crashed, so the hour is not proven yet.\nSecond try, 31 Dec: a full hour without a crash or driver errors. The limit went from 7,004 to 6,982 MiB. The older build lost 213 MiB in the same hour, this one 22.\nThe fps in that test are not better: 29.2 on average against 29.5. The older build doesn't lose enough there to get slow.\nNot known yet: how much of the 950 MiB in BadmanMassive's play it brings back.\nOffered to Tequila as #515.\nThe hour on v1.0.1 with the same fix, 31 Dec: 25 MiB lost, from 7,080 to 7,055.\nTaken into Tequila v1.1.0-rc1 on 31 Dec, on by default under Linux.",
    "why": "17.6 fps after an hour, about 30 after a restart, at the same spot.",
    "links": [
     "https://github.com/recompdev/tequila/pull/515"
@@ -437,7 +456,7 @@
    "helps": "fps",
    "updated": "2026-12-31",
    "title": "Texture balance: what stays on the card, measured properly",
-   "note": "Textures off the card cost speed: Jason's place went from 21 fps at 6,000 MiB to 28 to 30 at 7,200.\nToday Tequila puts textures that don't fit in the PC's memory itself, and it picks the emptiest 32 MiB block, whatever is needed on the screen.\nFirst try, written on 31 Dec: put out the block whose textures the game asked for longest ago, and fetch back the one it asked for last. It can be switched in a running game, and the test is queued.\nNext, if that isn't enough: all large blocks belong to the card, Tequila gives each a priority, and NVIDIA's driver moves them. The driver does that, measured on 31 Dec, also through Proton. One move holds up other work for about 15 ms, so one at a time.",
+   "note": "Textures off the card cost speed: Jason's place went from 21 fps at 6,000 MiB to 28 to 30 at 7,200.\nToday Tequila puts textures that don't fit in the PC's memory itself, and it picks the emptiest 32 MiB block, whatever is needed on the screen.\nFirst try, written on 31 Dec: put out the block whose textures the game asked for longest ago, and fetch back the one it asked for last. Tested on 31 Dec, ten laps of the city in one start: no gain, 28.5 fps against 28.9 and more long frames. It stays off.\nNext: all large blocks belong to the card, Tequila gives each a priority, and NVIDIA's driver moves them. The driver does that, measured on 31 Dec, also through Proton. One move holds up other work for about 15 ms, so one at a time.",
    "why": "The driver moves memory by priority, measured on 31 Dec. Then only the choice is left to us.",
    "links": [
     "https://github.com/NVIDIA/open-gpu-kernel-modules/issues/1652#issuecomment-8250126733",
@@ -669,8 +688,8 @@
   "thread-times": {
    "col": "backlog",
    "kind": "fix",
-   "pri": 3,
-   "order": 6,
+   "pri": 2,
+   "order": 5,
    "gain": 1,
    "effort": 1,
    "sure": 3,
@@ -1022,6 +1041,13 @@
    "why": "albiiced's collected changes for v1.0.1, merged on 31 Dec: #116, #118 and #119 in one, plus fixes for ray reconstruction. We test it when the third test version is out.",
    "updated": "2026-12-31"
   },
+  "ememas-129": {
+   "proj": "ememas",
+   "num": 129,
+   "use": "ours",
+   "why": "The new renderer starts on Linux again. Since v1.0.1-rc1 a check at the start ended it, also in v1.1.0-rc1. Tested in 69 starts on v1.0.1-rc2 with this fix.",
+   "updated": "2026-12-31"
+  },
   "lmb-1256": {
    "proj": "lmb",
    "num": 1256,
@@ -1160,6 +1186,13 @@
    "num": 515,
    "use": "ours",
    "why": "Under Linux the card keeps its room over a long session: 22 MiB lost in an hour, 213 without it. Our own finding.",
+   "updated": "2026-12-31"
+  },
+  "tequila-527": {
+   "proj": "tequila",
+   "num": 527,
+   "use": "test",
+   "why": "Joins the command lists of a frame (134 become 53) and sends less ray tracing data to the card. Written for the RTX 3070, not tried on Linux.",
    "updated": "2026-12-31"
   },
   "tequila-541": {
@@ -1470,9 +1503,17 @@
  "loop": {
   "now": {
    "step": 11,
-   "action": "City laps: textures the game asked for longest ago leave the card first",
+   "action": "Sea starts: only the buffers emptied",
    "updated": "2026-12-31",
    "log": [
+    {
+     "at": "2026-12-31",
+     "text": "The fix that lets Tequila's new renderer start on Linux is offered to Ememas07's repository, where the releases are made (#129). v1.1.0-rc1 is merged with our changes and queued for the sea test."
+    },
+    {
+     "at": "2026-12-31",
+     "text": "City laps: putting the textures beside the card that the game asked for longest ago gives nothing (28.5 fps against 28.9), so it stays off. Tequila v1.1.0-rc1 is out, with our fix for the lost card memory."
+    },
     {
      "at": "2026-12-31",
      "text": "All 24 starts over the sea were clean with the shader's buffers and textures emptied. The buffers alone are tested next. The hour-long test of the build for play is running."
@@ -1492,14 +1533,6 @@
     {
      "at": "2026-12-31",
      "text": "The first sea start ran without its change, which its own check noticed. The patch is fixed and the series began again. More of the card for textures went to Tequila as pull request #541."
-    },
-    {
-     "at": "2026-12-31",
-     "text": "The version in play now, with more of the card for textures: 29.3 fps in the short city drive, 27.9 and 27.5 without. An hour-long test follows the sea starts."
-    },
-    {
-     "at": "2026-12-31",
-     "text": "The eleventh start out over the sea hung. The job the card stopped on had a normal size, 78 groups, so that suspicion is out too. The buffers and textures the shader picks by number come next."
     }
    ]
   },
@@ -1929,18 +1962,18 @@
      "id": "ag",
      "title": "City laps: textures the game asked for longest ago leave the card first",
      "card": "memory-gate",
-     "state": "running",
+     "state": "done",
      "day": "2026-12-31",
      "ask": "Does it help to put the textures beside the card that the engine asked for longest ago, instead of the emptiest block?",
      "then": "Yes: it is stacked on the build in play and gets an hour-long test. No: the wish is no measure of use, and the driver's own moving by priority is tried next.",
      "stop": "The build or its tests fail, or the first measure shows nothing",
-     "note": ""
+     "note": "No gain: 28.5 fps with the new rule, 28.9 with the old, and more long frames. It stays off."
     },
     {
      "id": "wb",
      "title": "Sea starts: only the buffers emptied",
      "card": "hang",
-     "state": "planned",
+     "state": "running",
      "day": "2026-12-31",
      "ask": "Is it one of the 53 buffers that hangs the card?",
      "then": "Clean: a buffer, and we look at how their memory is given back. It hangs: one of the 8 textures.",
@@ -1970,14 +2003,14 @@
      "note": ""
     },
     {
-     "id": "lk8",
-     "title": "An hour with the new texture choice",
-     "card": "memory-gate",
-     "state": "tentative",
+     "id": "wr",
+     "title": "Sea starts with Tequila v1.1.0-rc1",
+     "card": "base-101",
+     "state": "planned",
      "day": "2026-12-31",
-     "ask": "Does the new choice of textures hold for an hour?",
-     "then": "Yes: it is the next build for play. No: it stays out. Only runs if the city laps show a gain.",
-     "stop": "A crash, or the scene measures nothing",
+     "ask": "Does the hang over the sea still come with the new version?",
+     "then": "24 clean starts: our build moves to v1.1.0. A hang: the new version doesn't cure it, and the search in v1.0.1 goes on.",
+     "stop": "The first hang",
      "note": ""
     }
    ]
@@ -1985,6 +2018,30 @@
   "news": {
    "checked": "2026-12-31",
    "items": [
+    {
+     "at": "2026-12-31",
+     "proj": "vodka-continued",
+     "title": "Vodka Continued has disappeared from GitHub",
+     "text": "The project's page no longer opens. The reason is not known: it may have been removed, made private or moved.",
+     "us": "Nothing we use depends on it: its faster shaders are already in Tequila. Beware of copies that offer a download under the same name.",
+     "url": "https://github.com/ClemEsBot1/vodka-continued"
+    },
+    {
+     "at": "2026-12-31",
+     "proj": "ememas",
+     "title": "Tequila v1.1.0-rc1 is out, with our memory fix",
+     "text": "The fix for the card memory that got lost is on by default under Linux. New are also a tier for cards with 4 GB, a version menu, and waits for unfinished work on ground, skin and cloth textures.",
+     "us": "The new renderer still doesn't start on Linux in this version. Our fix is offered as Ememas07/tequila #129. We merged v1.1.0-rc1 with our changes and test it over the sea this afternoon.",
+     "url": "https://github.com/Ememas07/tequila/releases/tag/v1.1.0-rc1"
+    },
+    {
+     "at": "2026-12-31",
+     "proj": "tequila",
+     "title": "Less work per frame, measured on an RTX 3070 like ours",
+     "text": "MagdalenaBaie joins the command lists of a frame (134 become 53) and sends less ray tracing data to the card. So far it is measured on one PC with Windows and an RTX 3070.",
+     "us": "The same card as ours, and nobody has tried it on Linux. A candidate for a short city test.",
+     "url": "https://github.com/recompdev/tequila/pull/527"
+    },
     {
      "at": "2026-12-31",
      "proj": "limberdev",
