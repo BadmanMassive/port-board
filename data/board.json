@@ -67,7 +67,7 @@
    "loop"
   ]
  },
- "saved": "2026-12-31T13:46:56Z",
+ "saved": "2026-12-31T14:32:00Z",
  "cards": {
   "base-101": {
    "col": "waiting",
@@ -299,7 +299,7 @@
    "waits": "BadmanMassive's judgement of the city with v100k in play"
   },
   "hang": {
-   "col": "backlog",
+   "col": "doing",
    "kind": "issue",
    "pri": 1,
    "order": 0,
@@ -309,13 +309,30 @@
    "helps": "stability",
    "updated": "2026-12-31",
    "title": "The card hangs on arriving over the sea: the shader is named",
-   "note": "On 31 Dec the card hung on the ninth of the starts out over the sea, and this time vkd3d-proton had noted what it was working on: one lighting shader for reflections (009296cae0142ab1), and nothing else was left undone. It was the same shader on 28 Dec, on a much older build.\nElinchi's patch for vkd3d-proton was in that build. It rewrites only one of this shader's five loops, so it can't be expected to help here.\nTried on 31 Dec: a changed version in which each point goes through its own lights only. Six starts were clean, the seventh hung in the same shader. So those loops are not the cause.\nAlso on 31 Dec: ten clean starts with a layer that notes the size of each job, then a hang. The job the card stopped on had 78 groups, which is normal. So the size is not the cause either, and every loop in the shader has an upper limit.\nThen the lead that holds so far: the shader picks buffers and textures by number and never checks that they still exist. With all of those picks pointed at an empty slot, 24 of 24 starts were clean on 31 Dec. By luck that happens in about 3 of 100 cases. The test can't yet tell a bad buffer from the work that comes with it.\nNext: only the buffers emptied, up to 24 starts. On 28 Dec keeping freed memory for longer made these hangs rarer, which fits.\nThe other kind of hang, in fast city driving, came once in 8.8 hours on v1.0.0, and we don't know its shader. agatha182 has hangs on an RTX 3060 with the newer driver 620.85.02 too, so a newer driver doesn't help.",
-   "why": "A hang ends the game. The shader is known, and with its buffers and textures emptied it no longer hung.",
+   "note": "On 31 Dec the card hung on the ninth of the starts out over the sea, and this time vkd3d-proton had noted what it was working on: one lighting shader for reflections (009296cae0142ab1), and nothing else was left undone. It was the same shader on 28 Dec, on a much older build.\nElinchi's patch for vkd3d-proton was in that build. It rewrites only one of this shader's five loops, so it can't be expected to help here.\nTried on 31 Dec: a changed version in which each point goes through its own lights only. Six starts were clean, the seventh hung in the same shader. So those loops are not the cause.\nAlso on 31 Dec: ten clean starts with a layer that notes the size of each job, then a hang. The job the card stopped on had 78 groups, which is normal. So the size is not the cause either, and every loop in the shader has an upper limit.\nThen the lead that holds so far: the shader picks buffers and textures by number and never checks that they still exist. With all of those picks pointed at an empty slot, 24 of 24 starts were clean on 31 Dec. By luck that happens in about 3 of 100 cases. The test can't yet tell a bad buffer from the work that comes with it.\nThen only the buffers emptied, with the real textures: again 24 of 24 clean. So the textures are very likely not the cause.\nNow: Tequila v1.1.0-rc1 over the sea. It waits for unfinished work in more places, which may be what was missing. On 28 Dec keeping freed memory for longer made these hangs rarer, which fits.\nThe other kind of hang, in fast city driving, came once in 8.8 hours on v1.0.0, and we don't know its shader. agatha182 has hangs on an RTX 3060 with the newer driver 620.85.02 too, so a newer driver doesn't help.",
+   "why": "A hang ends the game. The shader is known, and with only its buffers emptied it no longer hung.",
    "links": [
     "https://github.com/recompdev/tequila/issues/462",
     "https://github.com/recompdev/tequila/issues/223",
     "https://github.com/NVIDIA/open-gpu-kernel-modules/issues/1652",
     "https://github.com/larp-more-better/larp-more-better/pull/1256"
+   ]
+  },
+  "heap-count": {
+   "col": "backlog",
+   "kind": "test",
+   "pri": 2,
+   "order": 4,
+   "gain": 1,
+   "effort": 1,
+   "sure": 2,
+   "helps": "smooth",
+   "updated": "2026-12-31",
+   "title": "Moving card memory: few large blocks or many small ones?",
+   "note": "Suggested by maseckt in NVIDIA's thread. The driver brings memory back onto the card by priority, and other work waits about 14 ms for a block of 32 MiB.\nTo measure: one block of 32 MiB against eight of 4 MiB, asked for in one go, with a control in which nothing is moved. The call and the first small copy after it are timed apart.\nThe answer says whether Tequila should put textures into few large blocks or many small ones before it leaves the moving to the driver.",
+   "why": "A minute of test time, and the next memory step depends on it",
+   "links": [
+    "https://github.com/NVIDIA/open-gpu-kernel-modules/issues/1652#issuecomment-8256248989"
    ]
   },
   "idle-pictures": {
@@ -1164,28 +1181,28 @@
    "proj": "tequila",
    "num": 450,
    "use": "ours",
-   "why": "Our offer of Avngr001's ray tracing fix from Darner, with our numbers: the crowded terminal goes from 22 to 30 fps.",
-   "updated": "2026-12-30"
+   "why": "In Tequila v1.1.0. Our offer of Avngr001's ray tracing fix from Darner, with our numbers: the crowded terminal goes from 22 to 30 fps.",
+   "updated": "2026-12-31"
   },
   "tequila-465": {
    "proj": "tequila",
    "num": 465,
    "use": "ours",
-   "why": "Stops a clean-up program from looping almost for ever when there is nothing to clean. After Darner's trustno1-coder.",
-   "updated": "2026-12-30"
+   "why": "In Tequila v1.1.0. Stops a clean-up program from looping almost for ever when there is nothing to clean. After Darner's trustno1-coder.",
+   "updated": "2026-12-31"
   },
   "tequila-471": {
    "proj": "tequila",
    "num": 471,
    "use": "ours",
-   "why": "Keeps ray tracing data whole when it gets updated, on NVIDIA under Linux. The finding is dekrom's and lysergia25's; we wrote it for the new renderer.",
-   "updated": "2026-12-30"
+   "why": "In Tequila v1.1.0. Keeps ray tracing data whole when it gets updated, on NVIDIA under Linux. The finding is dekrom's and lysergia25's; we wrote it for the new renderer.",
+   "updated": "2026-12-31"
   },
   "tequila-515": {
    "proj": "tequila",
    "num": 515,
    "use": "ours",
-   "why": "Under Linux the card keeps its room over a long session: 22 MiB lost in an hour, 213 without it. Our own finding.",
+   "why": "In Tequila v1.1.0. Under Linux the card keeps its room over a long session: 22 MiB lost in an hour, 213 without it. Our own finding.",
    "updated": "2026-12-31"
   },
   "tequila-527": {
@@ -1319,6 +1336,12 @@
     "state": "merged",
     "changed": "2026-12-31"
    },
+   "ememas-129": {
+    "title": "Native: starts under Linux again (a list is closed before its allocator goes)",
+    "author": "BadmanMassive",
+    "state": "open",
+    "changed": "2026-12-31"
+   },
    "lmb-1256": {
     "title": "fix(gpu): break up long compute runs on NVIDIA under Wine",
     "author": "kalashnikxvxiii",
@@ -1341,7 +1364,7 @@
     "title": "fix: keep the VirtualMemory in DevMemoryTable when a DMA mapping insert fails",
     "author": "brunofgmag",
     "state": "open",
-    "changed": "2026-12-30"
+    "changed": "2026-12-31"
    },
    "nvidia-1705": {
     "title": "rm: align partial VirtualMemory unmaps to mapping page size",
@@ -1353,7 +1376,7 @@
     "title": "rm: normalize sub-big-page shifted full VirtualMemory unmaps",
     "author": "yzhelezko",
     "state": "open",
-    "changed": "2026-12-29"
+    "changed": "2026-12-31"
    },
    "nvidia-1733": {
     "title": "RM: preallocate DMA mapping nodes before partial unmap",
@@ -1418,29 +1441,41 @@
    "tequila-450": {
     "title": "Native: at Low ray tracing a crowd no longer has its structures rebuilt every frame (22 to 30 fps at the airport terminal)",
     "author": "BadmanMassive",
-    "state": "open",
-    "changed": "2026-12-30"
+    "state": "closed",
+    "changed": "2026-12-31"
    },
    "tequila-465": {
     "title": "Shaders: no endless loop in the visibility heap's clean-up when its count is 0",
     "author": "BadmanMassive",
-    "state": "open",
+    "state": "closed",
     "changed": "2026-12-31"
    },
    "tequila-471": {
     "title": "Native: ray tracing structures that take updates keep their full size on NVIDIA under Wine",
     "author": "BadmanMassive",
-    "state": "open",
-    "changed": "2026-12-30"
+    "state": "closed",
+    "changed": "2026-12-31"
    },
    "tequila-515": {
     "title": "Native: under Wine, a list's memory is replaced after 100 uses, so that the card keeps its room over a long session",
     "author": "BadmanMassive",
+    "state": "closed",
+    "changed": "2026-12-31"
+   },
+   "tequila-527": {
+    "title": "Native: unsplit note/marker command lists, trim TLAS instance uploads, and shield calm 8 GB focus dips",
+    "author": "MagdalenaBaie",
     "state": "open",
     "changed": "2026-12-31"
    },
    "tequila-541": {
     "title": "Native: how much of the limit stays free of the files' textures can be set (LARP_PC_SPILL_FREE_MB)",
+    "author": "BadmanMassive",
+    "state": "open",
+    "changed": "2026-12-31"
+   },
+   "tequila-554": {
+    "title": "Native: starts under Linux again (a list is closed before its allocator goes)",
     "author": "BadmanMassive",
     "state": "open",
     "changed": "2026-12-31"
@@ -1510,9 +1545,17 @@
  "loop": {
   "now": {
    "step": 11,
-   "action": "Sea starts: only the buffers emptied",
+   "action": "Tequila v1.1.0-rc1 with the start fix: does it start, and does it hang over the sea?",
    "updated": "2026-12-31",
    "log": [
+    {
+     "at": "2026-12-31",
+     "text": "Tequila v1.1.0-rc1 starts its new renderer on Linux with our fix: 5 of 5 starts, no driver errors. Four of our earlier pull requests are closed, as their changes are in v1.1.0."
+    },
+    {
+     "at": "2026-12-31",
+     "text": "Sea hang: 24 of 24 starts clean with only the shader's buffers emptied. So its textures are very likely not the cause."
+    },
     {
      "at": "2026-12-31",
      "text": "Tequila v1.1.0 is out. Its new renderer does not start on Linux; our fix is offered as #554. Four of our earlier fixes are part of the release."
@@ -1532,14 +1575,6 @@
     {
      "at": "2026-12-31",
      "text": "The board showed nothing in progress and an empty afternoon. A card whose test runs now stands in progress by itself, and four more tests are planned after the city laps."
-    },
-    {
-     "at": "2026-12-31",
-     "text": "Decided: the build in play changes to v100k with more of the card for textures, once the hour-long test passes. 16 clean starts over the sea so far."
-    },
-    {
-     "at": "2026-12-31",
-     "text": "Two of Tequila's faster shaders are silently left out since the converter changed, on all NVIDIA cards as far as we can see. The loss is small. Reported to Tequila as #542."
     }
    ]
   },
@@ -1801,17 +1836,6 @@
   "plan": {
    "blocks": [
     {
-     "id": "fs2",
-     "title": "First start of v1.0.1-rc2 with the fix: works",
-     "card": "base-101",
-     "state": "done",
-     "day": "2026-12-31",
-     "ask": "Does it start and reach the world?",
-     "then": "Yes: the comparison, and the fix is reported. No: read why.",
-     "stop": "A crash",
-     "note": "The native renderer starts and reaches the world."
-    },
-    {
      "id": "lk5",
      "title": "Hour-long test again, same build",
      "card": "lost-memory",
@@ -1980,7 +2004,7 @@
      "id": "wb",
      "title": "Sea starts: only the buffers emptied",
      "card": "hang",
-     "state": "running",
+     "state": "done",
      "day": "2026-12-31",
      "ask": "Is it one of the 53 buffers that hangs the card?",
      "then": "Clean: a buffer, and we look at how their memory is given back. It hangs: one of the 8 textures.",
@@ -1991,7 +2015,7 @@
      "id": "wr",
      "title": "Tequila v1.1.0-rc1 with the start fix: does it start, and does it hang over the sea?",
      "card": "base-101",
-     "state": "planned",
+     "state": "running",
      "day": "2026-12-31",
      "ask": "Does the hang over the sea still come with the new version?",
      "then": "24 clean starts: our build moves to v1.1.0. A hang: the new version doesn't cure it, and the search in v1.0.1 goes on.",
@@ -2019,12 +2043,31 @@
      "then": "Those that give nothing are dropped, so there is less to keep up to date and less that can go wrong.",
      "stop": "The first measure shows nothing",
      "note": ""
+    },
+    {
+     "id": "hc",
+     "title": "Moving card memory: few large blocks or many small ones?",
+     "card": "heap-count",
+     "state": "planned",
+     "day": "2026-12-31",
+     "ask": "Does other work wait longer when the same memory comes back in many small blocks?",
+     "then": "Longer: Tequila keeps blocks of 32 MiB for textures on the card. The same or shorter: smaller blocks, as they can be chosen more finely.",
+     "stop": "The driver reports an error",
+     "note": ""
     }
    ]
   },
   "news": {
    "checked": "2026-12-31",
    "items": [
+    {
+     "at": "2026-12-31",
+     "proj": "nvidia",
+     "title": "NVIDIA driver on Linux: a likely origin of the memory errors at low addresses",
+     "text": "Fardouk-14 traced all 58 of these errors on an RTX 2070 SUPER, with another game. Each time the driver first asked to release a piece of card memory at a wrong address, then could not map the same piece again because it was still in use. Their reading, not proven: the mistake is in NVIDIA's closed part.",
+     "us": "With pull requests #1705 and #1706 on top of #1542, the other two kinds of error were gone in their tests. We run #1542 only, and had no such errors in today's runs. The two are candidates for the day we change the driver.",
+     "url": "https://github.com/NVIDIA/open-gpu-kernel-modules/pull/1542#issuecomment-8255828975"
+    },
     {
      "at": "2026-12-31",
      "proj": "tequila",
