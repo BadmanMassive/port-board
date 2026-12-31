@@ -67,7 +67,7 @@
    "loop"
   ]
  },
- "saved": "2026-12-31T16:36:34Z",
+ "saved": "2026-12-31T16:45:20Z",
  "cards": {
   "base-101": {
    "col": "doing",
@@ -329,7 +329,7 @@
    "helps": "smooth",
    "updated": "2026-12-31",
    "title": "Moving card memory: few large blocks or many small ones?",
-   "note": "Suggested by maseckt in NVIDIA's thread. The driver brings memory back onto the card by priority, and other work waits about 14 ms for a block of 32 MiB.\nTo measure: one block of 32 MiB against eight of 4 MiB, asked for in one go, with a control in which nothing is moved. The call and the first small copy after it are timed apart.\nThe answer says whether Tequila should put textures into few large blocks or many small ones before it leaves the moving to the driver.\nMeasured on 31 Dec: one block of 32 MiB holds up the first work after it by 14.9 ms, 25.6 at most. The call itself takes no time, and without a move nothing waits. Blocks of 4 MiB can't be measured this way, so the comparison is repeated with 8 MiB.",
+   "note": "Suggested by maseckt in NVIDIA's thread. The driver brings memory back onto the card by priority, and other work waits about 14 ms for a block of 32 MiB.\nTo measure: one block of 32 MiB against eight of 4 MiB, asked for in one go, with a control in which nothing is moved. The call and the first small copy after it are timed apart.\nThe answer says whether Tequila should put textures into few large blocks or many small ones before it leaves the moving to the driver.\nMeasured on 31 Dec: one block of 32 MiB holds up the first work after it by 14.9 ms, 25.6 at most. The call itself takes no time, and without a move nothing waits. Blocks of 4 MiB can't be measured this way, so the comparison is repeated with 8 MiB.\nRepeated: one block of 32 MiB costs 15 ms again. With 8 MiB the test counted every block as on the card, because of a cut-off set wrongly in our own test program. Corrected, and queued again with 32, 8 and 4 MiB.",
    "why": "A minute of test time, and the next memory step depends on it",
    "links": [
     "https://github.com/NVIDIA/open-gpu-kernel-modules/issues/1652#issuecomment-8256248989"
@@ -673,7 +673,7 @@
    "updated": "2026-12-31",
    "look": "2026-12-30",
    "title": "Lamps flash on and off: the light they throw, not the lamps",
-   "note": "30 Dec, BadmanMassive with the new build v100c, standing still in the port tunnel, in daylight: six pictures in 3 seconds. The lamps stay lit, but the light they throw on road and walls goes fully on and off, pair by pair.\nA full graphics card is not needed: about 1 GB was free and the game ran at 29.9 fps. Night isn't needed either.\nNext: put the test game in that tunnel, confirm the flashing, then switch things off one at a time until it stops. Short runs.\nFirst suspects: lamp shadows and what the renderer clears or keeps between frames. Nothing is proven yet.\nFirst try to find the tunnel on 31 Dec: the game's own driver took the bridges. Next the player is put straight at the place, at six depths.",
+   "note": "30 Dec, BadmanMassive with the new build v100c, standing still in the port tunnel, in daylight: six pictures in 3 seconds. The lamps stay lit, but the light they throw on road and walls goes fully on and off, pair by pair.\nA full graphics card is not needed: about 1 GB was free and the game ran at 29.9 fps. Night isn't needed either.\nNext: put the test game in that tunnel, confirm the flashing, then switch things off one at a time until it stops. Short runs.\nFirst suspects: lamp shadows and what the renderer clears or keeps between frames. Nothing is proven yet.\nFirst try to find the tunnel on 31 Dec: the game's own driver took the bridges. Next the player is put straight at the place, at six depths.\nThe third looks below it.",
    "why": "Very visible, but the cause isn't known yet.",
    "links": [
     "https://git.gtahub.st/ClemEsBot1/vodka-continued/pulls/754",
@@ -1560,9 +1560,13 @@
  "loop": {
   "now": {
    "step": 11,
-   "action": "The port tunnel: straight to the place, at six depths",
+   "action": "An hour with Tequila v1.1.0 and our changes",
    "updated": "2026-12-31",
    "log": [
+    {
+     "at": "2026-12-31",
+     "text": "One block of 32 MiB holds up other work by 15 ms, confirmed twice. Small blocks were counted wrongly by our own test program; corrected and queued again."
+    },
     {
      "at": "2026-12-31",
      "text": "Tequila v1.1.0 with our changes is as fast as the build in play: 29.4 against 29.5 fps on a short drive, two drives each. The card needs 29.2 ms a frame against 29.8. No driver errors."
@@ -1582,18 +1586,6 @@
     {
      "at": "2026-12-31",
      "text": "Sea hang: 24 of 24 starts clean with only the shader's buffers emptied. So its textures are very likely not the cause."
-    },
-    {
-     "at": "2026-12-31",
-     "text": "Tequila v1.1.0 is out. Its new renderer does not start on Linux; our fix is offered as #554. Four of our earlier fixes are part of the release."
-    },
-    {
-     "at": "2026-12-31",
-     "text": "The fix that lets Tequila's new renderer start on Linux is offered to Ememas07's repository, where the releases are made (#129). v1.1.0-rc1 is merged with our changes and queued for the sea test."
-    },
-    {
-     "at": "2026-12-31",
-     "text": "City laps: putting the textures beside the card that the game asked for longest ago gives nothing (28.5 fps against 28.9), so it stays off. Tequila v1.1.0-rc1 is out, with our fix for the lost card memory."
     }
    ]
   },
@@ -2062,7 +2054,7 @@
      "id": "tn3",
      "title": "The port tunnel: straight to the place, at six depths",
      "card": "terminal-shadows",
-     "state": "running",
+     "state": "done",
      "day": "2026-12-31",
      "ask": "Where is the tunnel whose lamps flashed on 30 December?",
      "then": "Found: pictures of the lamps there, and then our lighting settings one at a time. Not found: a photo of the map from inside it.",
@@ -2070,25 +2062,25 @@
      "note": ""
     },
     {
-     "id": "hc2",
-     "title": "Moving card memory: one block of 32 MB or four of 8?",
-     "card": "heap-count",
-     "state": "planned",
-     "day": "2026-12-31",
-     "ask": "Does other work wait longer when the same memory comes back in many small blocks?",
-     "then": "Longer: Tequila keeps blocks of 32 MiB for textures on the card. The same or shorter: smaller blocks, as they can be chosen more finely.",
-     "stop": "The driver reports an error",
-     "note": ""
-    },
-    {
      "id": "lk9",
      "title": "An hour with Tequila v1.1.0 and our changes",
      "card": "base-101",
-     "state": "planned",
+     "state": "running",
      "day": "2026-12-31",
      "ask": "Does v1.1.0 hold 30 fps for an hour without a crash?",
      "then": "Yes: offered for play. No: v1.0.0 stays in play.",
      "stop": "A crash, or the scene measures nothing",
+     "note": ""
+    },
+    {
+     "id": "hc3",
+     "title": "Moving card memory: blocks of 32, 8 and 4 MB, with the test corrected",
+     "card": "heap-count",
+     "state": "planned",
+     "day": "2026-12-31",
+     "ask": "Do many small blocks hold up other work less than one large one?",
+     "then": "Yes: textures go into small blocks before the driver moves them. No: large blocks stay.",
+     "stop": "A driver error",
      "note": ""
     }
    ]
