@@ -67,10 +67,10 @@
    "loop"
   ]
  },
- "saved": "2026-12-31T21:39:12Z",
+ "saved": "2026-12-31T22:26:12Z",
  "cards": {
   "base-101": {
-   "col": "waiting",
+   "col": "done",
    "kind": "fix",
    "pri": 1,
    "gain": 2,
@@ -78,17 +78,15 @@
    "sure": 3,
    "helps": "fps",
    "updated": "2026-12-31",
-   "look": "2027-01-01",
    "title": "Move our build to Tequila v1.1.0",
-   "note": "Release candidate 1 came out on 30 Dec in Ememas07's (Marc's) fork. It has 246 changes since v1.0.0. The makers say it has passed automated tests but has not been played as a whole.\nIn it: three of ours, the ray tracing room (after Avngr001), the loop guard (after trustno1-coder) and the ray tracing data kept whole (after dekrom and lysergia25).\nUseful for us: freshdyn0's shaders loaded ahead of their first draw, freshdyn0's lighter 3D model data on NVIDIA, less processor work per draw, and a new limit for fast driving.\nTo watch: street lamps now light the road from afar, and nobody has measured what that costs.\nRelease candidate 2 came out on 31 Dec: the lighter 3D model data is off by default, as it flickered on NVIDIA cards.\nBoth candidates end while starting on our PC and fall back to the old renderer. A new check closes a command list after letting go of its memory; vkd3d-proton can't take that. Our fix works: with it v1.0.1-rc2 starts and reaches the world (31 Dec). Reported on Tequila #223 with the fix.\nCompared on 31 Dec, two drives each at the same settings: 29.8 fps against 28.4 with our build on v1.0.0, and on the second lap of the hardest route 29.8 against 25.1. Fewer long frames too, 13 against 28, and no driver errors.\nAn hour of it on 31 Dec, 57 minutes: no crash, no driver errors, 29.7 fps. 9 frames over 100 ms, where the two hours before had 61 and 53. The best long test so far.\nNot into play yet: out over the sea it hung on the fourth start of up to 16. Builds on v1.0.0 passed 16 of 16 there, older ones hung 3 times in 32. Four starts are too few to say that v1.0.1 is worse.\nv1.1.0-rc1 came out on 31 Dec. It has our fix for the lost card memory, on by default under Linux. It still ends while starting on Linux; our fix is offered as Ememas07/tequila #129.\nIt also makes the card wait for unfinished work on ground, skin and cloth textures (from Darner). Our changes are merged with it.\nTequila v1.1.0 came out on 31 Dec. With our start fix its new renderer started 24 of 24 times on Linux, out over the sea without a hang. Its speed: 29.4 fps against 29.5 with the build in play, so the same.\nThe hour passed: 29.9 fps, 7 frames over 100 ms, no driver errors, like the build in play.\n36 minutes of fast city driving: no hang, 29.2 fps.",
+   "note": "Release candidate 1 came out on 30 Dec in Ememas07's (Marc's) fork. It has 246 changes since v1.0.0. The makers say it has passed automated tests but has not been played as a whole.\nIn it: three of ours, the ray tracing room (after Avngr001), the loop guard (after trustno1-coder) and the ray tracing data kept whole (after dekrom and lysergia25).\nUseful for us: freshdyn0's shaders loaded ahead of their first draw, freshdyn0's lighter 3D model data on NVIDIA, less processor work per draw, and a new limit for fast driving.\nTo watch: street lamps now light the road from afar, and nobody has measured what that costs.\nRelease candidate 2 came out on 31 Dec: the lighter 3D model data is off by default, as it flickered on NVIDIA cards.\nBoth candidates end while starting on our PC and fall back to the old renderer. A new check closes a command list after letting go of its memory; vkd3d-proton can't take that. Our fix works: with it v1.0.1-rc2 starts and reaches the world (31 Dec). Reported on Tequila #223 with the fix.\nCompared on 31 Dec, two drives each at the same settings: 29.8 fps against 28.4 with our build on v1.0.0, and on the second lap of the hardest route 29.8 against 25.1. Fewer long frames too, 13 against 28, and no driver errors.\nAn hour of it on 31 Dec, 57 minutes: no crash, no driver errors, 29.7 fps. 9 frames over 100 ms, where the two hours before had 61 and 53. The best long test so far.\nNot into play yet: out over the sea it hung on the fourth start of up to 16. Builds on v1.0.0 passed 16 of 16 there, older ones hung 3 times in 32. Four starts are too few to say that v1.0.1 is worse.\nv1.1.0-rc1 came out on 31 Dec. It has our fix for the lost card memory, on by default under Linux. It still ends while starting on Linux; our fix is offered as Ememas07/tequila #129.\nIt also makes the card wait for unfinished work on ground, skin and cloth textures (from Darner). Our changes are merged with it.\nTequila v1.1.0 came out on 31 Dec. With our start fix its new renderer started 24 of 24 times on Linux, out over the sea without a hang. Its speed: 29.4 fps against 29.5 with the build in play, so the same.\nThe hour passed: 29.9 fps, 7 frames over 100 ms, no driver errors, like the build in play.\n36 minutes of fast city driving: no hang, 29.2 fps.\nSettled on 31 Dec: 107 minutes of real play on v1.1.0 at 29.8 fps, with no hang and no driver errors, in the countryside, the city and the crowded airport. v1.1.0 is the build in play.",
    "why": "A clean hour at 29.7 fps with far fewer long frames, and it holds on the second lap where v1.0.0 falls to 25.",
    "links": [
     "https://github.com/recompdev/tequila/releases/tag/v1.1.0",
     "https://github.com/recompdev/tequila/pull/554",
     "https://github.com/Ememas07/tequila/pull/129",
     "https://github.com/recompdev/tequila/issues/223"
-   ],
-   "waits": "BadmanMassive's judgement of v1.1.0 in play"
+   ]
   },
   "buffer-holes": {
    "col": "backlog",
@@ -106,7 +104,7 @@
    "links": []
   },
   "card-room": {
-   "col": "waiting",
+   "col": "done",
    "kind": "fix",
    "pri": 1,
    "order": 1,
@@ -115,14 +113,12 @@
    "sure": 3,
    "helps": "fps",
    "updated": "2026-12-31",
-   "look": "2027-01-01",
    "title": "A tenth of the card was never used for textures: 2.9 fps in the city",
-   "note": "Found on 31 Dec. In the fast city drive the fps falls from 30 to 24 within ten minutes. The graphics card is the brake, yet about 700 MiB of its memory stay free.\nThe reason is a rule in Tequila: once 90 % of the limit is in use, new textures go to the PC's memory, which the card reads about 14 times more slowly.\nAn earlier test showed that 400 MiB more room bring 2 to 4 fps on a full card.\nThe new switch keeps 350 MiB free instead of 700. More would come too close to the point where the driver starts refusing memory.\nTested on 31 Dec, ten laps of the city in one start, the rule switched back and forth: 28.7 fps with the new rule, 25.8 with the old. Every new lap was better than every old one. No driver errors, and at most 7,534 MiB of the whole card in use.\nIt is not heat: clock and temperature were the same in both.\nOn the build in play now, a short city drive on 31 Dec: 29.3 fps with the new rule, 27.9 and 27.5 without. The usual drop on the last stretch did not come.\nThe hour-long test on 31 Dec was the best so far: 29.9 fps on average, no place below 29.4, 6 frames over 100 ms and no driver errors.\nIn play since 31 Dec, and offered to Tequila as #541.",
+   "note": "Found on 31 Dec. In the fast city drive the fps falls from 30 to 24 within ten minutes. The graphics card is the brake, yet about 700 MiB of its memory stay free.\nThe reason is a rule in Tequila: once 90 % of the limit is in use, new textures go to the PC's memory, which the card reads about 14 times more slowly.\nAn earlier test showed that 400 MiB more room bring 2 to 4 fps on a full card.\nThe new switch keeps 350 MiB free instead of 700. More would come too close to the point where the driver starts refusing memory.\nTested on 31 Dec, ten laps of the city in one start, the rule switched back and forth: 28.7 fps with the new rule, 25.8 with the old. Every new lap was better than every old one. No driver errors, and at most 7,534 MiB of the whole card in use.\nIt is not heat: clock and temperature were the same in both.\nOn the build in play now, a short city drive on 31 Dec: 29.3 fps with the new rule, 27.9 and 27.5 without. The usual drop on the last stretch did not come.\nThe hour-long test on 31 Dec was the best so far: 29.9 fps on average, no place below 29.4, 6 frames over 100 ms and no driver errors.\nIn play since 31 Dec, and offered to Tequila as #541.\nSettled on 31 Dec: 107 minutes of real play on v1.1.0 at 29.8 fps, with no hang and no driver errors, in the countryside, the city and the crowded airport. The rule stays in our builds.",
    "why": "28.7 instead of 25.8 fps in the busy city, for one small rule.",
    "links": [
     "https://github.com/recompdev/tequila/pull/541"
-   ],
-   "waits": "BadmanMassive's judgement in play"
+   ]
   },
   "chase-test": {
    "col": "done",
@@ -175,29 +171,27 @@
    "sure": 1,
    "helps": "stability",
    "updated": "2026-12-31",
-   "look": "2027-01-01",
+   "look": "2027-01-07",
    "title": "New crash after 25 minutes in the long test",
    "note": "31 Dec: the hour-long test ended after 25 minutes. The game itself crashed, at the moment the route jumps to the terminal. No hang of the card and no driver errors.\nThe address is new: tequila.exe+0x2ee4b5. It is in none of our earlier logs, and a search on GitHub finds nothing.\nThe older build passed the same place twice, so one of our newest changes may have a part in it. That is not shown.\nThe same hour again on 31 Dec, same build: it did not come back. So it is one crash in two such hours, and the cause is still unknown.\nIt stayed away in the hour and in 36 minutes of fast city driving on v1.0.1 as well (31 Dec).\nEvery long test watches for it.",
    "why": "A crash ends the game. One case so far, cause unknown.",
    "links": [],
-   "waits": "More hours: every long drive watches for it"
+   "waits": "More hours on v1.1.0. Closed if it hasn't come back by the day to look again"
   },
   "dlss5": {
-   "col": "waiting",
+   "col": "backlog",
    "kind": "feature",
    "pri": 3,
-   "order": 10,
+   "order": 12,
    "gain": 1,
    "effort": 3,
    "sure": 1,
    "helps": "picture",
    "updated": "2026-12-31",
-   "look": "2027-01-02",
    "title": "DLSS 5",
-   "note": "Measure its card memory first.",
+   "note": "Measure its card memory first.\nThe base is there now. After frame generation, as both need the same free memory.",
    "why": "Needs card memory that we don't have to spare.",
-   "links": [],
-   "waits": "BadmanMassive's judgement of the city with v100k in play"
+   "links": []
   },
   "driver-62085": {
    "col": "leads",
@@ -296,23 +290,21 @@
    ]
   },
   "framegen": {
-   "col": "waiting",
+   "col": "backlog",
    "kind": "feature",
    "pri": 3,
-   "order": 9,
+   "order": 8,
    "gain": 3,
    "effort": 2,
    "sure": 1,
    "helps": "smooth",
    "updated": "2026-12-31",
-   "look": "2027-01-02",
    "title": "Frame generation",
-   "note": "Measure its card memory first.\nTequila #304, which evens out the FSR frame spacing, is part of v1.0.0, so it comes with that build.",
+   "note": "Measure its card memory first.\nTequila #304, which evens out the FSR frame spacing, is part of v1.0.0, so it comes with that build.\nThe base is there now: a steady 30 in the city and at the airport on v1.1.0. First step: how much card memory it takes, and whether car shadows still smear.",
    "why": "Looks like 60, but needs card memory and smeared car shadows before.",
    "links": [
     "https://github.com/recompdev/tequila/pull/304"
-   ],
-   "waits": "BadmanMassive's judgement of the city with v100k in play"
+   ]
   },
   "hang": {
    "col": "waiting",
@@ -324,7 +316,7 @@
    "sure": 2,
    "helps": "stability",
    "updated": "2026-12-31",
-   "look": "2027-01-01",
+   "look": "2027-01-05",
    "title": "The card hangs on arriving over the sea: gone in v1.1.0?",
    "note": "On 31 Dec the card hung on the ninth of the starts out over the sea, and this time vkd3d-proton had noted what it was working on: one lighting shader for reflections (009296cae0142ab1), and nothing else was left undone. It was the same shader on 28 Dec, on a much older build.\nElinchi's patch for vkd3d-proton was in that build. It rewrites only one of this shader's five loops, so it can't be expected to help here.\nTried on 31 Dec: a changed version in which each point goes through its own lights only. Six starts were clean, the seventh hung in the same shader. So those loops are not the cause.\nAlso on 31 Dec: ten clean starts with a layer that notes the size of each job, then a hang. The job the card stopped on had 78 groups, which is normal. So the size is not the cause either, and every loop in the shader has an upper limit.\nThen the lead that holds so far: the shader picks buffers and textures by number and never checks that they still exist. With all of those picks pointed at an empty slot, 24 of 24 starts were clean on 31 Dec. By luck that happens in about 3 of 100 cases. The test can't yet tell a bad buffer from the work that comes with it.\nThen only the buffers emptied, with the real textures: again 24 of 24 clean. So the textures are very likely not the cause.\nThen Tequila v1.1.0-rc1 with our changes and nothing emptied: 24 of 24 clean. It waits for unfinished work in more places, which may be what was missing. By luck that happens in about 4 of 100 cases. On 28 Dec keeping freed memory for longer made these hangs rarer, which fits.\nThe other kind of hang, in fast city driving, came once in 8.8 hours on v1.0.0, and we don't know its shader. agatha182 has hangs on an RTX 3060 with the newer driver 620.85.02 too, so a newer driver doesn't help.\nThe hour with v1.1.0 on 31 Dec: no hang.\n36 minutes of fast city driving on v1.1.0, on the route where v1.0.0 hung after 25 minutes: no hang.",
    "why": "A hang ends the game. The shader is known, and with only its buffers emptied it no longer hung.",
@@ -334,7 +326,7 @@
     "https://github.com/NVIDIA/open-gpu-kernel-modules/issues/1652",
     "https://github.com/larp-more-better/larp-more-better/pull/1256"
    ],
-   "waits": "Play on v1.1.0"
+   "waits": "More hours on v1.1.0, best with a boat trip. Done after five evenings without a hang"
   },
   "heap-count": {
    "col": "done",
@@ -428,7 +420,7 @@
    ]
   },
   "light-stalls": {
-   "col": "waiting",
+   "col": "done",
    "kind": "issue",
    "pri": 1,
    "order": 2,
@@ -437,12 +429,10 @@
    "sure": 3,
    "helps": "smooth",
    "updated": "2026-12-31",
-   "look": "2027-01-01",
    "title": "Light stalls: shaders came too late, by our own setting",
-   "note": "Noticed in play on 30 Dec: short stalls while the fps stayed the same. The log has 139 of them, about 2.6 a minute.\nPart of it was our own doing. We capped the number of shaders at 4,096 to save card memory. That switched off Tequila's early loading.\nSix short drives, two for each setting: with 4,096 the game waited 2.1 and 2.6 seconds for shaders, with 8,192 0.03 and 0.\nThe fps stay the same with 8,192. Without a cap they fall by 3, as the shaders take up the card.\nStalls in the drives: 31 with 4,096, 13 with 8,192, 9 without a cap.\nThe rest have no name yet. The newest build shows how busy each thread is, which helps with that.\nHour-long test on 31 Dec: 61 frames over 100 ms, 41 of them within three minutes, while Linux was moving memory to the swap file. That has its own card.\nThe hour on v1.0.1, 31 Dec: 9 frames over 100 ms instead of 61, two of them while loading. Which of the changes did it is not known.\nIn the fast city drive 9 frames over 100 ms in 36 minutes, where v1.0.0 had 367 with its turn smoothing on.",
+   "note": "Noticed in play on 30 Dec: short stalls while the fps stayed the same. The log has 139 of them, about 2.6 a minute.\nPart of it was our own doing. We capped the number of shaders at 4,096 to save card memory. That switched off Tequila's early loading.\nSix short drives, two for each setting: with 4,096 the game waited 2.1 and 2.6 seconds for shaders, with 8,192 0.03 and 0.\nThe fps stay the same with 8,192. Without a cap they fall by 3, as the shaders take up the card.\nStalls in the drives: 31 with 4,096, 13 with 8,192, 9 without a cap.\nThe rest have no name yet. The newest build shows how busy each thread is, which helps with that.\nHour-long test on 31 Dec: 61 frames over 100 ms, 41 of them within three minutes, while Linux was moving memory to the swap file. That has its own card.\nThe hour on v1.0.1, 31 Dec: 9 frames over 100 ms instead of 61, two of them while loading. Which of the changes did it is not known.\nIn the fast city drive 9 frames over 100 ms in 36 minutes, where v1.0.0 had 367 with its turn smoothing on.\nSettled on 31 Dec: 107 minutes of real play on v1.1.0 at 29.8 fps, with no hang and no driver errors, in the countryside, the city and the crowded airport. Only eight single slow frames worth a mention in that time, and it was judged the best session so far.",
    "why": "Shader waits from over 2 seconds to none in the same drive, at the same fps.",
-   "links": [],
-   "waits": "BadmanMassive's judgement in play"
+   "links": []
   },
   "lists-527": {
    "col": "leads",
@@ -462,7 +452,7 @@
    ]
   },
   "lost-memory": {
-   "col": "waiting",
+   "col": "done",
    "kind": "issue",
    "pri": 1,
    "order": 1,
@@ -471,14 +461,12 @@
    "sure": 3,
    "helps": "fps",
    "updated": "2026-12-31",
-   "look": "2027-01-01",
    "title": "Frame rate falls over an hour: card memory builds up (cause found)",
-   "note": "BadmanMassive's session on 30 Dec: at Jason's 29.5 fps at the start, 17.6 an hour later, and back at about 30 after a restart.\nCause found the same night: the game's command lists each keep as much card memory as the longest one they ever held. vkd3d-proton keeps it on purpose, to use it again.\nA switch that replaces that memory after 100 uses: the limit on the card rose from 6,805 to 7,023 MiB within two minutes and stayed there. Switched off, it fell again.\nFps in the same drive: 27.8 without, 28.5 with it.\nHour-long test, first try: the limit stayed at 7,033 MiB from minute 10 to 25, where the older build fell to 6,801. Then the game crashed, so the hour is not proven yet.\nSecond try, 31 Dec: a full hour without a crash or driver errors. The limit went from 7,004 to 6,982 MiB. The older build lost 213 MiB in the same hour, this one 22.\nThe fps in that test are not better: 29.2 on average against 29.5. The older build doesn't lose enough there to get slow.\nNot known yet: how much of the 950 MiB in BadmanMassive's play it brings back.\nOffered to Tequila as #515.\nThe hour on v1.0.1 with the same fix, 31 Dec: 25 MiB lost, from 7,080 to 7,055.\nPart of Tequila v1.1.0 since 31 Dec, on by default under Linux.\nSwitched on and off in one running game on 31 Dec: with the fix off the card's limit fell by about 80 MiB in two laps, with it on it stood still. The frame rate was the same over these laps.",
+   "note": "BadmanMassive's session on 30 Dec: at Jason's 29.5 fps at the start, 17.6 an hour later, and back at about 30 after a restart.\nCause found the same night: the game's command lists each keep as much card memory as the longest one they ever held. vkd3d-proton keeps it on purpose, to use it again.\nA switch that replaces that memory after 100 uses: the limit on the card rose from 6,805 to 7,023 MiB within two minutes and stayed there. Switched off, it fell again.\nFps in the same drive: 27.8 without, 28.5 with it.\nHour-long test, first try: the limit stayed at 7,033 MiB from minute 10 to 25, where the older build fell to 6,801. Then the game crashed, so the hour is not proven yet.\nSecond try, 31 Dec: a full hour without a crash or driver errors. The limit went from 7,004 to 6,982 MiB. The older build lost 213 MiB in the same hour, this one 22.\nThe fps in that test are not better: 29.2 on average against 29.5. The older build doesn't lose enough there to get slow.\nNot known yet: how much of the 950 MiB in BadmanMassive's play it brings back.\nOffered to Tequila as #515.\nThe hour on v1.0.1 with the same fix, 31 Dec: 25 MiB lost, from 7,080 to 7,055.\nPart of Tequila v1.1.0 since 31 Dec, on by default under Linux.\nSwitched on and off in one running game on 31 Dec: with the fix off the card's limit fell by about 80 MiB in two laps, with it on it stood still. The frame rate was the same over these laps.\nSettled on 31 Dec: 107 minutes of real play on v1.1.0 at 29.8 fps, with no hang and no driver errors, in the countryside, the city and the crowded airport.",
    "why": "17.6 fps after an hour, about 30 after a restart, at the same spot.",
    "links": [
     "https://github.com/recompdev/tequila/pull/515"
-   ],
-   "waits": "BadmanMassive's judgement in play"
+   ]
   },
   "memory-gate": {
    "col": "backlog",
@@ -600,11 +588,11 @@
    "order": 3,
    "gain": 2,
    "effort": 2,
-   "sure": 2,
+   "sure": 3,
    "helps": "picture",
    "updated": "2026-12-31",
    "title": "Falling rain can't be seen",
-   "note": "No falling rain, though the game says it rains, the road looks wet and cars throw up spray. Seen on 30 Dec; not yet on v1.1.0.\nThe same was reported for Tequila 0.3 on Windows (#5): strong rain by the game's own number, no drops on screen, as the renderer could hand the drops an empty buffer. That was in the older renderer. Whether the new one has a fault like it is not known.\nA second lead, from Warp: drops thinner than a pixel at the lower resolution came apart.\nNext: pictures in heavy rain, by day and by night, at Tequila's own rain scene.",
+   "note": "No falling rain, though the game says it rains, the road looks wet and cars throw up spray. Seen on 30 Dec, and on v1.1.0 on 31 Dec: by the log it rained in the city for four and a half minutes, and not one drop showed.\nThe older renderer had a fault like this on Windows (#5): the drops' data comes as one kind of buffer and the program reads it as another, so it got an empty one.\nA lead from the code, not tested: the new renderer never compares the two kinds. Windows may let that pass, while the layer for Linux keeps them apart. Then rain would be missing on Linux only.\nNext: pictures in heavy rain by day and by night. Then a build that counts such mismatches and can mend them, on and off in one running game.",
    "why": "Confirmed in play, and rain is part of the game's look.",
    "links": [
     "https://git.gtahub.st/Lumice/warp",
@@ -691,7 +679,7 @@
    ]
   },
   "swap-bursts": {
-   "col": "waiting",
+   "col": "done",
    "kind": "fix",
    "pri": 2,
    "order": 0,
@@ -700,12 +688,10 @@
    "sure": 1,
    "helps": "smooth",
    "updated": "2026-12-31",
-   "look": "2027-01-01",
    "title": "Linux swaps memory out in the middle of the game",
-   "note": "Found on 31 Dec: in most test runs Linux moves 1 to 3 GB of memory to the swap file, though about 16 GB of RAM are still available. While it does, everything has to wait for the disk.\nIn the last hour-long test, 41 of the 61 long frames fell in the same ten minutes, and one freeze of 2.9 seconds. In the test before it, 20 of 53.\nThe hour with swapping forbidden for the game only (31 Dec): 9 long frames, 7 of them while driving, and no burst. It needs no change to the system.\nThat still does not show swapping was to blame. The same hour also had the newer Tequila and the shader patch, and two shorter tests without the ban were free of swapping too.\nA second hour with the ban, on v1.0.0 (31 Dec): 6 long frames and no burst.\nThe ban costs nothing, so it stays in.\nOther Linux players may have this too.",
+   "note": "Found on 31 Dec: in most test runs Linux moves 1 to 3 GB of memory to the swap file, though about 16 GB of RAM are still available. While it does, everything has to wait for the disk.\nIn the last hour-long test, 41 of the 61 long frames fell in the same ten minutes, and one freeze of 2.9 seconds. In the test before it, 20 of 53.\nThe hour with swapping forbidden for the game only (31 Dec): 9 long frames, 7 of them while driving, and no burst. It needs no change to the system.\nThat still does not show swapping was to blame. The same hour also had the newer Tequila and the shader patch, and two shorter tests without the ban were free of swapping too.\nA second hour with the ban, on v1.0.0 (31 Dec): 6 long frames and no burst.\nThe ban costs nothing, so it stays in.\nOther Linux players may have this too.\nSettled on 31 Dec: the ban costs nothing and stays in. Whether swapping alone was to blame is not proven, and a test only for that is not worth the hours.",
    "why": "Costs nothing and the bursts were gone, but two other things changed in the same hour.",
-   "links": [],
-   "waits": "More hours without the ban, to compare. It only runs along when a long test is due anyway"
+   "links": []
   },
   "terminal-shadows": {
    "col": "waiting",
@@ -719,7 +705,7 @@
    "updated": "2026-12-31",
    "look": "2027-01-07",
    "title": "Lamps flicker in the terminal, the club and at night",
-   "note": "The port tunnel is off this list: a video of 31 Dec shows a wave of light that runs through it every 1.7 seconds, smoothly and in order. That is very likely how the game means it. Our reading of 30 Dec, a fault, was wrong: six pictures in 3 seconds were too few to see a wave.\nStill open: flicker in the airport terminal, in the club and on a night mission, all seen on builds before v1.1.0.\nNext: when it shows again, a short video and the logged place, then a test there.",
+   "note": "The port tunnel is off this list: a video of 31 Dec shows a wave of light that runs through it every 1.7 seconds, smoothly and in order. That is very likely how the game means it. Our reading of 30 Dec, a fault, was wrong: six pictures in 3 seconds were too few to see a wave.\nStill open: flicker in the airport terminal, in the club and on a night mission, all seen on builds before v1.1.0.\nTwo minutes in the airport terminal in play on v1.1.0 (31 Dec, daytime): no flicker reported. The club and a night mission are still to come.\nNext: when it shows again, a short video and the logged place, then a test there.",
    "why": "Seen on older builds only. Not seen again on v1.1.0 so far.",
    "links": [
     "https://git.gtahub.st/ClemEsBot1/vodka-continued/pulls/754",
@@ -735,19 +721,19 @@
    "pri": 1,
    "order": 0,
    "gain": 3,
-   "effort": 2,
+   "effort": 1,
    "sure": 2,
    "helps": "smooth",
    "updated": "2026-12-31",
-   "title": "Record what the game asks for, then replay it without the game",
-   "note": "BadmanMassive's idea, 31 Dec: watch what the game would like to draw and work out from that what to keep on the card.\nThe game decides by itself which textures it wants and how fine. Our logs hold only totals of that. A small addition writes down every request: when, which texture, how large, wanted or let go.\nA program of ours then replays the list in seconds, without the game, with any rule for what stays. One of the rules knows the future, so it shows the best result possible. If today's rule is close to it, better sorting is not worth building.\nFrom the city drive of 31 Dec: 2.3 million reads with 154 GB in 36 minutes, and only 1 % was still on the card. How much of it had been read before is not in the log.\nIt covers the textures from the game's files, 0.9 of the 6.3 GB on the card then. Buffers, drawn pictures and ray tracing data need a record of their own.\nSearched on 31 Dec: no ready-made chooser found for GTA 5 or Red Dead 2. The tools for it exist: libCacheSim replays such a list, with the rule that knows the future and learning rules (GLCache, 3L-Cache) built in. Training needs GTA 6's own list, so the recorder comes first. It is written, and so is the replay program. Building is next, then the city drive with it.\njackgragas (#547) kept up to 2.5 GB of unused textures on an RTX 3060 12 GB: 84 % in place of 30 % were still on the card on a fast drive, and 0.6-1.0 GB in place of 4 GB was read again. The frame rate stayed the same, as the processor held it back there. Our card has no such room to spare: the question here is which ones to keep.\nFirst recording, 31 Dec, 8 minutes of city driving, same speed with it: 51 GB asked for, though all the textures together are 6.5 GB. With room for 512 MB of unused ones, 25 GB would be read when the oldest goes first, and 17 GB with the perfect choice. Whether that also makes play smoother is the next question.\nNext idea: use the player's position, direction and speed to guess what is needed soon. The recording and the position log share a clock, so the same recordings can test it. It could load early, and also tell which unused textures to keep.",
-   "why": "An 8-minute drive asked for 51 GB of textures, of which 44 GB were repeats.",
+   "title": "Keep textures in the card's free memory",
+   "note": "Two hours of real play were recorded and replayed without the game. The game asked for 417 GB of textures, but only 25 GB were different ones: the rest had been let go and were read again.\nThe room matters more than the rule. With 512 MB for textures that are off screen, reads would fall to 151 GB; with a perfect choice to 107.\nThat room exists. On this 8 GB card a median of 838 MB was free, yet only 24 MB of such textures stayed. Three safety margins in Tequila pile up. In fast city driving less is free, about 430 MB.\nA setting that keeps them while 500 MB stay free is written, not tried yet. Next: old and new by turns in one start of the game. Whether it makes play smoother is the question; fewer reads alone don't prove it.",
+   "why": "Most of the time over 800 MB of the card is free, and almost nothing is kept in it.",
    "links": [
     "https://github.com/recompdev/tequila/pull/547"
    ]
   },
   "texture-wait": {
-   "col": "waiting",
+   "col": "done",
    "kind": "fix",
    "pri": 1,
    "order": 0,
@@ -755,16 +741,14 @@
    "effort": 1,
    "sure": 3,
    "helps": "smooth",
-   "updated": "2026-12-30",
-   "look": "2027-01-03",
+   "updated": "2026-12-31",
    "title": "Stutter on fast drives: thousands of textures wait in line",
-   "note": "Turning off v1.0.0's \"turn smoothing\" ends the long freezes in fast driving. 9 laps on 30 Dec: 45 frames over 100 ms with it, 1 without. The average fps stays the same.\nWith it, up to 5,660 textures wait in line; without it, 15.\nOur numbers are on ardu01's #449 and their change is in our next build.\nBadmanMassive's two sessions with it off: no freeze from textures in over two hours.\nLeft: Tequila takes #449 in.",
+   "note": "Turning off v1.0.0's \"turn smoothing\" ends the long freezes in fast driving. 9 laps on 30 Dec: 45 frames over 100 ms with it, 1 without. The average fps stays the same.\nWith it, up to 5,660 textures wait in line; without it, 15.\nOur numbers are on ardu01's #449 and their change is in our next build.\nBadmanMassive's two sessions with it off: no freeze from textures in over two hours.\nLeft: Tequila takes #449 in.\nSettled on 31 Dec: #449 is part of v1.1.0, which is the build in play. Two hours there without a long freeze from textures.",
    "why": "One setting, already in. Freezes 45 to 1.",
    "links": [
     "https://github.com/recompdev/tequila/issues/415",
     "https://github.com/recompdev/tequila/pull/449"
-   ],
-   "waits": "Tequila to take in #449"
+   ]
   },
   "thread-times": {
    "col": "backlog",
@@ -1091,22 +1075,22 @@
    "name": "Tequila v1.1.0 with our changes, limit 7,200",
    "settings": "Build v110b. CARD_BUDGET=7200 LARP_PC_SPILL_FREE_MB=350 LARP_PC_FILES_BACK_MB=128 LARP_PC_LIST_USES=100 LARP_PC_STATIC_ANISO=0 LARP_PC_RENDER_PIPELINES=8192 NATIVE_VKD3D=vkd3d-wave (Elinchi's shader patch), MemorySwapMax=0 for the game",
    "runs": "Runs WR, SV, LK9 and FD4",
-   "note": "The hour passed level with the build before it: 29.9 fps on average over 36 places, none below 29.5, 7 frames over 100 ms, no driver errors.\n36 minutes of fast city driving without a hang, at 29.2 fps on average. One pause of 2.4 seconds there, when five shader programs were made for the first time.\nOut over the sea, 24 of 24 starts without a hang, with the same code but one setting less.\nIt logs the position. Not judged in play yet."
+   "note": "The hour passed level with the build before it: 29.9 fps on average over 36 places, none below 29.5, 7 frames over 100 ms, no driver errors.\n36 minutes of fast city driving without a hang, at 29.2 fps on average. One pause of 2.4 seconds there, when five shader programs were made for the first time.\nOut over the sea, 24 of 24 starts without a hang, with the same code but one setting less.\nIt logs the position. In play it was judged with the recorder on: 107 minutes at 29.8 fps."
   },
   "v110t-7200": {
    "status": "playing",
-   "minutes": 8,
-   "fps": 29.7,
+   "minutes": 107,
+   "fps": 29.8,
    "card": null,
    "errors": 0,
-   "worst": null,
-   "hitches": 2,
+   "worst": 761,
+   "hitches": null,
    "order": 0,
    "updated": "2026-12-31",
    "name": "Tequila v1.1.0 with our changes, plus the recorder",
    "settings": "Build v110t. CARD_BUDGET=7200 LARP_PC_SPILL_FREE_MB=350 LARP_PC_FILES_BACK_MB=128 LARP_PC_LIST_USES=100 LARP_PC_STATIC_ANISO=0 LARP_PC_RENDER_PIPELINES=8192 NATIVE_VKD3D=vkd3d-wave (Elinchi's shader patch), MemorySwapMax=0 for the game, LARP_PC_FILES_TRACE",
-   "runs": "Run TR0",
-   "note": "v110b plus one thing: it writes down which textures the game asks for.\nTried on an 8-minute city drive: 29.7 fps, the same stretches without it 29.6, no driver errors. About 6 MB a minute."
+   "runs": "",
+   "note": "v110b plus one thing: it writes down which textures the game asks for.\nAt the airport, driven through indoors, never under 28.9 fps. In play it felt great, without stutter. Mostly countryside, then the city and the port tunnel. The longest pauses, 0.7 and 0.8 seconds, came while shader programs were made.\nTried before on an 8-minute city drive: 29.7 fps, the same stretches without it 29.6."
   }
  },
  "prs": {
@@ -1664,10 +1648,18 @@
  },
  "loop": {
   "now": {
-   "step": 8,
-   "action": "",
+   "step": 2,
+   "action": "City drive that records every texture the game asks for",
    "updated": "2026-12-31",
    "log": [
+    {
+     "at": "2026-12-31",
+     "text": "Found: the card has over 800 MB free most of the time, but Tequila keeps only about 24 MB of textures in it. A fix is written, its test is queued."
+    },
+    {
+     "at": "2026-12-31",
+     "text": "The airport holds 30 in play: driven through from end to end and a plane stolen, never under 28.9 fps. Three days ago it was 12 to 15."
+    },
     {
      "at": "2026-12-31",
      "text": "The lamps in the port tunnel aren't broken: it's a wave of light, very likely meant so. BadmanMassive found it in another player's video too."
@@ -1683,14 +1675,6 @@
     {
      "at": "2026-12-31",
      "text": "The memory setting for textures (#541) is merged into Ememas07's version too."
-    },
-    {
-     "at": "2026-12-31",
-     "text": "Recording what the game asks for is first in the backlog now."
-    },
-    {
-     "at": "2026-12-31",
-     "text": "Our start fix for Linux is merged into Ememas07's version of Tequila (#130), so the next release should start there."
     }
    ]
   },
@@ -1969,17 +1953,6 @@
   "plan": {
    "blocks": [
     {
-     "id": "wh",
-     "title": "Name the shader that hangs over the sea: up to 24 starts of a minute",
-     "card": "hang",
-     "state": "done",
-     "day": "2026-12-31",
-     "ask": "Which shader is the card working on when it hangs over the sea?",
-     "then": "It is named: its loops are looked at and rewritten, or it is guarded. 16 clean: noting the work hides the hang, then the suspects are left out one by one.",
-     "stop": "The first hang",
-     "note": "The ninth start hung. The card was working on the same lighting shader as on 28 December, 009296cae0142ab1."
-    },
-    {
      "id": "wk",
      "title": "The fix for the shader that hangs over the sea: up to 24 starts",
      "card": "hang",
@@ -2159,7 +2132,7 @@
      "id": "fd5",
      "title": "City drive that records every texture the game asks for",
      "card": "texture-trace",
-     "state": "planned",
+     "state": "running",
      "day": "2026-12-31",
      "ask": "How much less would the game have to read if the right textures stayed on the card?",
      "then": "Much less: a rule is trained on the recording and built. Little: better sorting of textures is not worth building, and the work goes to buffers and ray tracing data.",
@@ -2186,6 +2159,17 @@
      "ask": "How fast is the same card on Linux, on the official v1.1.0, in three fixed scenes?",
      "then": "The numbers go to the Windows player's thread. The scene with the largest gap is where we look next.",
      "stop": "The scenes don't run",
+     "note": ""
+    },
+    {
+     "id": "kt1",
+     "title": "Does keeping textures in the card's free memory help?",
+     "card": "texture-trace",
+     "state": "planned",
+     "day": "2026-12-31",
+     "ask": "With textures kept while 500 MiB are free: fewer reads, less work for the card, fewer long frames?",
+     "then": "Better, or level with fewer reads: a longer drive in the countryside, where there is more room. Worse: the rule needs to be smarter first.",
+     "stop": "Driver errors",
      "note": ""
     }
    ]
