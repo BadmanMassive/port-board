@@ -67,7 +67,7 @@
    "loop"
   ]
  },
- "saved": "2026-12-31T13:13:10Z",
+ "saved": "2026-12-31T13:44:10Z",
  "cards": {
   "base-101": {
    "col": "waiting",
@@ -1045,7 +1045,7 @@
    "proj": "ememas",
    "num": 129,
    "use": "ours",
-   "why": "The new renderer starts on Linux again. Since v1.0.1-rc1 a check at the start ended it, also in v1.1.0-rc1. Tested in 69 starts on v1.0.1-rc2 with this fix.",
+   "why": "The new renderer starts on Linux again. Since v1.0.1-rc1 a check at the start ended it, also in v1.1.0-rc1. Tested in 69 starts on v1.0.1-rc2 with this fix. Taken into their collected fixes, #130, the same day.",
    "updated": "2026-12-31"
   },
   "lmb-1256": {
@@ -1200,6 +1200,13 @@
    "num": 541,
    "use": "ours",
    "why": "On a card of 8 GB, textures may use more of the memory: 28.7 instead of 25.8 fps in the city. Off by default. Our own finding.",
+   "updated": "2026-12-31"
+  },
+  "tequila-554": {
+   "proj": "tequila",
+   "num": 554,
+   "use": "ours",
+   "why": "v1.1.0 came out with a check that ends the new renderer while it starts on Linux. This is our fix for it, the same as Ememas07/tequila #129. Tested in 69 starts on v1.0.1-rc2; v1.1.0 itself is next.",
    "updated": "2026-12-31"
   },
   "vkc-429": {
@@ -1508,6 +1515,10 @@
    "log": [
     {
      "at": "2026-12-31",
+     "text": "Tequila v1.1.0 is out. Its new renderer does not start on Linux; our fix is offered as #554. Four of our earlier fixes are part of the release."
+    },
+    {
+     "at": "2026-12-31",
      "text": "The fix that lets Tequila's new renderer start on Linux is offered to Ememas07's repository, where the releases are made (#129). v1.1.0-rc1 is merged with our changes and queued for the sea test."
     },
     {
@@ -1529,10 +1540,6 @@
     {
      "at": "2026-12-31",
      "text": "Two of Tequila's faster shaders are silently left out since the converter changed, on all NVIDIA cards as far as we can see. The loss is small. Reported to Tequila as #542."
-    },
-    {
-     "at": "2026-12-31",
-     "text": "The first sea start ran without its change, which its own check noticed. The patch is fixed and the series began again. More of the card for textures went to Tequila as pull request #541."
     }
    ]
   },
@@ -1981,6 +1988,17 @@
      "note": ""
     },
     {
+     "id": "wr",
+     "title": "Tequila v1.1.0-rc1 with the start fix: does it start, and does it hang over the sea?",
+     "card": "base-101",
+     "state": "planned",
+     "day": "2026-12-31",
+     "ask": "Does the hang over the sea still come with the new version?",
+     "then": "24 clean starts: our build moves to v1.1.0. A hang: the new version doesn't cure it, and the search in v1.0.1 goes on.",
+     "stop": "The first hang",
+     "note": ""
+    },
+    {
      "id": "tn",
      "title": "The port tunnel: find the place and see the lamps flash in a test",
      "card": "terminal-shadows",
@@ -2001,23 +2019,20 @@
      "then": "Those that give nothing are dropped, so there is less to keep up to date and less that can go wrong.",
      "stop": "The first measure shows nothing",
      "note": ""
-    },
-    {
-     "id": "wr",
-     "title": "Sea starts with Tequila v1.1.0-rc1",
-     "card": "base-101",
-     "state": "planned",
-     "day": "2026-12-31",
-     "ask": "Does the hang over the sea still come with the new version?",
-     "then": "24 clean starts: our build moves to v1.1.0. A hang: the new version doesn't cure it, and the search in v1.0.1 goes on.",
-     "stop": "The first hang",
-     "note": ""
     }
    ]
   },
   "news": {
    "checked": "2026-12-31",
    "items": [
+    {
+     "at": "2026-12-31",
+     "proj": "tequila",
+     "title": "Tequila v1.1.0 is out, but its new renderer does not start on Linux",
+     "text": "The release bundles everything since v1.0.0. A check at the start ends the new renderer under Linux, and the game goes on with the old one, which is easy to miss.",
+     "us": "Our fix is offered as #554. Until it is in, stay on v1.0.0 for the new renderer on Linux. Our ray tracing fixes and the one for lost card memory are part of v1.1.0.",
+     "url": "https://github.com/recompdev/tequila/releases/tag/v1.1.0"
+    },
     {
      "at": "2026-12-31",
      "proj": "vodka-continued",
