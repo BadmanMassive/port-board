@@ -67,7 +67,7 @@
    "loop"
   ]
  },
- "saved": "2026-12-31T18:36:16Z",
+ "saved": "2026-12-31T19:35:31Z",
  "cards": {
   "base-101": {
    "col": "waiting",
@@ -537,7 +537,7 @@
    "order": 0,
    "updated": "2026-12-31",
    "title": "Offer our newest fixes to Tequila",
-   "note": "Taken into Tequila v1.1.0 on 31 Dec: #450, #465, #471 and #515.\nOpen: #541, more of the card for textures, and #554, the start fix for Linux.\nLeft to offer: the fix for the thread times. It goes out by itself, once checked on Tequila's newest code.",
+   "note": "Taken into Tequila v1.1.0 on 31 Dec: #450, #465, #471 and #515.\nTaken into Ememas07's version since: the start fix for Linux (#554) and more of the card for textures (#541). Both are still open at recompdev.\nLeft to offer: the fix for the thread times. It goes out by itself, once checked on Tequila's newest code.",
    "why": "",
    "links": [
     "https://github.com/recompdev/tequila/pull/471",
@@ -696,6 +696,23 @@
     "https://git.gtahub.st/TrustNo1/Darner/issues/1297"
    ],
    "waits": "One drive through the port tunnel, on the build that logs the position"
+  },
+  "texture-trace": {
+   "col": "backlog",
+   "kind": "test",
+   "pri": 1,
+   "order": 0,
+   "gain": 3,
+   "effort": 2,
+   "sure": 2,
+   "helps": "smooth",
+   "updated": "2026-12-31",
+   "title": "Record what the game asks for, then replay it without the game",
+   "note": "BadmanMassive's idea, 31 Dec: watch what the game would like to draw and work out from that what to keep on the card.\nThe game decides by itself which textures it wants and how fine. Our logs hold only totals of that. A small addition writes down every request: when, which texture, how large, wanted or let go.\nA program of ours then replays the list in seconds, without the game, with any rule for what stays. One of the rules knows the future, so it shows the best result possible. If today's rule is close to it, better sorting is not worth building.\nFrom the city drive of 31 Dec: 2.3 million reads with 154 GB in 36 minutes, and only 1 % was still on the card. How much of it had been read before is not in the log.\nIt covers the textures from the game's files, 0.9 of the 6.3 GB on the card then. Buffers, drawn pictures and ray tracing data need a record of their own.\nSearched on 31 Dec: no ready-made chooser found for GTA 5 or Red Dead 2. The tools for it exist: libCacheSim replays such a list, with the rule that knows the future and learning rules (GLCache, 3L-Cache) built in. Training needs GTA 6's own list, so the recorder comes first. It is written, and so is the replay program. Building is next, then the city drive with it.\njackgragas (#547) kept up to 2.5 GB of unused textures on an RTX 3060 12 GB: 84 % in place of 30 % were still on the card on a fast drive, and 0.6-1.0 GB in place of 4 GB was read again. The frame rate stayed the same, as the processor held it back there. Our card has no such room to spare: the question here is which ones to keep.\nFirst recording, 31 Dec, 8 minutes of city driving, same speed with it: 51 GB asked for, though all the textures together are 6.5 GB. With room for 512 MB of unused ones, 25 GB would be read when the oldest goes first, and 17 GB with the perfect choice. Whether that also makes play smoother is the next question.",
+   "why": "An 8-minute drive asked for 51 GB of textures, of which 44 GB were repeats.",
+   "links": [
+    "https://github.com/recompdev/tequila/pull/547"
+   ]
   },
   "texture-wait": {
    "col": "waiting",
@@ -1030,19 +1047,34 @@
    "note": "The best long test so far: 29.7 fps on average, 9 frames over 100 ms where the build now in play had 53. The slowest place is the terminal entrance on the last visit, 27.\nNever went into play: with the position log added it hung in 4 of 32 starts out over the sea. Tequila v1.1.0 takes its place."
   },
   "v110b-7200": {
-   "status": "playing",
+   "status": "candidate",
    "minutes": 57,
    "fps": 29.9,
    "card": null,
    "errors": 0,
    "worst": 272,
    "hitches": 7,
-   "order": 0,
+   "order": 1,
    "updated": "2026-12-31",
    "name": "Tequila v1.1.0 with our changes, limit 7,200",
    "settings": "Build v110b. CARD_BUDGET=7200 LARP_PC_SPILL_FREE_MB=350 LARP_PC_FILES_BACK_MB=128 LARP_PC_LIST_USES=100 LARP_PC_STATIC_ANISO=0 LARP_PC_RENDER_PIPELINES=8192 NATIVE_VKD3D=vkd3d-wave (Elinchi's shader patch), MemorySwapMax=0 for the game",
    "runs": "Runs WR, SV, LK9 and FD4",
    "note": "The hour passed level with the build before it: 29.9 fps on average over 36 places, none below 29.5, 7 frames over 100 ms, no driver errors.\n36 minutes of fast city driving without a hang, at 29.2 fps on average. One pause of 2.4 seconds there, when five shader programs were made for the first time.\nOut over the sea, 24 of 24 starts without a hang, with the same code but one setting less.\nIt logs the position. Not judged in play yet."
+  },
+  "v110t-7200": {
+   "status": "playing",
+   "minutes": 8,
+   "fps": 29.7,
+   "card": null,
+   "errors": 0,
+   "worst": null,
+   "hitches": 2,
+   "order": 0,
+   "updated": "2026-12-31",
+   "name": "Tequila v1.1.0 with our changes, plus the recorder",
+   "settings": "Build v110t. CARD_BUDGET=7200 LARP_PC_SPILL_FREE_MB=350 LARP_PC_FILES_BACK_MB=128 LARP_PC_LIST_USES=100 LARP_PC_STATIC_ANISO=0 LARP_PC_RENDER_PIPELINES=8192 NATIVE_VKD3D=vkd3d-wave (Elinchi's shader patch), MemorySwapMax=0 for the game, LARP_PC_FILES_TRACE",
+   "runs": "Run TR0",
+   "note": "v110b plus one thing: it writes down which textures the game asks for.\nTried on an 8-minute city drive: 29.7 fps, the same stretches without it 29.6, no driver errors. About 6 MB a minute."
   }
  },
  "prs": {
@@ -1574,10 +1606,26 @@
  },
  "loop": {
   "now": {
-   "step": 11,
+   "step": 2,
    "action": "",
    "updated": "2026-12-31",
    "log": [
+    {
+     "at": "2026-12-31",
+     "text": "First recording works: 44 of the 51 GB of textures asked for in an 8-minute drive were repeats."
+    },
+    {
+     "at": "2026-12-31",
+     "text": "Our card keeps almost no texture that isn't on screen: about 3 MB on average, as the card is full."
+    },
+    {
+     "at": "2026-12-31",
+     "text": "The memory setting for textures (#541) is merged into Ememas07's version too."
+    },
+    {
+     "at": "2026-12-31",
+     "text": "Recording what the game asks for is first in the backlog now."
+    },
     {
      "at": "2026-12-31",
      "text": "Our start fix for Linux is merged into Ememas07's version of Tequila (#130), so the next release should start there."
@@ -1585,18 +1633,6 @@
     {
      "at": "2026-12-31",
      "text": "The cost of moving memory back onto the card is a straight line: 4 ms plus 0.34 ms for each MB."
-    },
-    {
-     "at": "2026-12-31",
-     "text": "Memory blocks: moving 32 MB back onto the card holds up other work by 15 ms as one block, 21 ms as four, 35 ms as eight. Shared in NVIDIA's thread."
-    },
-    {
-     "at": "2026-12-31",
-     "text": "mariofonsek will run a test on the same card under Windows. We both use the benchmark that comes with Tequila v1.1.0, so nobody has to build anything."
-    },
-    {
-     "at": "2026-12-31",
-     "text": "The hour with Tequila v1.1.0 passed: 29.9 fps on average over 36 places, none below 29.5, 7 frames over 100 ms, no driver errors. Level with the build in play."
     }
    ]
   },
@@ -1875,39 +1911,6 @@
   "plan": {
    "blocks": [
     {
-     "id": "fd3",
-     "title": "The drive on which the card hung, now with Elinchi's patch",
-     "card": "hang",
-     "state": "done",
-     "day": "2026-12-31",
-     "ask": "Does the hang come back on the same drive?",
-     "then": "It hangs: the patch is not our cure, and we look on. Clean: it stays in, and the hours are counted.",
-     "stop": "A hang or a crash",
-     "note": "36 minutes without a hang. 9 frames over 100 ms, 367 the last time. The fps still falls from 30 to 24 in the first ten minutes."
-    },
-    {
-     "id": "pc",
-     "title": "Build with the position log, and a short check of the play settings",
-     "card": "base-101",
-     "state": "done",
-     "day": "2026-12-31",
-     "ask": "Does v1.0.1 start with exactly the settings meant for play, log the position and hold 30 fps?",
-     "then": "Yes: it is the build I suggest for play. No: repair it before anyone plays it.",
-     "stop": "A failed build or a crash",
-     "note": "It starts, logs the position every 2 seconds and holds 29.9 fps. No driver errors."
-    },
-    {
-     "id": "ww",
-     "title": "Water on v1.0.1, up to 16 starts",
-     "card": "base-101",
-     "state": "stopped",
-     "day": "2026-12-31",
-     "ask": "Does the first jump out over the sea still work with v1.0.1?",
-     "then": "16 clean: as good as v1.0.0 there. A hang: v1.0.1 stays out of play until the cause is known.",
-     "stop": "The first hang",
-     "note": "3 clean, the 4th hung 12 seconds after the jump (Xid 109). v1.0.1 stays out of play for now."
-    },
-    {
      "id": "rm",
      "title": "More of the card for textures: one start, ten laps of the city",
      "card": "card-room",
@@ -2087,11 +2090,44 @@
      "id": "bv1",
      "title": "Tequila's own benchmark on Linux, against the same card on Windows",
      "card": "same-card-windows",
-     "state": "planned",
+     "state": "done",
      "day": "2026-12-31",
      "ask": "How fast is the same card on Linux, on the official v1.1.0, in three fixed scenes?",
      "then": "Slower than Windows: the scene with the largest gap is where we look next. Level: Linux itself costs nothing, and the work goes on with card memory.",
      "stop": "The build fails, or the scenes don't run",
+     "note": "Seven of ten measurements: the time was too short for the last scene"
+    },
+    {
+     "id": "tr0",
+     "title": "Trial of the recorder",
+     "card": "texture-trace",
+     "state": "done",
+     "day": "2026-12-31",
+     "ask": "Does the recorder write everything down without slowing the game?",
+     "then": "",
+     "stop": "No recording after two minutes",
+     "note": ""
+    },
+    {
+     "id": "fd5",
+     "title": "City drive that records every texture the game asks for",
+     "card": "texture-trace",
+     "state": "planned",
+     "day": "2026-12-31",
+     "ask": "How much less would the game have to read if the right textures stayed on the card?",
+     "then": "Much less: a rule is trained on the recording and built. Little: better sorting of textures is not worth building, and the work goes to buffers and ray tracing data.",
+     "stop": "A hang, a driver error, or no recording after the first minutes",
+     "note": ""
+    },
+    {
+     "id": "bv3",
+     "title": "The benchmark's three full runs",
+     "card": "same-card-windows",
+     "state": "planned",
+     "day": "2026-12-31",
+     "ask": "How fast is the same card on Linux, on the official v1.1.0, in three fixed scenes?",
+     "then": "The numbers go to the Windows player's thread. The scene with the largest gap is where we look next.",
+     "stop": "The scenes don't run",
      "note": ""
     }
    ]
@@ -2099,6 +2135,30 @@
   "news": {
    "checked": "2026-12-31",
    "items": [
+    {
+     "at": "2026-12-31",
+     "proj": "tequila",
+     "title": "Ememas07's Tequila takes our memory setting and the start fix for Linux",
+     "text": "Two batches of fixes after v1.1.0 are in. They bring our start fix (#554), our setting for how much of the card textures may use (#541), and a benchmark that measures from cameras standing still (#532).",
+     "us": "The next release from there should start on Linux by itself. Its benchmark numbers won't compare with v1.1.0's.",
+     "url": "https://github.com/Ememas07/tequila/pull/141"
+    },
+    {
+     "at": "2026-12-31",
+     "proj": "tequila",
+     "title": "Keeping unused textures: far less read again on a 12 GB card",
+     "text": "jackgragas let an RTX 3060 keep 2.5 GB of textures that nobody shows. On a fast drive about 85 % of those asked for again were still on the card, instead of about 30 %. The frame rate did not change.",
+     "us": "Our 8 GB card keeps almost none, as it is full. The recording shows what keeping some would save.",
+     "url": "https://github.com/recompdev/tequila/pull/547"
+    },
+    {
+     "at": "2026-12-31",
+     "proj": "darner",
+     "title": "Darner: moved textures came straight back to the card",
+     "text": "Drawn textures that were moved to the PC's memory on a full card returned one frame later, because the move itself counted as a use. The fix is proposed, not taken in yet.",
+     "us": "Tequila has no such move, so nothing to fix. A rule for us if we build one.",
+     "url": "https://git.gtahub.st/TrustNo1/Darner/pulls/1444"
+    },
     {
      "at": "2026-12-31",
      "proj": "nvidia",
