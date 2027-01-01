@@ -67,7 +67,7 @@
    "loop"
   ]
  },
- "saved": "2027-01-01T16:30:04Z",
+ "saved": "2027-01-01T16:47:39Z",
  "cards": {
   "base-101": {
    "col": "done",
@@ -2100,6 +2100,10 @@
    "log": [
     {
      "at": "2027-01-01",
+     "text": "The city laps of the next build are running."
+    },
+    {
+     "at": "2027-01-01",
      "text": "A second check found a fault in the lent-picture repair. It needs mending before it can be offered."
     },
     {
@@ -2125,10 +2129,6 @@
     {
      "at": "2027-01-01",
      "text": "With the check: 58 jumps into the city and 11 trips out to sea without a loss. The pull request for the hang is going out."
-    },
-    {
-     "at": "2027-01-01",
-     "text": "The sea run with the pull request's build is over without a hang. The test queue now pauses."
     }
    ]
   },
