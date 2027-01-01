@@ -67,7 +67,7 @@
    "loop"
   ]
  },
- "saved": "2027-01-01T15:16:11Z",
+ "saved": "2027-01-01T15:18:11Z",
  "cards": {
   "base-101": {
    "col": "done",
@@ -417,7 +417,7 @@
    "links": []
   },
   "hang": {
-   "col": "doing",
+   "col": "waiting",
    "kind": "issue",
    "pri": 1,
    "order": 0,
@@ -426,6 +426,7 @@
    "sure": 3,
    "helps": "stability",
    "updated": "2027-01-01",
+   "look": "2027-01-02",
    "title": "The card is lost in one reflection shader: at sea and on jumps into the city",
    "note": "On 31 Dec the card hung on the ninth of the starts out over the sea, and this time vkd3d-proton had noted what it was working on: one lighting shader for reflections (009296cae0142ab1), and nothing else was left undone. It was the same shader on 28 Dec, on a much older build.\nElinchi's patch for vkd3d-proton was in that build. It rewrites only one of this shader's five loops, so it can't be expected to help here.\nTried on 31 Dec: a changed version in which each point goes through its own lights only. Six starts were clean, the seventh hung in the same shader. So those loops are not the cause.\nAlso on 31 Dec: ten clean starts with a layer that notes the size of each job, then a hang. The job the card stopped on had 78 groups, which is normal. So the size is not the cause either, and every loop in the shader has an upper limit.\nThen the lead that holds so far: the shader picks buffers and textures by number and never checks that they still exist. With all of those picks pointed at an empty slot, 24 of 24 starts were clean on 31 Dec. By luck that happens in about 3 of 100 cases. The test can't yet tell a bad buffer from the work that comes with it.\nThen only the buffers emptied, with the real textures: again 24 of 24 clean. So the textures are very likely not the cause.\nThen Tequila v1.1.0-rc1 with our changes and nothing emptied: 24 of 24 clean. It lets unfinished work end first in more places, which may be what was missing. By luck that happens in about 4 of 100 cases. On 28 Dec keeping freed memory for longer made these hangs rarer, which fits.\nThe other kind of hang, in fast city driving, came once in 8.8 hours on v1.0.0, and we don't know its shader. agatha182 has hangs on an RTX 3060 with the newer driver 620.85.02 too, so a newer driver doesn't help.\nThe hour with v1.1.0 on 31 Dec: no hang.\n36 minutes of fast city driving on v1.1.0, on the route where v1.0.0 hung after 25 minutes: no hang.\n1 January: the first hang on v1.1.0, after about nine hours on such builds. It came in the benchmark, a second after the jump to a city street by day. About 1 GB of the card's memory was still free, so a full card was not the reason. Which shader it was is not known: that run kept no log of it.\nA second loss 15 minutes later, in the rain test on a sister build: on the jump to the very same street. That makes 2 in 14 jumps to that place, both while the surroundings were loading in.\nThe hunt with a recorder got a third loss on its second start, on the same jump. All three came on the first jump after the start, from Jason's house right across the map to that street: 3 of 16 such jumps. Nobody does that in normal play, but what goes wrong there can also go wrong elsewhere.\nThe recorder wrote nothing: the wrong thread had taken its one report and got stuck. That is repaired.\nThen it worked: a fourth loss, and this time with a full report. It is the same shader as over the sea (009296cae0142ab1). So both hangs are one problem, and v1.1.0 has it too. The clean sea starts on v1.1.0 were luck, or it became rarer there.\nFor everything a reflection ray hits, this shader looks up the mesh, its corners and its material by number. The card stopped at an address whose memory had been freed about a second and a half before.\nThe good part: the jump brings it on in about 1 of 6 tries. 24 clean jumps in 25 minutes now say as much as a whole night did before.\nWith the first 15 of its 42 buffer look-ups taken out: 24 of 24 jumps clean. With the other 27 taken out: lost on the 23rd jump, in the same shader. So the cause is probably in the first 15, which fetch the mesh, its corners and its material. It is not proven, because this test loses the card less often than we thought.\nReading the shader: its first six look-ups fetch the numbers of the corners, the others the corners and the material. And a gap in our own evidence: without its buffers the shader may never get to its 8 textures, so the clean runs don't clear the textures.\nThe shader with that check in Tequila's own list, whether there is a buffer at the number: 48 of 48 jumps clean.\nThe same test without the check: the card was lost on the 12th jump. With only the 8 textures taken out it was lost on the first. So it is the buffers: with the check 0 losses in 48 jumps, without it 5 in 43 (corrected, it said 6 in 44).\nWhy it happens, measured on our card: in the newer way drivers store these entries, a texture fills the very bytes where a buffer's address and size stand. Read as a buffer it gives an address the card doesn't have and a size of 48 MB, so nothing stops the read. An empty slot gives size 0, which is harmless.\nTequila already has such a check, after lemonteaau, but for Radeon cards only, and it misses this shader, because each ray picks its own number here. Our change adds it for NVIDIA on Linux and for such numbers. Counted in the new shader: all 42 look-ups by number are checked, before it was none.\nNext: the same jumps with this version, up to 48. If they are clean, it is offered to Tequila. Tequila's 12 handwritten ray shaders pick buffers without a check too; they come after that.\nIn the game's own shader 42 look-ups are checked, before none. The first 12 jumps into the city were clean, 36 more follow.\nA smaller risk may remain, found by the second model: a slot can still show a buffer whose memory is gone. The check doesn't catch that.\nChatGPT judged the fix before it went out: needs work. It was right. On Linux Tequila keeps six copies of the view list, but the list our check asks existed only once, so for a frame or two it could be newer than what the card reads. Each copy has its own list now. It also corrected our count: 5 losses in 43 jumps with the shader unchanged, not 6 in 44. The 48 jumps start again with the repaired version, then ChatGPT looks a second time.\nBefore the jumps ChatGPT looked at the repair too, and found a second, smaller hole: a frame could end between writing a view and its entry in the list. Both are written in one step now, and Tequila's own test tries exactly that.\nSame fault as before. So it isn't tied to one street.\nMidday of 1 January: all 48 jumps with the repaired version in Tequila itself are clean, without any check in the layer below. With the shader unchanged it was 5 losses in 43, so that is luck about once in 380. It can still happen in up to 6 of 100 jumps by these numbers, so we say much rarer, not gone.\nWhat it costs: 0.5 fps in the benchmark, 50.4 in place of 50.9. That is worth it, because a loss ends the game.\nChatGPT's second look at the fix, 1 January: the main bug is repaired. It found that the fix could reach Tequila's older renderer without the list it needs; repaired.\nThe check stays the cure.\nA suspected root was tried without the check and did not hold: the card was lost on the 13th jump. The check is the cure, and the pull request goes out with it. The 512 MB the driver takes as the world loads turned out to be its store of shader programs doubling.",
    "why": "A hang ends the game. With the check in Tequila itself: 58 jumps into the city and 11 trips out to sea without a loss, against 5 losses in 43 jumps without it, for 0.5 fps.",
@@ -433,8 +434,10 @@
     "https://github.com/recompdev/tequila/issues/462",
     "https://github.com/recompdev/tequila/issues/223",
     "https://github.com/NVIDIA/open-gpu-kernel-modules/issues/1652",
-    "https://github.com/larp-more-better/larp-more-better/pull/1256"
-   ]
+    "https://github.com/larp-more-better/larp-more-better/pull/1256",
+    "https://github.com/recompdev/tequila/pull/658"
+   ],
+   "waits": "Review of Tequila #658; the next build of ours has the fix"
   },
   "heap-count": {
    "col": "done",
@@ -818,7 +821,7 @@
    "col": "backlog",
    "kind": "issue",
    "pri": 2,
-   "order": 3,
+   "order": 0.36,
    "gain": 2,
    "effort": 3,
    "sure": 3,
@@ -908,7 +911,7 @@
    "helps": "fps",
    "updated": "2027-01-01",
    "title": "The same card on Windows and Linux, side by side",
-   "note": "mariofonsek ran Tequila's own benchmark on an RTX 3070 under Windows (Tequila #410): 53.2 to 53.4 fps overall.\nOurs on 1 January: 47.5 to 48.1 with the same settings, 50.4 twice with our own (a limit of 7,200 MiB, of which 350 stay unused, our pull request #541).\nmariofonsek's card first ran with faster clocks (memory +1,000 MHz, core about 1,980). On 1 January they ran it again with the memory at its normal speed: 53.6 fps against 53.3 before. So the faster memory was not what we lacked. Our card runs at 50.9, about 5 % behind in all three scenes. Their core clock in the new run is not known yet.\nWhat does hold: the same game takes about 500 to 600 MiB more of the card here. Shader programs held ready are not the reason: with fewer of them it stayed at 47.3.\nRuled out on 1 January, from code and old logs: memory for card-driven draw calls, and most likely upload memory on the card.\nThe clock is at 7,001 MHz since 1 January.\nNext: Tequila's own list of who holds the card's memory, in our benchmark. It works the same on Windows, so the two could be laid side by side.\nAt the full memory clock our benchmark gives 50.9 fps instead of 50.4. Windows got 53.6 with the memory at normal speed, so the gap is on our side: the card's time a frame, or the shader store if Windows keeps it smaller, which nobody has measured.\nWho holds the card's memory, measured on 1 January with Tequila's own list: of 6,035 MiB in use the game asked for 4,411 and DLSS for 106. About 1,500 belong to nobody the game knows of. That amount stays the same all through the benchmark: about 850 are there before the world loads, 680 come as it loads.\nA counter in vkd3d-proton then took them apart: about 1,270 MB nobody in the game or that layer asked for, most likely NVIDIA's driver's own (not proven), 186 MB the view lists that Tequila keeps six times on Linux, next to nothing helper buffers. The last 512 MB come at once as the world loads. It depends on how many shaders are loaded: with a limit of 6,144 instead of 8,192 the last step doesn't come, which leaves about 500 MB more of the card free at the first stop. At 12,288 it takes as much as at 8,192.\nChatGPT checked this finding on 1 January before the long test: the 512 MB difference holds, our explanation of it went too far. We had said that recorded command lists were ruled out and that the driver keeps one doubling store; neither is shown. It also put the tests in a better order.\nThe short pair gave the 504 MB again, but in the whole benchmark the driver took them after all, in the crowd. So a lower limit is no cure. What fills the store is on the card 'Keep the driver's shader store under 512 MB'.\nChatGPT, 1 January, not checked: For BV10, previous runs can change which shaders load first. In docs/board/review/shader-limit/source/start.rs:431–466 earlier draws and priority lists enter before the remaining room is calculated. That can change waits between runs. Next: Start both limits from copies of the same shader history. Compare the logged startup mix, live counts, retirements and waits at the same city stop. FINDINGS.md #206 and #208 now qualify the driver attribution and doubling theory on this card.",
+   "note": "mariofonsek ran Tequila's own benchmark on an RTX 3070 under Windows (Tequila #410): 53.2 to 53.4 fps overall.\nOurs on 1 January: 47.5 to 48.1 with the same settings, 50.4 twice with our own (a limit of 7,200 MiB, of which 350 stay unused, our pull request #541).\nmariofonsek's card first ran with faster clocks (memory +1,000 MHz, core about 1,980). On 1 January they ran it again with the memory at its normal speed: 53.6 fps against 53.3 before. So the faster memory was not what we lacked. Our card runs at 50.9, about 5 % behind in all three scenes. Their core clock in the new run is not known yet.\nWhat does hold: the same game takes about 500 to 600 MiB more of the card here. Shader programs held ready are not the reason: with fewer of them it stayed at 47.3.\nRuled out on 1 January, from code and old logs: memory for card-driven draw calls, and most likely upload memory on the card.\nThe clock is at 7,001 MHz since 1 January.\nNext: Tequila's own list of who holds the card's memory, in our benchmark. It works the same on Windows, so the two could be laid side by side.\nAt the full memory clock our benchmark gives 50.9 fps instead of 50.4. Windows got 53.6 with the memory at normal speed, so the gap is on our side: the card's time a frame, or the shader store if Windows keeps it smaller, which nobody has measured.\nWho holds the card's memory, measured on 1 January with Tequila's own list: of 6,035 MiB in use the game asked for 4,411 and DLSS for 106. About 1,500 belong to nobody the game knows of. That amount stays the same all through the benchmark: about 850 are there before the world loads, 680 come as it loads.\nA counter in vkd3d-proton then took them apart: about 1,270 MB nobody in the game or that layer asked for, most likely NVIDIA's driver's own (not proven), 186 MB the view lists that Tequila keeps six times on Linux, next to nothing helper buffers. The last 512 MB come at once as the world loads. It depends on how many shaders are loaded: with a limit of 6,144 instead of 8,192 the last step doesn't come, which leaves about 500 MB more of the card free at the first stop. At 12,288 it takes as much as at 8,192.\nChatGPT checked this finding on 1 January before the long test: the 512 MB difference holds, our explanation of it went too far. We had said that recorded command lists were ruled out and that the driver keeps one doubling store; neither is shown. It also put the tests in a better order.\nThe short pair gave the 504 MB again, but in the whole benchmark the driver took them after all, in the crowd. So a lower limit is no cure. What fills the store is on the card 'Keep the driver's shader store under 512 MB'.\nChatGPT, 1 January, not checked: For BV10, previous runs can change which shaders load first. In docs/board/review/shader-limit/source/start.rs:431–466 earlier draws and priority lists enter before the remaining room is calculated. That can change waits between runs. Next: Start both limits from copies of the same shader history. Compare the logged startup mix, live counts, retirements and waits at the same city stop. FINDINGS.md #206 and #208 now qualify the driver attribution and doubling theory on this card.\nFirst suspect for the 5 % now: the driver's store of shader programs (card 'Keep the shader programs under 508 MB').",
    "why": "The comparison needs equal clocks. Our settings already gave 2.5 fps.",
    "links": [
     "https://github.com/recompdev/tequila/issues/410",
@@ -926,7 +929,7 @@
    "helps": "smooth",
    "updated": "2027-01-01",
    "title": "Keep the shader programs under 508 MB, and 512 MB of the card come free",
-   "note": "NVIDIA's driver keeps shader programs in a store that doubles when full. The game needs just over 508 MB and pays for 1,020 MB.\nNext: measure how large each program is, then leave out or merge the largest. Not known: how full the last piece is.",
+   "note": "NVIDIA's driver keeps shader programs in a store that doubles when full. The game needs just over 508 MB and pays for 1,020 MB.\nNext: measure how large each program is, then leave out or merge the largest. Not known: how full the last piece is.\nIt is now also the first suspect for the 5 % behind Windows (card 'The same card on Windows and Linux').",
    "why": "Staying under the step would free 512 MB of the card.",
    "links": []
   },
@@ -1717,6 +1720,13 @@
    "why": "Leaves unused work out of the programs that draw shapes. On an RTX 3070 under Windows it saved about 0.3 ms a frame. A small gain to test once it has settled.",
    "updated": "2026-12-31"
   },
+  "tequila-658": {
+   "proj": "tequila",
+   "num": 658,
+   "use": "ours",
+   "why": "Our fix for the hang in the reflection shader: a check that there is a buffer at the number. 58 jumps into the city and 11 trips out to sea without a loss, against 5 losses in 43 jumps without it.",
+   "updated": "2027-01-01"
+  },
   "vkc-1077": {
    "proj": "vkc",
    "num": 1077,
@@ -2008,6 +2018,12 @@
     "state": "open",
     "changed": "2026-12-31"
    },
+   "tequila-658": {
+    "title": "Under Wine, a shader's own pick of a buffer is checked before it is read (lost NVIDIA card)",
+    "author": "BadmanMassive",
+    "state": "open",
+    "changed": "2027-01-01"
+   },
    "vkc-1077": {
     "title": "fix(native): keep the samplers' places with vkd3d-proton's descriptor heaps",
     "author": "nstallman",
@@ -2084,6 +2100,10 @@
    "log": [
     {
      "at": "2027-01-01",
+     "text": "The pull request for the hang is open: Tequila #658."
+    },
+    {
+     "at": "2027-01-01",
      "text": "With the check: 58 jumps into the city and 11 trips out to sea without a loss. The pull request for the hang is going out."
     },
     {
@@ -2109,10 +2129,6 @@
     {
      "at": "2027-01-01",
      "text": "The repair at the suspected root did not stop the hang: the card was lost on the 13th jump. The check in Tequila stays the cure."
-    },
-    {
-     "at": "2027-01-01",
-     "text": "The first of four repair runs is over without a hang."
     }
    ]
   },
