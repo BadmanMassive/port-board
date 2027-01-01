@@ -67,7 +67,7 @@
    "loop"
   ]
  },
- "saved": "2027-01-01T02:23:01Z",
+ "saved": "2027-01-01T03:56:50Z",
  "cards": {
   "base-101": {
    "col": "done",
@@ -324,7 +324,7 @@
    ]
   },
   "hang": {
-   "col": "waiting",
+   "col": "backlog",
    "kind": "issue",
    "pri": 1,
    "order": 0,
@@ -332,18 +332,16 @@
    "effort": 2,
    "sure": 2,
    "helps": "stability",
-   "updated": "2026-12-31",
-   "look": "2027-01-05",
-   "title": "The card hangs on arriving over the sea: gone in v1.1.0?",
-   "note": "On 31 Dec the card hung on the ninth of the starts out over the sea, and this time vkd3d-proton had noted what it was working on: one lighting shader for reflections (009296cae0142ab1), and nothing else was left undone. It was the same shader on 28 Dec, on a much older build.\nElinchi's patch for vkd3d-proton was in that build. It rewrites only one of this shader's five loops, so it can't be expected to help here.\nTried on 31 Dec: a changed version in which each point goes through its own lights only. Six starts were clean, the seventh hung in the same shader. So those loops are not the cause.\nAlso on 31 Dec: ten clean starts with a layer that notes the size of each job, then a hang. The job the card stopped on had 78 groups, which is normal. So the size is not the cause either, and every loop in the shader has an upper limit.\nThen the lead that holds so far: the shader picks buffers and textures by number and never checks that they still exist. With all of those picks pointed at an empty slot, 24 of 24 starts were clean on 31 Dec. By luck that happens in about 3 of 100 cases. The test can't yet tell a bad buffer from the work that comes with it.\nThen only the buffers emptied, with the real textures: again 24 of 24 clean. So the textures are very likely not the cause.\nThen Tequila v1.1.0-rc1 with our changes and nothing emptied: 24 of 24 clean. It waits for unfinished work in more places, which may be what was missing. By luck that happens in about 4 of 100 cases. On 28 Dec keeping freed memory for longer made these hangs rarer, which fits.\nThe other kind of hang, in fast city driving, came once in 8.8 hours on v1.0.0, and we don't know its shader. agatha182 has hangs on an RTX 3060 with the newer driver 620.85.02 too, so a newer driver doesn't help.\nThe hour with v1.1.0 on 31 Dec: no hang.\n36 minutes of fast city driving on v1.1.0, on the route where v1.0.0 hung after 25 minutes: no hang.",
-   "why": "A hang ends the game. The shader is known, and with only its buffers emptied it no longer hung.",
+   "updated": "2027-01-01",
+   "title": "The card is lost on jumping into the city: twice on v1.1.0",
+   "note": "On 31 Dec the card hung on the ninth of the starts out over the sea, and this time vkd3d-proton had noted what it was working on: one lighting shader for reflections (009296cae0142ab1), and nothing else was left undone. It was the same shader on 28 Dec, on a much older build.\nElinchi's patch for vkd3d-proton was in that build. It rewrites only one of this shader's five loops, so it can't be expected to help here.\nTried on 31 Dec: a changed version in which each point goes through its own lights only. Six starts were clean, the seventh hung in the same shader. So those loops are not the cause.\nAlso on 31 Dec: ten clean starts with a layer that notes the size of each job, then a hang. The job the card stopped on had 78 groups, which is normal. So the size is not the cause either, and every loop in the shader has an upper limit.\nThen the lead that holds so far: the shader picks buffers and textures by number and never checks that they still exist. With all of those picks pointed at an empty slot, 24 of 24 starts were clean on 31 Dec. By luck that happens in about 3 of 100 cases. The test can't yet tell a bad buffer from the work that comes with it.\nThen only the buffers emptied, with the real textures: again 24 of 24 clean. So the textures are very likely not the cause.\nThen Tequila v1.1.0-rc1 with our changes and nothing emptied: 24 of 24 clean. It lets unfinished work end first in more places, which may be what was missing. By luck that happens in about 4 of 100 cases. On 28 Dec keeping freed memory for longer made these hangs rarer, which fits.\nThe other kind of hang, in fast city driving, came once in 8.8 hours on v1.0.0, and we don't know its shader. agatha182 has hangs on an RTX 3060 with the newer driver 620.85.02 too, so a newer driver doesn't help.\nThe hour with v1.1.0 on 31 Dec: no hang.\n36 minutes of fast city driving on v1.1.0, on the route where v1.0.0 hung after 25 minutes: no hang.\n1 January: the first hang on v1.1.0, after about nine hours on such builds. It came in the benchmark, a second after the jump to a city street by day. About 1 GB of the card's memory was still free, so a full card was not the reason. Which shader it was is not known: that run kept no log of it.\nA second loss 15 minutes later, in the rain test on a sister build: on the jump to the very same street. That makes 2 in 14 jumps to that place, both while the surroundings were loading in.\nNext: up to 12 short starts that jump between the same places, with a log of what the card is doing. They end at the first hang.",
+   "why": "A hang ends the game. This one came in the city, so it is probably not the one over the sea.",
    "links": [
     "https://github.com/recompdev/tequila/issues/462",
     "https://github.com/recompdev/tequila/issues/223",
     "https://github.com/NVIDIA/open-gpu-kernel-modules/issues/1652",
     "https://github.com/larp-more-better/larp-more-better/pull/1256"
-   ],
-   "waits": "More hours on v1.1.0, best with a boat trip. Done after five evenings without a hang"
+   ]
   },
   "heap-count": {
    "col": "done",
@@ -644,11 +642,12 @@
    "sure": 2,
    "helps": "picture",
    "updated": "2027-01-01",
-   "title": "Falling rain is too thin to see",
-   "note": "No falling rain in play, though the road looks wet and cars throw up spray.\nTested on 1 January with the rain forced to full strength: it is drawn. There are splashes and drops on cars, but the streaks are about a pixel wide and show only under a lamp at night.\nLikely cause: the card draws a smaller picture, which DLSS enlarges. Most drops are thinner than a pixel of it and fall apart.\nLumice found and solved this in Warp: no drop is drawn thinner than one and a half pixels, and it gets fainter to match.\nThe fix is now written for Tequila, with credit, and can be switched while the game runs. Next: build it and compare the same place with it off and on.",
-   "why": "The cause is likely known and another project has the fix.",
+   "title": "Falling rain is hard to see",
+   "note": "No falling rain in play, though the road looks wet and cars throw up spray.\nTested on 1 January with the rain forced to full strength: it is drawn, but the streaks show only under a lamp at night.\nTried the same day: no drop thinner than 1, 1.5 or 2 pixels, after Lumice's fix in Warp. By day there is no difference, under the lamp a small one. So thin drops are not the main cause here.\nThen the same street with the game's own upscaler in place of DLSS: single drops show all over the night picture, which DLSS smooths away. By day the rain stays thin with both.\nDLSS without the engine's masks looks just the same, so the rain isn't in them as they are used now: only what counts for half or more gets in.\nIf that changes nothing, the rain has to be written into the mask by us. By day: find out how many drops the game draws.",
+   "why": "DLSS wipes out single drops at night. By day something else is missing too.",
    "links": [
-    "https://git.gtahub.st/Lumice/warp"
+    "https://git.gtahub.st/Lumice/warp",
+    "https://github.com/recompdev/tequila/pull/5"
    ]
   },
   "ram-shelf": {
@@ -672,14 +671,14 @@
    "col": "backlog",
    "kind": "test",
    "pri": 1,
-   "order": 0,
+   "order": 2,
    "gain": 3,
    "effort": 2,
    "sure": 2,
    "helps": "fps",
    "updated": "2027-01-01",
    "title": "The same card on Windows and Linux, side by side",
-   "note": "mariofonsek ran Tequila's own benchmark on an RTX 3070 under Windows (Tequila #410): 53.2 to 53.4 fps overall.\nOurs with the same settings on 1 January, with saved programs really used again: 48.1 and 47.5. Linux is about 10 % behind. Furthest behind: the first crowd (34 against 44 to 46) and the river bridge (41 against 50).\nThe card works all the time at every stop, so the processor is not the brake.\nThe cause looks like memory: the same game takes about 500 to 600 MiB more of the card here. So Tequila keeps 430 to 460 MiB of textures in normal RAM, which the card reads slowly. On Windows none are kept there.\nSuspect for the extra memory: shader programs held ready. With half as many, the card had more room and the first crowd ran at 39 fps.\nNext: the same benchmark with our own settings: a higher limit, more of it for textures, fewer programs held ready.",
+   "note": "mariofonsek ran Tequila's own benchmark on an RTX 3070 under Windows (Tequila #410): 53.2 to 53.4 fps overall.\nOurs with the same settings on 1 January, with saved programs really used again: 48.1 and 47.5. Linux is about 10 % behind. Furthest behind: the first crowd (34 against 44 to 46) and the river bridge (41 against 50).\nThe card works all the time at every stop, so the processor is not the brake.\nThe cause looks like memory: the same game takes about 500 to 600 MiB more of the card here. So Tequila keeps 430 to 460 MiB of textures in normal RAM, which the card reads slowly. On Windows none are kept there.\nSuspect for the extra memory: shader programs held ready. With half as many, the card had more room and the first crowd ran at 39 fps.\nWith our own settings (a higher limit, more of it for textures, fewer programs held ready) the first run came to 50.4, and no textures were left in normal RAM. That closes almost half of the gap.\nThe second run ended after two minutes because the card hung, so these figures need one more run.",
    "why": "The reason Windows is ahead, and we have settings against it.",
    "links": [
     "https://github.com/recompdev/tequila/issues/410",
@@ -759,20 +758,20 @@
    "order": 2,
    "gain": 3,
    "effort": 3,
-   "sure": 2,
+   "sure": 1,
    "helps": "picture",
    "updated": "2027-01-01",
    "look": "2027-01-07",
    "title": "Lamps flicker in the terminal, the club and at night",
-   "note": "The port tunnel is off this list: a video of 31 Dec shows a wave of light that runs through it every 1.7 seconds, smoothly and in order. That is very likely how the game means it. Our reading of 30 Dec, a fault, was wrong: six pictures in 3 seconds were too few to see a wave.\nStill open: flicker in the airport terminal, in the club and on a night mission, all seen on builds before v1.1.0.\nTwo minutes in the airport terminal in play on v1.1.0 (31 Dec, daytime): no flicker reported. The club and a night mission are still to come.\nThe club can be tested: its inside loads outside the mission (1 January). Over three and a half seconds its lamps were steady, but the card had 800 MiB free, and the flicker on older builds came with a full card.\nNext: two minutes of fast city to fill the card, then the club, the terminal and the club again at night.",
-   "why": "Seen on older builds only. Not seen again on v1.1.0 so far.",
+   "note": "The port tunnel is off this list: a video of 31 Dec shows a wave of light that runs through it every 1.7 seconds, smoothly and in order. That is very likely how the game means it. Our reading of 30 Dec, a fault, was wrong: six pictures in 3 seconds were too few to see a wave.\nStill open: flicker in the airport terminal, in the club and on a night mission, all seen on builds before v1.1.0.\nTwo minutes in the airport terminal in play on v1.1.0 (31 Dec, daytime): no flicker reported. The club and a night mission are still to come.\nThe club can be tested: its inside loads outside the mission (1 January). Over three and a half seconds its lamps were steady, but the card had 800 MiB free, and the flicker on older builds came with a full card.\nThat was done the same night: two minutes of fast city driving first, then the club, the terminal and the club again. With the card nearly full every lamp kept its brightness.\nSo the flicker can't be brought back on v1.1.0 so far. What is left is a night mission in play.",
+   "why": "Seen on older builds only. On v1.1.0 the club and the terminal were steady, also with a nearly full card.",
    "links": [
     "https://git.gtahub.st/ClemEsBot1/vodka-continued/pulls/754",
     "https://git.gtahub.st/ClemEsBot1/vodka-continued/issues/631",
     "https://github.com/recompdev/tequila/issues/249",
     "https://git.gtahub.st/TrustNo1/Darner/issues/1297"
    ],
-   "waits": "A visit to the nightclub with a full card"
+   "waits": "A night mission in play on v1.1.0. Closed if no lamp flickers by the day to look again"
   },
   "texture-trace": {
    "col": "backlog",
@@ -1515,7 +1514,7 @@
     "title": "fix: keep the VirtualMemory in DevMemoryTable when a DMA mapping insert fails",
     "author": "brunofgmag",
     "state": "open",
-    "changed": "2026-12-31"
+    "changed": "2027-01-01"
    },
    "nvidia-1705": {
     "title": "rm: align partial VirtualMemory unmaps to mapping page size",
@@ -1544,8 +1543,8 @@
    "tequila-292": {
     "title": "Native: on a card of 8 GB, buffers and copy reserves stay on the card while room is safe to take",
     "author": "MagdalenaBaie",
-    "state": "open",
-    "changed": "2026-12-29"
+    "state": "closed",
+    "changed": "2027-01-01"
    },
    "tequila-304": {
     "title": "Native: with FSR frame generation, space the pictures evenly when the GPU is the limit",
@@ -1580,8 +1579,8 @@
    "tequila-352": {
     "title": "Native: detect evicted VRAM from both Dedicated Usage and Shared Usage, and skip UMA adapters",
     "author": "MagdalenaBaie",
-    "state": "open",
-    "changed": "2026-12-30"
+    "state": "closed",
+    "changed": "2027-01-01"
    },
    "tequila-368": {
     "title": "Native: buffer heaps of 2 MiB, so that vkd3d-proton gives their memory back (Linux)",
@@ -1708,40 +1707,36 @@
  "loop": {
   "now": {
    "step": 3,
-   "action": "",
+   "action": "Hunt for the hang in the city: short starts with a log of what the card does",
    "updated": "2027-01-01",
    "log": [
     {
      "at": "2027-01-01",
-     "text": "Against Windows on the same card: 48 fps to 53. The cause looks like room on the card: here 450 MiB of textures are pushed out to normal RAM, on Windows none."
+     "text": "DLSS smooths away single raindrops at night. By day the rain is thin even without it."
     },
     {
      "at": "2027-01-01",
-     "text": "debra-morgan has Tequila running on Linux without Wine, on par with Proton. It goes on the list of leads."
+     "text": "The card was lost a second time, on a jump to the same city street. That gives the hunt a good place to look."
     },
     {
      "at": "2027-01-01",
-     "text": "The benchmark build is ready and its first run has started."
+     "text": "The nightclub and the terminal with a nearly full card: no lamp flickers."
     },
     {
      "at": "2027-01-01",
-     "text": "The rain fix is written for Tequila and waits for its build. A new project, Xiaohu, credits our guard against endless loops."
+     "text": "The card hung in the second benchmark run, a second after arriving in the city. The first hang on v1.1.0. A hunt for its cause is queued."
     },
     {
      "at": "2027-01-01",
-     "text": "The nightclub loads outside its mission, so it can be tested. Its lamps were steady on a card with room to spare; next with a full one."
+     "text": "With our own settings Linux reaches 50.4 fps in the benchmark. Windows has 53, the standard settings on Linux 48."
     },
     {
      "at": "2027-01-01",
-     "text": "Rain is drawn after all, but the drops are so thin that they only show under a lamp at night. Warp has a fix for exactly this."
+     "text": "The rain fix is built, and the game accepts all eight changed shader programs. The comparison runs."
     },
     {
      "at": "2027-01-01",
-     "text": "The nightclub's place is known: a public map has it in the game's own numbers. A short visit at night is queued."
-    },
-    {
-     "at": "2027-01-01",
-     "text": "Keeping more textures: no gain on city laps, 29.2 against 29.3 fps. The card is too full there, and the reads hardly cost anything."
+     "text": "The first try of the harder club test was refused: its scene asked for too long a measurement. Corrected, and checked for from now on."
     }
    ]
   },
@@ -2020,61 +2015,6 @@
   "plan": {
    "blocks": [
     {
-     "id": "tn",
-     "title": "The port tunnel: find the place and see the lamps flash in a test",
-     "card": "terminal-shadows",
-     "state": "stopped",
-     "day": "2026-12-31",
-     "ask": "Do the lamps flash in the test game too?",
-     "then": "Yes: parts of the lighting are switched off one at a time until it stops. No: it needs what happened in play before, and we compare the settings.",
-     "stop": "No tunnel found on the way, or the flashing is caught in pictures",
-     "note": "The game's driver took the bridges, not the tunnel. Next: straight to the place, at several depths"
-    },
-    {
-     "id": "sw",
-     "title": "City laps: our own switches, one at a time",
-     "card": "need-check",
-     "state": "done",
-     "day": "2026-12-31",
-     "ask": "Replacing list memory, bringing textures back earlier, letting revived render targets go again: which of the three still makes the city faster or smoother?",
-     "then": "Those that give nothing are dropped, so there is less to keep up to date and less that can go wrong.",
-     "stop": "The first measure shows nothing",
-     "note": ""
-    },
-    {
-     "id": "sv",
-     "title": "Tequila v1.1.0 against the build in play: is it as fast?",
-     "card": "base-101",
-     "state": "done",
-     "day": "2026-12-31",
-     "ask": "Is v1.1.0 with our changes at least as fast as v1.0.0 with our changes on the short drive?",
-     "then": "Yes: an hour-long test, then a play session. No: v1.0.0 stays in play until we know why.",
-     "stop": "The build fails, a crash, or a driver error",
-     "note": ""
-    },
-    {
-     "id": "tn3",
-     "title": "The port tunnel: straight to the place, at six depths",
-     "card": "terminal-shadows",
-     "state": "done",
-     "day": "2026-12-31",
-     "ask": "Where is the tunnel whose lamps flashed on 30 December?",
-     "then": "Found: pictures of the lamps there, and then our lighting settings one at a time. Not found: a photo of the map from inside it.",
-     "stop": "No road at any depth",
-     "note": ""
-    },
-    {
-     "id": "lk9",
-     "title": "An hour with Tequila v1.1.0 and our changes",
-     "card": "base-101",
-     "state": "done",
-     "day": "2026-12-31",
-     "ask": "Does v1.1.0 hold 30 fps for an hour without a crash?",
-     "then": "Yes: offered for play. No: v1.0.0 stays in play.",
-     "stop": "A crash, or the scene measures nothing",
-     "note": ""
-    },
-    {
      "id": "fd4",
      "title": "Fast city driving with Tequila v1.1.0",
      "card": "hang",
@@ -2199,7 +2139,7 @@
      "id": "rn4",
      "title": "Rain with drops at least a pixel and a half wide",
      "card": "rain",
-     "state": "planned",
+     "state": "done",
      "day": "2027-01-01",
      "ask": "Can the falling rain be seen by day once no drop is thinner than 1.5 pixels, and what does it cost?",
      "then": "Seen and under 0.3 ms: into the next proposed build and offered to Tequila with credit to Lumice. Not seen: the weather's own strength is looked at.",
@@ -2210,22 +2150,66 @@
      "id": "bv5",
      "title": "The benchmark with our own build and settings",
      "card": "same-card-windows",
-     "state": "planned",
+     "state": "done",
      "day": "2027-01-01",
      "ask": "Does more room on the card close the gap to Windows at the bridge and in the first crowd?",
      "then": "Yes: the spill rule (#541) is the fix, with these figures as its proof. No: look for what else takes 600 MiB more of the card under Linux.",
      "stop": "The scenes don't run",
-     "note": ""
+     "note": "The second run ended in a hang of the card after two minutes."
     },
     {
      "id": "nc3",
      "title": "The nightclub with a full card: do its lamps flicker?",
      "card": "terminal-shadows",
-     "state": "planned",
+     "state": "done",
      "day": "2027-01-01",
      "ask": "Do lamps in the club or the terminal jump in brightness once two minutes of fast city have filled the card?",
      "then": "Yes: the same with one suspect switched off at a time. No: taken off the list for v1.1.0 unless it shows again in play.",
      "stop": "The drive does not fill the card",
+     "note": ""
+    },
+    {
+     "id": "rn5",
+     "title": "Rain without DLSS: does it show then?",
+     "card": "rain",
+     "state": "done",
+     "day": "2027-01-01",
+     "ask": "Is it DLSS that wipes the falling rain out of the picture?",
+     "then": "Yes: rain has to go into the mask that tells DLSS to trust the newest frame. No: look at how many drops the game draws, and how bright.",
+     "stop": "The scene doesn't run",
+     "note": ""
+    },
+    {
+     "id": "hc1",
+     "title": "Hunt for the hang in the city: short starts with a log of what the card does",
+     "card": "hang",
+     "state": "running",
+     "day": "2027-01-01",
+     "ask": "Which shader is the card at when it hangs on arriving in the city?",
+     "then": "A hang: its shader is known and can be looked at. 12 clean starts: rarer than about one in five, and only long tests can tell more.",
+     "stop": "The first hang",
+     "note": ""
+    },
+    {
+     "id": "bv7",
+     "title": "The benchmark with our settings once more",
+     "card": "same-card-windows",
+     "state": "planned",
+     "day": "2027-01-01",
+     "ask": "Do the figures of the first run with our settings hold?",
+     "then": "Both go into #410 beside Windows.",
+     "stop": "A hang",
+     "note": ""
+    },
+    {
+     "id": "bv6",
+     "title": "The benchmark with fewer shaders held ready, nothing else changed",
+     "card": "card-programs",
+     "state": "planned",
+     "day": "2027-01-01",
+     "ask": "How much of the gap to Windows comes from the shaders alone?",
+     "then": "2 fps or more: the change goes to Tequila with this figure. Less: it goes with the city laps of 31 December, and the room rule (#541) is named as the main cause.",
+     "stop": "The scenes don't run",
      "note": ""
     },
     {
@@ -2237,6 +2221,17 @@
      "ask": "Does LARP_MESH_PACK=1 save card time in fast city laps on our 3070 under Linux?",
      "then": "Any gain in both pairs: on in the next proposed build, and our figures go into #586. None: it stays off.",
      "stop": "Broken geometry or a driver error",
+     "note": ""
+    },
+    {
+     "id": "rn6",
+     "title": "Rain and DLSS: does it stay when DLSS is told where it falls?",
+     "card": "rain",
+     "state": "planned",
+     "day": "2027-01-01",
+     "ask": "Does rain show with DLSS once the engine's mask of see-through things counts from a smaller value on?",
+     "then": "Yes, and the rest of the picture stays clean: that value goes into the next proposed build. No: the rain is not in the mask, and has to be written into it.",
+     "stop": "The scene doesn't run",
      "note": ""
     }
    ]
