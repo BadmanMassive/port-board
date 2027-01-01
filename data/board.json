@@ -67,7 +67,7 @@
    "loop"
   ]
  },
- "saved": "2027-01-01T21:37:15Z",
+ "saved": "2027-01-01T21:44:44Z",
  "cards": {
   "base-101": {
    "col": "done",
@@ -2136,6 +2136,10 @@
    "log": [
     {
      "at": "2027-01-01",
+     "text": "The forest film is done. A clip waits for your blind comparison."
+    },
+    {
+     "at": "2027-01-01",
      "text": "A further picture comparison runs: both builds on the same slow camera move in a forest."
     },
     {
@@ -2161,10 +2165,6 @@
     {
      "at": "2027-01-01",
      "text": "The new build ran without a hang or driver error but looked less sharp by eye. The build before it is back for comparing."
-    },
-    {
-     "at": "2027-01-01",
-     "text": "A new idea for the root of the city hang, not shown yet. A cheap check of it comes after the next build's hour-long test."
     }
    ]
   },
