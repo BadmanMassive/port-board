@@ -67,7 +67,7 @@
    "loop"
   ]
  },
- "saved": "2027-01-01T15:36:32Z",
+ "saved": "2027-01-01T15:57:12Z",
  "cards": {
   "base-101": {
    "col": "done",
@@ -2647,6 +2647,14 @@
   "news": {
    "checked": "2027-01-01",
    "items": [
+    {
+     "at": "2027-01-01",
+     "proj": "Tequila",
+     "title": "On Linux, preparing shaders can stop at once with 1.1.0",
+     "text": "A player on CachyOS with an 8 GB RTX 4060 reports that the new renderer's shader preparation gives up right at the start and blames the Windows pagefile. The report traces it to a rule taken from Ememas07's version (#81) that stops when many shaders are refused for lack of memory.",
+     "us": "It is about Linux under Proton, so it concerns our setup. Not yet checked by us.",
+     "url": "https://github.com/recompdev/tequila/issues/660"
+    },
     {
      "at": "2027-01-01",
      "proj": "Ememas07",
