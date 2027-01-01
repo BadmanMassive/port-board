@@ -67,7 +67,7 @@
    "loop"
   ]
  },
- "saved": "2027-01-01T18:10:29Z",
+ "saved": "2027-01-01T18:13:11Z",
  "cards": {
   "base-101": {
    "col": "done",
@@ -388,18 +388,19 @@
   "framegen": {
    "col": "backlog",
    "kind": "feature",
-   "pri": 3,
-   "order": 7,
+   "pri": 2,
+   "order": 0.37,
    "gain": 3,
    "effort": 2,
    "sure": 1,
    "helps": "smooth",
-   "updated": "2026-12-31",
+   "updated": "2027-01-01",
    "title": "Frame generation",
-   "note": "Measure its card memory first.\nTequila #304, which evens out the FSR frame spacing, is part of v1.0.0, so it comes with that build.\nThe base is there now: a steady 30 in the city and at the airport on v1.1.0. First step: how much card memory it takes, and whether car shadows still smear.",
+   "note": "Measure its card memory first.\nTequila #304, which evens out the FSR frame spacing, is part of v1.0.0, so it comes with that build.\nThe base is there now: a steady 30 in the city and at the airport on v1.1.0. First step: how much card memory it takes, and whether car shadows still smear.\n1 January: a test by someone else on an RTX 3070 under Linux found that with the card's memory full, FSR frame generation (2x) is what drops the game to 10 to 15 fps; with it off the drops ended (Tequila #410). First step stays: measure what it takes on the card.",
    "why": "Looks like 60, but needs card memory and smeared car shadows before.",
    "links": [
-    "https://github.com/recompdev/tequila/pull/304"
+    "https://github.com/recompdev/tequila/pull/304",
+    "https://github.com/recompdev/tequila/issues/410"
    ]
   },
   "gpu-sample-gaps": {
@@ -1711,8 +1712,8 @@
    "proj": "tequila",
    "num": 541,
    "use": "ours",
-   "why": "On a card of 8 GB, textures may use more of the memory: 28.7 instead of 25.8 fps in the city. Off by default. Our own finding. In Ememas07's version since 31 Dec (#141); still open here.",
-   "updated": "2026-12-31"
+   "why": "On a card of 8 GB, textures may use more of the memory: 28.7 instead of 25.8 fps in the city. Off by default. Our own finding. In Ememas07's version since 31 Dec (#141); still open here. An independent test found no clear gain with another program holding 700 MiB.",
+   "updated": "2027-01-01"
   },
   "tequila-547": {
    "proj": "tequila",
@@ -1725,8 +1726,8 @@
    "proj": "tequila",
    "num": 554,
    "use": "ours",
-   "why": "v1.1.0 came out with a check that ends the new renderer while it starts on Linux. This is our fix for it. In Ememas07's version since 31 Dec (#130); still open here.",
-   "updated": "2026-12-31"
+   "why": "v1.1.0 came out with a check that ends the new renderer while it starts on Linux. This is our fix for it. In Ememas07's version since 31 Dec (#130); still open here. Confirmed on two other PCs.",
+   "updated": "2027-01-01"
   },
   "tequila-571": {
    "proj": "tequila",
@@ -2013,7 +2014,7 @@
     "title": "Native: how much of the limit stays free of the files' textures can be set (LARP_PC_SPILL_FREE_MB)",
     "author": "BadmanMassive",
     "state": "open",
-    "changed": "2026-12-31"
+    "changed": "2027-01-01"
    },
    "tequila-547": {
     "title": "Native: a card with room keeps more of the textures nobody shows, if asked (LARP_PC_KEPT_ROOMY)",
@@ -2025,7 +2026,7 @@
     "title": "Native: starts under Linux again (a list is closed before its allocator goes)",
     "author": "BadmanMassive",
     "state": "open",
-    "changed": "2026-12-31"
+    "changed": "2027-01-01"
    },
    "tequila-571": {
     "title": "Native: unlock meshtrim shader_opt, trim depth-only mesh shaders, and compact dead varyings",
