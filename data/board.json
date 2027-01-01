@@ -67,7 +67,7 @@
    "loop"
   ]
  },
- "saved": "2027-01-01T14:31:57Z",
+ "saved": "2027-01-01T14:43:34Z",
  "cards": {
   "base-101": {
    "col": "done",
@@ -418,7 +418,7 @@
    "links": []
   },
   "hang": {
-   "col": "doing",
+   "col": "waiting",
    "kind": "issue",
    "pri": 1,
    "order": 0,
@@ -435,7 +435,8 @@
     "https://github.com/recompdev/tequila/issues/223",
     "https://github.com/NVIDIA/open-gpu-kernel-modules/issues/1652",
     "https://github.com/larp-more-better/larp-more-better/pull/1256"
-   ]
+   ],
+   "waits": "The 48 jumps into the city that try a possible root of the hang"
   },
   "heap-count": {
    "col": "done",
@@ -1427,7 +1428,7 @@
    "note": "v110b plus one thing: it writes down which textures the game asks for.\nAt the airport, driven through indoors, never under 28.9 fps. In play it felt great, without stutter. Mostly countryside, then the city and the port tunnel. The longest pauses, 0.7 and 0.8 seconds, came while shader programs were made.\nThen 36 minutes of fast city driving as a test: 29.0 fps, no driver errors, one pause of 0.6 seconds."
   },
   "v110x-7200": {
-   "status": "candidate",
+   "status": "reference",
    "minutes": 0,
    "fps": null,
    "card": null,
@@ -1438,8 +1439,8 @@
    "updated": "2027-01-01",
    "name": "Tequila with the lent-picture repair (v110x)",
    "settings": "Build v110x = v110q plus the repair, switch LARP_PC_VIEWS_GIVEN.",
-   "runs": "Runs GV1 to GV4, planned",
-   "note": "Built on 1 January, not yet run in the game. It writes a lent picture into every copy of the picture table, the suspected root of the hang. Next: a card test, then 48 jumps into the city."
+   "runs": "Runs GV1 to GV4",
+   "note": "Built on 1 January and passed its card test. It writes a lent picture into every copy of the picture table, the suspected root of the hang. 48 jumps into the city are running."
   }
  },
  "prs": {
@@ -2055,6 +2056,18 @@
    "log": [
     {
      "at": "2027-01-01",
+     "text": "The first of four repair runs is over without a hang."
+    },
+    {
+     "at": "2027-01-01",
+     "text": "The first 5 of the 48 jumps with the repair are clean."
+    },
+    {
+     "at": "2027-01-01",
+     "text": "The card test passed: the gap shows on the card, and the repair closes it. Whether it causes the hang, the 48 jumps will tell."
+    },
+    {
+     "at": "2027-01-01",
      "text": "The 48 jumps into the city with the repair have started. The run ends at the first hang."
     },
     {
@@ -2072,14 +2085,6 @@
     {
      "at": "2027-01-01",
      "text": "The hang run had started with the oldest game folder, because the test script did not know the new build's name. Stopped after three minutes in the city and started again; the script now refuses a name it does not know."
-    },
-    {
-     "at": "2027-01-01",
-     "text": "Marc took both changes that save card memory for ray tracing into their version: 106 to 138 MB less for the triangles here, and 40 MB more from an unused buffer."
-    },
-    {
-     "at": "2027-01-01",
-     "text": "The 512 MB jump of the driver is not DLSS, not hidden shaders and not scratch memory. A new measuring build will name the call it comes with."
     }
    ]
   },
