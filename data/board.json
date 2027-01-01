@@ -67,7 +67,7 @@
    "loop"
   ]
  },
- "saved": "2027-01-01T17:11:12Z",
+ "saved": "2027-01-01T17:32:09Z",
  "cards": {
   "base-101": {
    "col": "done",
@@ -2100,6 +2100,10 @@
    "log": [
     {
      "at": "2027-01-01",
+     "text": "The city laps of the next build are over after three runs. The test queue pauses."
+    },
+    {
+     "at": "2027-01-01",
      "text": "The city laps end after the third run. The hour-long test of the next build moves to later."
     },
     {
@@ -2125,10 +2129,6 @@
     {
      "at": "2027-01-01",
      "text": "The pause is over. The queue goes on with the next build: build and card tests first."
-    },
-    {
-     "at": "2027-01-01",
-     "text": "The pull request for the hang is open: Tequila #658."
     }
    ]
   },
