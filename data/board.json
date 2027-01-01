@@ -67,7 +67,7 @@
    "loop"
   ]
  },
- "saved": "2027-01-01T17:47:45Z",
+ "saved": "2027-01-01T18:10:29Z",
  "cards": {
   "base-101": {
    "col": "done",
@@ -2662,6 +2662,14 @@
   "news": {
    "checked": "2027-01-01",
    "items": [
+    {
+     "at": "2027-01-01",
+     "proj": "Tequila",
+     "title": "Another RTX 3070: frame generation causes the deep drops once the card is full",
+     "text": "On Linux with 700 MiB of the card held by another program, frame generation 2x gave drops to about 12 to 14 fps at the slowest place; with it off, about 27 to 33 fps. One PC, few runs.",
+     "us": "The tester also reports that our start fix (#554) gets 1.1.0 running there.",
+     "url": "https://github.com/recompdev/tequila/issues/410#issuecomment-8287544042"
+    },
     {
      "at": "2027-01-01",
      "proj": "CachyOS Proton",
