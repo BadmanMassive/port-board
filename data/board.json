@@ -67,7 +67,7 @@
    "loop"
   ]
  },
- "saved": "2027-01-01T16:20:17Z",
+ "saved": "2027-01-01T16:30:04Z",
  "cards": {
   "base-101": {
    "col": "done",
@@ -532,7 +532,7 @@
    "links": []
   },
   "lent-views-older-heap": {
-   "col": "done",
+   "col": "backlog",
    "kind": "fix",
    "pri": 1,
    "order": 0.1,
@@ -542,7 +542,7 @@
    "helps": "stability",
    "updated": "2027-01-01",
    "title": "A lent picture that work on its way can't find: a real gap, but not what hangs our card",
-   "note": "Mandy found this in their version and repaired it; credit to them. Tequila keeps six copies of its picture table under Wine. A place that borrows another's picture was given its own in the newest copy only, so work still on its way with an older copy could find an old picture or nothing.\nA real gap, shown on our card, but not what hangs it: with this repair and without the check in the shader, the card was still lost on the 13th jump into the city.\nThe repair is offered to Tequila separately.",
+   "note": "Mandy found this in their version and repaired it; credit to them. Tequila keeps six copies of its picture table under Wine. A place that borrows another's picture was given its own in the newest copy only, so work still on its way with an older copy could find an old picture or nothing.\nA real gap, shown on our card, but not what hangs it: with this repair and without the check in the shader, the card was still lost on the 13th jump into the city.\nA second check found a fault in our repair: it can overwrite a place that older lists still read. The repair needs mending before it can be offered.",
    "why": "The same area as our hang: work on its way that reads an older copy of the picture table.",
    "links": []
   },
@@ -2100,6 +2100,14 @@
    "log": [
     {
      "at": "2027-01-01",
+     "text": "A second check found a fault in the lent-picture repair. It needs mending before it can be offered."
+    },
+    {
+     "at": "2027-01-01",
+     "text": "The next build started from the wrong version, noticed before any lap ran. It is being built again."
+    },
+    {
+     "at": "2027-01-01",
      "text": "The card tests of the next build are fine. Its city laps begin, about 70 minutes."
     },
     {
@@ -2121,14 +2129,6 @@
     {
      "at": "2027-01-01",
      "text": "The sea run with the pull request's build is over without a hang. The test queue now pauses."
-    },
-    {
-     "at": "2027-01-01",
-     "text": "The sea trips start, later than planned. From the test queue has a pause."
-    },
-    {
-     "at": "2027-01-01",
-     "text": "The next build to play on is put together. It gets built and tested after the sea trips."
     }
    ]
   },
