@@ -67,7 +67,7 @@
    "loop"
   ]
  },
- "saved": "2027-01-01T20:32:45Z",
+ "saved": "2027-01-01T20:49:32Z",
  "cards": {
   "base-101": {
    "col": "done",
@@ -229,7 +229,7 @@
    "links": []
   },
   "crash-2ee4b5": {
-   "col": "waiting",
+   "col": "done",
    "kind": "issue",
    "pri": 2,
    "order": 1,
@@ -237,13 +237,11 @@
    "effort": 2,
    "sure": 1,
    "helps": "stability",
-   "updated": "2026-12-31",
-   "look": "2027-01-07",
+   "updated": "2027-01-01",
    "title": "New crash after 25 minutes in the long test",
-   "note": "31 Dec: the hour-long test ended after 25 minutes. The game itself crashed, at the moment the route jumps to the terminal. No hang of the card and no driver errors.\nThe address is new: tequila.exe+0x2ee4b5. It is in none of our earlier logs, and a search on GitHub finds nothing.\nThe older build passed the same place twice, so one of our newest changes may have a part in it. That is not shown.\nThe same hour again on 31 Dec, same build: it did not come back. So it is one crash in two such hours, and the cause is still unknown.\nIt stayed away in the hour and in 36 minutes of fast city driving on v1.0.1 as well (31 Dec).\nEvery long test watches for it.",
+   "note": "31 Dec: the hour-long test ended after 25 minutes. The game itself crashed, at the moment the route jumps to the terminal. No hang of the card and no driver errors.\nThe address is new: tequila.exe+0x2ee4b5. It is in none of our earlier logs, and a search on GitHub finds nothing.\nThe older build passed the same place twice, so one of our newest changes may have a part in it. That is not shown.\nThe same hour again on 31 Dec, same build: it did not come back. So it is one crash in two such hours, and the cause is still unknown.\nIt stayed away in the hour and in 36 minutes of fast city driving on v1.0.1 as well (31 Dec).\nEvery long test watches for it.\nClosed on 1 January: seen once, in a run on 31 December with v100j; not again in two long play sessions on v1.1.0 (about 107 and 150 minutes) or in the tests. Reopen if it comes back.",
    "why": "A crash ends the game. One case so far, cause unknown.",
-   "links": [],
-   "waits": "More hours on v1.1.0. Closed if it hasn't come back by the day to look again"
+   "links": []
   },
   "dlss5": {
    "col": "backlog",
@@ -646,7 +644,7 @@
    "links": []
   },
   "mesh-pack": {
-   "col": "doing",
+   "col": "waiting",
    "kind": "issue",
    "pri": 1,
    "order": 4,
@@ -657,12 +655,13 @@
    "updated": "2027-01-01",
    "look": "2027-01-02",
    "title": "Packed mesh data, switched off in v1.1.0",
-   "note": "Mesh programs can hand small numbers on two at a time, which leaves more room on the card. Tequila had this on up to v1.0.0 and switched it off in v1.1.0.\nnapfkuchen1 measured 3.5 % more fps with it on an RTX 2080, MagdalenaBaie 1.3 % on an RTX 3070, both on Windows and without faults in the picture.\nOn Linux on 1 January, fast city laps, three rounds: another 1.4 fps on top of the smaller ray tracing memory, 35.8 in place of 34.4, ahead in every round.\nv1.1.0 switched it off because of broken cars and buildings. Next: pictures at ten fixed places with and without it.\nIn the benchmark, also on 1 January: no gain, 50.9 fps with and without it. Pictures at its ten places show no broken cars or buildings. So if it helps, it helps in fast driving only. Next: the city laps again with the order turned round, to see whether the 1.4 fps hold.\nLater on 1 January a build with it on looked less sharp in play, grass and trees above all. Packed mesh data is the main suspect, not proven. A test on grass and trees compares the build before, the new one, and the new one without it.",
+   "note": "Mesh programs can hand small numbers on two at a time, which leaves more room on the card. Tequila had this on up to v1.0.0 and switched it off in v1.1.0.\nnapfkuchen1 measured 3.5 % more fps with it on an RTX 2080, MagdalenaBaie 1.3 % on an RTX 3070, both on Windows and without faults in the picture.\nOn Linux on 1 January, fast city laps, three rounds: another 1.4 fps on top of the smaller ray tracing memory, 35.8 in place of 34.4, ahead in every round.\nv1.1.0 switched it off because of broken cars and buildings. Next: pictures at ten fixed places with and without it.\nIn the benchmark, also on 1 January: no gain, 50.9 fps with and without it. Pictures at its ten places show no broken cars or buildings. So if it helps, it helps in fast driving only. Next: the city laps again with the order turned round, to see whether the 1.4 fps hold.\nLater on 1 January a build with it on looked less sharp in play, grass and trees above all. Packed mesh data is the main suspect, not proven. A test on grass and trees compares the build before, the new one, and the new one without it.\nThe picture test at six places with grass and trees shows the same picture with and without the new build's changes. It looked at nearly still views, so driving is not covered, and why it looked softer in play is still open.",
    "why": "+1.4 fps in fast city laps, nothing in the benchmark. +1.3 % on a 3070 and +3.5 % on a 2080, both on Windows. Its effect on the picture under test, so not a free gain.",
    "links": [
     "https://github.com/recompdev/tequila/issues/586",
     "https://github.com/recompdev/tequila/pull/591"
-   ]
+   ],
+   "waits": "A side by side comparison by eye in play"
   },
   "method": {
    "col": "backlog",
@@ -1040,7 +1039,7 @@
    "sure": 1,
    "helps": "picture",
    "updated": "2027-01-01",
-   "look": "2027-01-07",
+   "look": "2027-01-03",
    "title": "Lamps flicker in the terminal, the club and at night",
    "note": "The port tunnel is off this list: a video of 31 Dec shows a wave of light that runs through it every 1.7 seconds, smoothly and in order. That is very likely how the game means it. Our reading of 30 Dec, a fault, was wrong: six pictures in 3 seconds were too few to see a wave.\nStill open: flicker in the airport terminal, in the club and on a night mission, all seen on builds before v1.1.0.\nTwo minutes in the airport terminal in play on v1.1.0 (31 Dec, daytime): no flicker reported. The club and a night mission are still to come.\nThe club can be tested: its inside loads outside the mission (1 January). Over three and a half seconds its lamps were steady, but the card had 800 MiB free, and the flicker on older builds came with a full card.\nThat was done the same night: two minutes of fast city driving first, then the club, the terminal and the club again. With the card nearly full every lamp kept its brightness.\nSo the flicker can't be brought back on v1.1.0 so far. What is left is a night mission in play.",
    "why": "Seen on older builds only. On v1.1.0 the club and the terminal were steady, also with a nearly full card.",
@@ -1488,7 +1487,7 @@
    "name": "Tequila v1.1.0 with our changes, the hang check and two memory savings (v110y), held back",
    "settings": "Build v110y = v110t plus the hang check (Tequila #658), two ray tracing memory savings (#153 and #154) and LARP_MESH_PACK=1, with LARP_PC_VIEWS_GIVEN=0. Otherwise as v110t: Build v110t. CARD_BUDGET=7200 LARP_PC_SPILL_FREE_MB=350 LARP_PC_FILES_BACK_MB=128 LARP_PC_LIST_USES=100 LARP_PC_STATIC_ANISO=0 LARP_PC_RENDER_PIPELINES=8192 NATIVE_VKD3D=vkd3d-wave (Elinchi's shader patch), MemorySwapMax=0 for the game, LARP_PC_FILES_TRACE",
    "runs": "Runs YL2M and YL3M",
-   "note": "In fast city laps about 36 fps in both runs, against about 31 in the one run of the build before it (v110t), and the card worked about 27 to 28 ms a frame instead of 29 to 34. No driver error line. The older build was run only once and first, so drift isn't ruled out, and which change brings the gain is not taken apart.\nIn play: no hang and no driver error, late frames about as with v110t. Held back: the picture looks softer in play, cause being looked for. The hour-long test is still to come."
+   "note": "In fast city laps about 36 fps in both runs, against about 31 in the one run of the build before it (v110t), and the card worked about 27 to 28 ms a frame instead of 29 to 34. No driver error line. The older build was run only once and first, so drift isn't ruled out, and which change brings the gain is not taken apart.\nIn play: no hang and no driver error, late frames about as with v110t. Held back: the picture looks softer in play, cause being looked for. Stills at six places with grass and trees show the same picture as v110t; driving is not covered. The hour-long test is still to come."
   }
  },
  "prs": {
@@ -2117,6 +2116,14 @@
    "log": [
     {
      "at": "2027-01-01",
+     "text": "The picture test shows the same picture from both builds at six places. Why the new one looked softer in play is still open."
+    },
+    {
+     "at": "2027-01-01",
+     "text": "The picture test is over. The result comes once the pictures are read."
+    },
+    {
+     "at": "2027-01-01",
      "text": "A picture test runs on grass and trees: the old build, the new one, and the new one without packed meshes."
     },
     {
@@ -2138,14 +2145,6 @@
     {
      "at": "2027-01-01",
      "text": "City laps: the new build did about 36 fps against about 31 for the one before it. Its hour-long test is still to come."
-    },
-    {
-     "at": "2027-01-01",
-     "text": "The city laps of the next build are over after three runs. The test queue pauses."
-    },
-    {
-     "at": "2027-01-01",
-     "text": "The city laps end after the third run. The hour-long test of the next build moves to later."
     }
    ]
   },
@@ -2652,7 +2651,7 @@
      "id": "rq",
      "title": "Why the new build's picture looks softer: both builds at the same places",
      "card": "hang",
-     "state": "planned",
+     "state": "done",
      "day": "2027-01-01",
      "ask": "Is v110y's picture softer than v110t's at the same place, right after a start or only after half an hour of driving?",
      "then": "Softer at once: take its changes out one by one (#154 first). Only later: it is the full card, not the build, and v110t would do it too. Neither: back to BadmanMassive with pairs of pictures.",
