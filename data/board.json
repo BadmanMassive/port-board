@@ -67,7 +67,7 @@
    "loop"
   ]
  },
- "saved": "2027-01-01T21:05:28Z",
+ "saved": "2027-01-01T21:28:03Z",
  "cards": {
   "base-101": {
    "col": "done",
@@ -2663,6 +2663,14 @@
   "news": {
    "checked": "2027-01-01",
    "items": [
+    {
+     "at": "2027-01-01",
+     "proj": "NVIDIA driver (kakra's patches)",
+     "title": "Placing large pieces apart makes a full card cheaper in a patched driver",
+     "text": "With large requests placed from the top and a small reserve kept for small ones, a refused request costs about 13 µs instead of 2 to 3 ms. Refusals with the card full stay as many. One game on one RTX 3080 Ti.",
+     "us": "Bears on the stutter from refused requests; our memory test was run on it too.",
+     "url": "https://github.com/NVIDIA/open-gpu-kernel-modules/issues/1652#issuecomment-8291269472"
+    },
     {
      "at": "2027-01-01",
      "proj": "NVIDIA driver (kakra's patches)",
