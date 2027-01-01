@@ -67,7 +67,7 @@
    "loop"
   ]
  },
- "saved": "2027-01-01T21:28:03Z",
+ "saved": "2027-01-01T21:36:22Z",
  "cards": {
   "base-101": {
    "col": "done",
@@ -1712,7 +1712,7 @@
    "proj": "tequila",
    "num": 541,
    "use": "ours",
-   "why": "On a card of 8 GB, textures may use more of the memory: 28.7 instead of 25.8 fps in the city. Off by default. Our own finding. In Ememas07's version since 31 Dec (#141); still open here. An independent test found no clear gain with another program holding 700 MiB.",
+   "why": "On a card of 8 GB, textures may use more of the memory: 28.7 instead of 25.8 fps in the city. Off by default. Our own finding. In Ememas07's version since 31 Dec (#141); still open here. An independent test found no clear gain with another program holding 700 MiB. Said on 1 January to be in the v1.2.0 release candidate; not in a stable release yet.",
    "updated": "2027-01-01"
   },
   "tequila-547": {
@@ -1726,7 +1726,7 @@
    "proj": "tequila",
    "num": 554,
    "use": "ours",
-   "why": "v1.1.0 came out with a check that ends the new renderer while it starts on Linux. This is our fix for it. In Ememas07's version since 31 Dec (#130); still open here. Confirmed on two other PCs. On one of them it started 23 of 23 times with the fix.",
+   "why": "v1.1.0 came out with a check that ends the new renderer while it starts on Linux. This is our fix for it. In Ememas07's version since 31 Dec (#130); still open here. Confirmed on two other PCs. On one of them it started 23 of 23 times with the fix. Said on 1 January to be in the v1.2.0 release candidate; not in a stable release yet.",
    "updated": "2027-01-01"
   },
   "tequila-571": {
