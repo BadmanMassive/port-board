@@ -67,7 +67,7 @@
    "loop"
   ]
  },
- "saved": "2026-12-31T22:26:12Z",
+ "saved": "2027-01-01T00:53:52Z",
  "cards": {
   "base-101": {
    "col": "done",
@@ -293,7 +293,7 @@
    "col": "backlog",
    "kind": "feature",
    "pri": 3,
-   "order": 8,
+   "order": 7,
    "gain": 3,
    "effort": 2,
    "sure": 1,
@@ -590,9 +590,9 @@
    "effort": 2,
    "sure": 3,
    "helps": "picture",
-   "updated": "2026-12-31",
+   "updated": "2027-01-01",
    "title": "Falling rain can't be seen",
-   "note": "No falling rain, though the game says it rains, the road looks wet and cars throw up spray. Seen on 30 Dec, and on v1.1.0 on 31 Dec: by the log it rained in the city for four and a half minutes, and not one drop showed.\nThe older renderer had a fault like this on Windows (#5): the drops' data comes as one kind of buffer and the program reads it as another, so it got an empty one.\nA lead from the code, not tested: the new renderer never compares the two kinds. Windows may let that pass, while the layer for Linux keeps them apart. Then rain would be missing on Linux only.\nNext: pictures in heavy rain by day and by night. Then a build that counts such mismatches and can mend them, on and off in one running game.",
+   "note": "No falling rain, though the game says it rains, the road looks wet and cars throw up spray. Seen on 30 Dec, and on v1.1.0 on 31 Dec: by the log it rained in the city for four and a half minutes, and not one drop showed.\nThe older renderer had a fault like this on Windows (#5): the drops' data comes as one kind of buffer and the program reads it as another, so it got an empty one.\nA lead from the code, not tested: the new renderer never compares the two kinds. Windows may let that pass, while the layer for Linux keeps them apart. Then rain would be missing on Linux only.\nA first test took pictures, but its weather was set wrongly and no rain was falling.\nNext: rain forced to full strength with the trainer, beside the same place dry. Drops in the picture mean the weather fails, no drops mean the drawing does.",
    "why": "Confirmed in play, and rain is part of the game's look.",
    "links": [
     "https://git.gtahub.st/Lumice/warp",
@@ -621,9 +621,10 @@
    "kind": "test",
    "pri": 1,
    "order": 3,
+   "sure": 2,
    "updated": "2026-12-31",
    "title": "The same card on Windows and Linux, side by side",
-   "note": "Are we slower than Windows on the same card? Nobody has measured both on the same route yet.\nmariofonsek has an RTX 3070 under Windows and has agreed to run it (Tequila #410). No special build is needed: Tequila v1.1.0 has a benchmark of its own with fixed scenes.\nBoth sides run City Flight (Day), Crowd & Traffic and Streaming Glide, three times each, with the same settings. Our side is the official v1.1.0 with nothing but the start fix for Linux.\nThe processors differ, so the logs have to show whether card or processor sets the limit.",
+   "note": "mariofonsek has run Tequila's own benchmark on an RTX 3070 under Windows (Tequila #410): 52 to 53 fps in the city, 52 in crowds, 56 in the glides.\nOur first three full runs came out at 49 to 50, 48 and 51. They don't count yet: that build compiled all its programs anew at every start. The official Linux start script has a setting against it, our launcher leaves it out, so this was our mistake.\nNext: three runs of the same build with our own fix for saved programs. Then both sides go into #410.\nFurthest behind so far: the first crowd (39 fps) and the river bridge (45).\nThe processors differ, so the logs have to show whether card or processor sets the limit.",
    "why": "",
    "links": []
   },
@@ -702,10 +703,10 @@
    "effort": 3,
    "sure": 2,
    "helps": "picture",
-   "updated": "2026-12-31",
+   "updated": "2027-01-01",
    "look": "2027-01-07",
    "title": "Lamps flicker in the terminal, the club and at night",
-   "note": "The port tunnel is off this list: a video of 31 Dec shows a wave of light that runs through it every 1.7 seconds, smoothly and in order. That is very likely how the game means it. Our reading of 30 Dec, a fault, was wrong: six pictures in 3 seconds were too few to see a wave.\nStill open: flicker in the airport terminal, in the club and on a night mission, all seen on builds before v1.1.0.\nTwo minutes in the airport terminal in play on v1.1.0 (31 Dec, daytime): no flicker reported. The club and a night mission are still to come.\nNext: when it shows again, a short video and the logged place, then a test there.",
+   "note": "The port tunnel is off this list: a video of 31 Dec shows a wave of light that runs through it every 1.7 seconds, smoothly and in order. That is very likely how the game means it. Our reading of 30 Dec, a fault, was wrong: six pictures in 3 seconds were too few to see a wave.\nStill open: flicker in the airport terminal, in the club and on a night mission, all seen on builds before v1.1.0.\nTwo minutes in the airport terminal in play on v1.1.0 (31 Dec, daytime): no flicker reported. The club and a night mission are still to come.\nNext: the club. It is NINE1NINE, from the mission Day Release, and a public map (Leonida Atlas) gives its place in the game's own numbers. A short run goes there at night and takes pictures in quick succession. Not known: whether the inside is there outside the mission.",
    "why": "Seen on older builds only. Not seen again on v1.1.0 so far.",
    "links": [
     "https://git.gtahub.st/ClemEsBot1/vodka-continued/pulls/754",
@@ -713,21 +714,21 @@
     "https://github.com/recompdev/tequila/issues/249",
     "https://git.gtahub.st/TrustNo1/Darner/issues/1297"
    ],
-   "waits": "The next place where lamps flicker without a rhythm, on v1.1.0. The build logs where it happens."
+   "waits": "A short visit to the nightclub at night"
   },
   "texture-trace": {
    "col": "backlog",
    "kind": "test",
-   "pri": 1,
-   "order": 0,
-   "gain": 3,
-   "effort": 1,
+   "pri": 3,
+   "order": 9,
+   "gain": 1,
+   "effort": 2,
    "sure": 2,
    "helps": "smooth",
-   "updated": "2026-12-31",
+   "updated": "2027-01-01",
    "title": "Keep textures in the card's free memory",
-   "note": "Two hours of real play were recorded and replayed without the game. The game asked for 417 GB of textures, but only 25 GB were different ones: the rest had been let go and were read again.\nThe room matters more than the rule. With 512 MB for textures that are off screen, reads would fall to 151 GB; with a perfect choice to 107.\nThat room exists. On this 8 GB card a median of 838 MB was free, yet only 24 MB of such textures stayed. Three safety margins in Tequila pile up. In fast city driving less is free, about 430 MB.\nA setting that keeps them while 500 MB stay free is written, not tried yet. Next: old and new by turns in one start of the game. Whether it makes play smoother is the question; fewer reads alone don't prove it.",
-   "why": "Most of the time over 800 MB of the card is free, and almost nothing is kept in it.",
+   "note": "Two hours of real play were recorded and replayed without the game. The game asked for 417 GB of textures, but only 25 GB were different ones.\nA setting that keeps more of them in free card memory was tried on fast city laps, off and on in one game: 29.3 fps without, 29.2 with it. The card had under 500 MB free there, so almost nothing could be kept.\nThe laps also show that reading again hardly hurts in the city: a whole lap waited 60 thousandths of a second at most. The card's own work per frame sets the pace.\nWhat is left: the countryside, where over 800 MB were free, and the few long frames there.",
+   "why": "Tried in the city: no gain. What is left is the countryside, where more of the card is free.",
    "links": [
     "https://github.com/recompdev/tequila/pull/547"
    ]
@@ -1086,11 +1087,11 @@
    "worst": 761,
    "hitches": null,
    "order": 0,
-   "updated": "2026-12-31",
+   "updated": "2027-01-01",
    "name": "Tequila v1.1.0 with our changes, plus the recorder",
    "settings": "Build v110t. CARD_BUDGET=7200 LARP_PC_SPILL_FREE_MB=350 LARP_PC_FILES_BACK_MB=128 LARP_PC_LIST_USES=100 LARP_PC_STATIC_ANISO=0 LARP_PC_RENDER_PIPELINES=8192 NATIVE_VKD3D=vkd3d-wave (Elinchi's shader patch), MemorySwapMax=0 for the game, LARP_PC_FILES_TRACE",
    "runs": "",
-   "note": "v110b plus one thing: it writes down which textures the game asks for.\nAt the airport, driven through indoors, never under 28.9 fps. In play it felt great, without stutter. Mostly countryside, then the city and the port tunnel. The longest pauses, 0.7 and 0.8 seconds, came while shader programs were made.\nTried before on an 8-minute city drive: 29.7 fps, the same stretches without it 29.6."
+   "note": "v110b plus one thing: it writes down which textures the game asks for.\nAt the airport, driven through indoors, never under 28.9 fps. In play it felt great, without stutter. Mostly countryside, then the city and the port tunnel. The longest pauses, 0.7 and 0.8 seconds, came while shader programs were made.\nThen 36 minutes of fast city driving as a test: 29.0 fps, no driver errors, one pause of 0.6 seconds."
   }
  },
  "prs": {
@@ -1390,7 +1391,7 @@
   }
  },
  "prstatus": {
-  "checked": "2026-12-31",
+  "checked": "2027-01-01",
   "items": {
    "darner-1250": {
     "title": "[pr-performance][MULDER][memory] Native: cache evicted file textures in GPU-visible RAM",
@@ -1624,7 +1625,7 @@
     "title": "perf(native): add opt-in over-budget streamed texture step-down",
     "author": "Sinkleberg",
     "state": "closed",
-    "changed": "2026-12-31"
+    "changed": "2027-01-01"
    },
    "vkc-885": {
     "title": "perf(native): size NVIDIA shader heap by VRAM tier and keep smaller choices",
@@ -1648,33 +1649,33 @@
  },
  "loop": {
   "now": {
-   "step": 2,
-   "action": "City drive that records every texture the game asks for",
-   "updated": "2026-12-31",
+   "step": 12,
+   "action": "Rain forced to fall: does it show?",
+   "updated": "2027-01-01",
    "log": [
     {
-     "at": "2026-12-31",
-     "text": "Found: the card has over 800 MB free most of the time, but Tequila keeps only about 24 MB of textures in it. A fix is written, its test is queued."
+     "at": "2027-01-01",
+     "text": "The nightclub's place is known: a public map has it in the game's own numbers. A short visit at night is queued."
+    },
+    {
+     "at": "2027-01-01",
+     "text": "Keeping more textures: no gain on city laps, 29.2 against 29.3 fps. The card is too full there, and the reads hardly cost anything."
+    },
+    {
+     "at": "2027-01-01",
+     "text": "The rain pictures don't count: no rain was falling, the test set the weather wrongly. The next one forces it."
+    },
+    {
+     "at": "2027-01-01",
+     "text": "A player ran our memory test under Windows on a 3070: Windows brings nothing back onto a full card by priority, Linux does, at about 14 ms a block."
+    },
+    {
+     "at": "2027-01-01",
+     "text": "The texture test runs: ten fast city laps in one game, with the setting switched off and on."
     },
     {
      "at": "2026-12-31",
-     "text": "The airport holds 30 in play: driven through from end to end and a plane stolen, never under 28.9 fps. Three days ago it was 12 to 15."
-    },
-    {
-     "at": "2026-12-31",
-     "text": "The lamps in the port tunnel aren't broken: it's a wave of light, very likely meant so. BadmanMassive found it in another player's video too."
-    },
-    {
-     "at": "2026-12-31",
-     "text": "First recording works: 44 of the 51 GB of textures asked for in an 8-minute drive were repeats."
-    },
-    {
-     "at": "2026-12-31",
-     "text": "Our card keeps almost no texture that isn't on screen: about 3 MB on average, as the card is full."
-    },
-    {
-     "at": "2026-12-31",
-     "text": "The memory setting for textures (#541) is merged into Ememas07's version too."
+     "text": "The Windows comparison has to run again: that build compiled all its programs anew at each start, because our launcher leaves out the official setting against it. The rerun has our own fix in it."
     }
    ]
   },
@@ -1749,7 +1750,7 @@
    ]
   },
   "arch": {
-   "updated": "2026-12-31",
+   "updated": "2027-01-01",
    "layers": [
     {
      "name": "NVIDIA driver, open part",
@@ -1793,7 +1794,7 @@
        "card": "hang"
       },
       {
-       "t": "Moves a game's data off a full card, but only by what the game marks as important (measured 31 Dec)",
+       "t": "Moves a game's data off a full card, but only by what the game marks as important. Windows did not in the same test on the same card (1 Jan, one PC)",
        "card": "driver-moves",
        "url": "https://github.com/NVIDIA/open-gpu-kernel-modules/issues/1652"
       },
@@ -1846,7 +1847,7 @@
        "card": "texture-wait"
       },
       {
-       "t": "Which textures stay on the card",
+       "t": "Which textures stay on the card: keeping more of them brought nothing in the city (1 Jan)",
        "card": "memory-gate"
       },
       {
@@ -1952,50 +1953,6 @@
   },
   "plan": {
    "blocks": [
-    {
-     "id": "wk",
-     "title": "The fix for the shader that hangs over the sea: up to 24 starts",
-     "card": "hang",
-     "state": "stopped",
-     "day": "2026-12-31",
-     "ask": "Does the hang over the sea stay away when each point in that shader goes through its own lights only?",
-     "then": "24 clean, which happens by chance once in fifty: it goes into the build for play and to Tequila. A hang: the loops are not it, and what the shader is told to do is looked at next.",
-     "stop": "The first hang",
-     "note": "6 clean, the 7th hung in the same shader. The light loops are not the cause."
-    },
-    {
-     "id": "ab",
-     "title": "albiiced's stall fixes: with and without, two short drives each",
-     "card": "ememas-119",
-     "state": "done",
-     "day": "2026-12-31",
-     "ask": "Do long frames get rarer, or the fps higher, with #119 and #116 in our build?",
-     "then": "Yes: it goes into the next build. No: it stays out.",
-     "stop": "A hang or a crash",
-     "note": ""
-    },
-    {
-     "id": "wa",
-     "title": "Sea starts: how large is the job the card hangs on?",
-     "card": "hang",
-     "state": "stopped",
-     "day": "2026-12-31",
-     "ask": "When the card hangs over the sea, is the size of the job it was given garbage?",
-     "then": "Garbage: the fix is in what the job is given. Normal: the size is ruled out, the texture tables come next.",
-     "stop": "The first hang",
-     "note": "Hung on the 11th start. The job had a normal size: 78 groups."
-    },
-    {
-     "id": "pk",
-     "title": "More of the card for textures on the build in play now: short check",
-     "card": "card-room",
-     "state": "done",
-     "day": "2026-12-31",
-     "ask": "Does our build on v1.0.0 work with more of the card for textures?",
-     "then": "",
-     "stop": "The build or its tests fail",
-     "note": ""
-    },
     {
      "id": "ws",
      "title": "Sea starts: the buffers and textures picked by number, all emptied",
@@ -2132,7 +2089,7 @@
      "id": "fd5",
      "title": "City drive that records every texture the game asks for",
      "card": "texture-trace",
-     "state": "running",
+     "state": "done",
      "day": "2026-12-31",
      "ask": "How much less would the game have to read if the right textures stayed on the card?",
      "then": "Much less: a rule is trained on the recording and built. Little: better sorting of textures is not worth building, and the work goes to buffers and ray tracing data.",
@@ -2140,21 +2097,10 @@
      "note": ""
     },
     {
-     "id": "rn1",
-     "title": "Is there falling rain in the picture?",
-     "card": "rain",
-     "state": "planned",
-     "day": "2026-12-31",
-     "ask": "Do drops show in pictures taken in heavy rain, by day and by night?",
-     "then": "No: the drops' data is followed through the renderer. Yes: only light rain or the stream hides them, and that is tested next.",
-     "stop": "The weather doesn't change",
-     "note": ""
-    },
-    {
      "id": "bv3",
      "title": "The benchmark's three full runs",
      "card": "same-card-windows",
-     "state": "planned",
+     "state": "done",
      "day": "2026-12-31",
      "ask": "How fast is the same card on Linux, on the official v1.1.0, in three fixed scenes?",
      "then": "The numbers go to the Windows player's thread. The scene with the largest gap is where we look next.",
@@ -2165,11 +2111,66 @@
      "id": "kt1",
      "title": "Does keeping textures in the card's free memory help?",
      "card": "texture-trace",
-     "state": "planned",
-     "day": "2026-12-31",
+     "state": "done",
+     "day": "2027-01-01",
      "ask": "With textures kept while 500 MiB are free: fewer reads, less work for the card, fewer long frames?",
      "then": "Better, or level with fewer reads: a longer drive in the countryside, where there is more room. Worse: the rule needs to be smarter first.",
      "stop": "Driver errors",
+     "note": ""
+    },
+    {
+     "id": "rn1",
+     "title": "Is there falling rain in the picture?",
+     "card": "rain",
+     "state": "done",
+     "day": "2026-12-31",
+     "ask": "Do drops show in pictures taken in heavy rain, by day and by night?",
+     "then": "No: the drops' data is followed through the renderer. Yes: only light rain or the stream hides them, and that is tested next.",
+     "stop": "The weather doesn't change",
+     "note": ""
+    },
+    {
+     "id": "nc1",
+     "title": "Find the nightclub, for a test of flickering lamps",
+     "card": "terminal-shadows",
+     "state": "stopped",
+     "day": "2027-01-01",
+     "ask": "Where in the game's own coordinates is the club NINE1NINE?",
+     "then": "Found: a test inside it with the lamps in view. Not found: the place is logged at the next visit in play.",
+     "stop": "The pictures are taken",
+     "note": ""
+    },
+    {
+     "id": "rn3",
+     "title": "Rain forced to fall: does it show?",
+     "card": "rain",
+     "state": "running",
+     "day": "2027-01-01",
+     "ask": "Are there drops in the picture when the rain is forced to full strength?",
+     "then": "Drops: the weather is what fails, look at the rain fix. No drops: the drawing fails, build the one that counts mismatched buffers.",
+     "stop": "The weather doesn't change",
+     "note": ""
+    },
+    {
+     "id": "nc2",
+     "title": "The nightclub: does its inside load, do its lamps flicker?",
+     "card": "terminal-shadows",
+     "state": "planned",
+     "day": "2027-01-01",
+     "ask": "Is the inside of NINE1NINE there outside the mission?",
+     "then": "Yes: a short test that tells rhythm from flicker. No: wait for BadmanMassive's next visit.",
+     "stop": "The pictures are taken",
+     "note": ""
+    },
+    {
+     "id": "bv4",
+     "title": "The benchmark again, without compiling anew",
+     "card": "same-card-windows",
+     "state": "planned",
+     "day": "2027-01-01",
+     "ask": "How far is Linux behind Windows on a 3070 once saved programs are really used again?",
+     "then": "Runs 2 and 3 go into #410 beside mariofonsek's. The stops furthest behind are looked at first.",
+     "stop": "The scenes don't run",
      "note": ""
     }
    ]
