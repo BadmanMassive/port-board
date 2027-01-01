@@ -67,7 +67,7 @@
    "loop"
   ]
  },
- "saved": "2027-01-01T00:53:52Z",
+ "saved": "2027-01-01T02:23:01Z",
  "cards": {
   "base-101": {
    "col": "done",
@@ -102,6 +102,23 @@
    "note": "460 to 570 MiB of the card held nothing on the second terminal visit, measured before the ray tracing fix.\nCounted again from the logs on 31 Dec, on v1.0.1: only 130 to 170 MiB in the city, 90 to 360 elsewhere. The older figure probably counted blocks that are in use as a whole.\nThe code already fills the fullest block first. So there is little to win here for a big change.",
    "why": "130 to 170 MiB in the city at most, and the fix would be a big change.",
    "links": []
+  },
+  "card-programs": {
+   "col": "backlog",
+   "kind": "fix",
+   "pri": 1,
+   "order": 1,
+   "gain": 3,
+   "effort": 2,
+   "sure": 2,
+   "helps": "fps",
+   "updated": "2027-01-01",
+   "title": "Shaders held ready fill the card on Linux",
+   "note": "Tequila keeps up to 12,288 shader programs ready and chooses that number by the PC's memory. On Linux they also take room on the card: 300 MiB for about 7,000 of them (30 December), and by the comparison with Windows perhaps more.\nIt costs 3 fps in fast city laps (31 December). With 8,192 nothing has to wait, so that is what our builds use.\nIdeas: choose the number by the card under Linux, and offer that to Tequila. Then find out whether a program can wait in normal RAM until its first use.\nFirst the benchmark with our settings has to show what the room is worth.",
+   "why": "Every Linux player with an 8 GB card has it. 3 fps measured.",
+   "links": [
+    "https://github.com/recompdev/tequila/issues/410"
+   ]
   },
   "card-room": {
    "col": "done",
@@ -182,12 +199,12 @@
    "col": "backlog",
    "kind": "feature",
    "pri": 3,
-   "order": 12,
+   "order": 14,
    "gain": 1,
    "effort": 3,
    "sure": 1,
    "helps": "picture",
-   "updated": "2026-12-31",
+   "updated": "2027-01-01",
    "title": "DLSS 5",
    "note": "Measure its card memory first.\nThe base is there now. After frame generation, as both need the same free memory.",
    "why": "Needs card memory that we don't have to spare.",
@@ -489,6 +506,24 @@
     "https://github.com/recompdev/tequila/pull/449"
    ]
   },
+  "mesh-pack": {
+   "col": "backlog",
+   "kind": "issue",
+   "pri": 1,
+   "order": 4,
+   "gain": 1,
+   "effort": 1,
+   "sure": 3,
+   "helps": "fps",
+   "updated": "2027-01-01",
+   "title": "Packed mesh data, switched off in v1.1.0",
+   "note": "Mesh programs can hand small numbers on two at a time, which leaves more room on the card. Tequila had this on up to v1.0.0 and switched it off in v1.1.0.\nnapfkuchen1 measured 3.5 % more fps with it on an RTX 2080, MagdalenaBaie 1.3 % on an RTX 3070, both on Windows and without faults in the picture.\nNext: the same on Linux, in fast city laps, off and on in turn.",
+   "why": "One switch. +1.3 % on a 3070 and +3.5 % on a 2080, both on Windows.",
+   "links": [
+    "https://github.com/recompdev/tequila/issues/586",
+    "https://github.com/recompdev/tequila/pull/591"
+   ]
+  },
   "method": {
    "col": "backlog",
    "kind": "upstream",
@@ -501,6 +536,24 @@
    "links": [
     "https://github.com/recompdev/tequila/pull/341",
     "https://github.com/recompdev/tequila/issues/264"
+   ]
+  },
+  "native-linux": {
+   "col": "leads",
+   "kind": "lead",
+   "pri": 2,
+   "order": 2,
+   "gain": 2,
+   "effort": 3,
+   "sure": 1,
+   "helps": "smooth",
+   "updated": "2027-01-01",
+   "title": "Tequila as a real Linux program, without Wine",
+   "note": "debra-morgan offers it to Tequila (#594, 1 January): a launcher loads the game and answers its Windows calls itself, with parts ported from PengVIn. Tested by them on one PC with an RTX 4090, where it runs about as well as through Proton.\nvkd3d-proton still turns DirectX into Vulkan there, as it does for us. So it doesn't change how textures move on and off the card, which is what limits us. It could save processor time and memory, and it would give Linux its own version of Tequila.\nIt leaves out one thing because of a crash our open fix #554 removes.\nOver 100,000 lines: to be read before we build it. First what Tequila's makers say to it.",
+   "why": "Ends the need for Wine, but not yet faster by its makers' own word.",
+   "links": [
+    "https://github.com/recompdev/tequila/issues/594",
+    "https://github.com/recompdev/tequila/pull/593"
    ]
   },
   "need-check": {
@@ -550,13 +603,13 @@
   "one-buffer": {
    "col": "backlog",
    "kind": "fix",
-   "pri": 2,
-   "order": 7,
+   "pri": 3,
+   "order": 8,
    "gain": 2,
    "effort": 2,
    "sure": 1,
    "helps": "fps",
-   "updated": "2026-12-31",
+   "updated": "2027-01-01",
    "title": "One work buffer for ray tracing builds in place of six, after Darner",
    "note": "By Avngr001, about 170 lines, merged in Darner. Saved 160 MiB in an apartment on an RX 6600.\nTequila has its own version of these buffers. First look up how large they get on our card.",
    "why": "Up to 160 MiB on an RX 6600. How much it is here has to be looked up first.",
@@ -588,15 +641,14 @@
    "order": 3,
    "gain": 2,
    "effort": 2,
-   "sure": 3,
+   "sure": 2,
    "helps": "picture",
    "updated": "2027-01-01",
-   "title": "Falling rain can't be seen",
-   "note": "No falling rain, though the game says it rains, the road looks wet and cars throw up spray. Seen on 30 Dec, and on v1.1.0 on 31 Dec: by the log it rained in the city for four and a half minutes, and not one drop showed.\nThe older renderer had a fault like this on Windows (#5): the drops' data comes as one kind of buffer and the program reads it as another, so it got an empty one.\nA lead from the code, not tested: the new renderer never compares the two kinds. Windows may let that pass, while the layer for Linux keeps them apart. Then rain would be missing on Linux only.\nA first test took pictures, but its weather was set wrongly and no rain was falling.\nNext: rain forced to full strength with the trainer, beside the same place dry. Drops in the picture mean the weather fails, no drops mean the drawing does.",
-   "why": "Confirmed in play, and rain is part of the game's look.",
+   "title": "Falling rain is too thin to see",
+   "note": "No falling rain in play, though the road looks wet and cars throw up spray.\nTested on 1 January with the rain forced to full strength: it is drawn. There are splashes and drops on cars, but the streaks are about a pixel wide and show only under a lamp at night.\nLikely cause: the card draws a smaller picture, which DLSS enlarges. Most drops are thinner than a pixel of it and fall apart.\nLumice found and solved this in Warp: no drop is drawn thinner than one and a half pixels, and it gets fainter to match.\nThe fix is now written for Tequila, with credit, and can be switched while the game runs. Next: build it and compare the same place with it off and on.",
+   "why": "The cause is likely known and another project has the fix.",
    "links": [
-    "https://git.gtahub.st/Lumice/warp",
-    "https://github.com/recompdev/tequila/pull/5"
+    "https://git.gtahub.st/Lumice/warp"
    ]
   },
   "ram-shelf": {
@@ -620,13 +672,19 @@
    "col": "backlog",
    "kind": "test",
    "pri": 1,
-   "order": 3,
+   "order": 0,
+   "gain": 3,
+   "effort": 2,
    "sure": 2,
-   "updated": "2026-12-31",
+   "helps": "fps",
+   "updated": "2027-01-01",
    "title": "The same card on Windows and Linux, side by side",
-   "note": "mariofonsek has run Tequila's own benchmark on an RTX 3070 under Windows (Tequila #410): 52 to 53 fps in the city, 52 in crowds, 56 in the glides.\nOur first three full runs came out at 49 to 50, 48 and 51. They don't count yet: that build compiled all its programs anew at every start. The official Linux start script has a setting against it, our launcher leaves it out, so this was our mistake.\nNext: three runs of the same build with our own fix for saved programs. Then both sides go into #410.\nFurthest behind so far: the first crowd (39 fps) and the river bridge (45).\nThe processors differ, so the logs have to show whether card or processor sets the limit.",
-   "why": "",
-   "links": []
+   "note": "mariofonsek ran Tequila's own benchmark on an RTX 3070 under Windows (Tequila #410): 53.2 to 53.4 fps overall.\nOurs with the same settings on 1 January, with saved programs really used again: 48.1 and 47.5. Linux is about 10 % behind. Furthest behind: the first crowd (34 against 44 to 46) and the river bridge (41 against 50).\nThe card works all the time at every stop, so the processor is not the brake.\nThe cause looks like memory: the same game takes about 500 to 600 MiB more of the card here. So Tequila keeps 430 to 460 MiB of textures in normal RAM, which the card reads slowly. On Windows none are kept there.\nSuspect for the extra memory: shader programs held ready. With half as many, the card had more room and the first crowd ran at 39 fps.\nNext: the same benchmark with our own settings: a higher limit, more of it for textures, fewer programs held ready.",
+   "why": "The reason Windows is ahead, and we have settings against it.",
+   "links": [
+    "https://github.com/recompdev/tequila/issues/410",
+    "https://github.com/recompdev/tequila/pull/541"
+   ]
   },
   "shadow-copies": {
    "col": "done",
@@ -706,7 +764,7 @@
    "updated": "2027-01-01",
    "look": "2027-01-07",
    "title": "Lamps flicker in the terminal, the club and at night",
-   "note": "The port tunnel is off this list: a video of 31 Dec shows a wave of light that runs through it every 1.7 seconds, smoothly and in order. That is very likely how the game means it. Our reading of 30 Dec, a fault, was wrong: six pictures in 3 seconds were too few to see a wave.\nStill open: flicker in the airport terminal, in the club and on a night mission, all seen on builds before v1.1.0.\nTwo minutes in the airport terminal in play on v1.1.0 (31 Dec, daytime): no flicker reported. The club and a night mission are still to come.\nNext: the club. It is NINE1NINE, from the mission Day Release, and a public map (Leonida Atlas) gives its place in the game's own numbers. A short run goes there at night and takes pictures in quick succession. Not known: whether the inside is there outside the mission.",
+   "note": "The port tunnel is off this list: a video of 31 Dec shows a wave of light that runs through it every 1.7 seconds, smoothly and in order. That is very likely how the game means it. Our reading of 30 Dec, a fault, was wrong: six pictures in 3 seconds were too few to see a wave.\nStill open: flicker in the airport terminal, in the club and on a night mission, all seen on builds before v1.1.0.\nTwo minutes in the airport terminal in play on v1.1.0 (31 Dec, daytime): no flicker reported. The club and a night mission are still to come.\nThe club can be tested: its inside loads outside the mission (1 January). Over three and a half seconds its lamps were steady, but the card had 800 MiB free, and the flicker on older builds came with a full card.\nNext: two minutes of fast city to fill the card, then the club, the terminal and the club again at night.",
    "why": "Seen on older builds only. Not seen again on v1.1.0 so far.",
    "links": [
     "https://git.gtahub.st/ClemEsBot1/vodka-continued/pulls/754",
@@ -714,7 +772,7 @@
     "https://github.com/recompdev/tequila/issues/249",
     "https://git.gtahub.st/TrustNo1/Darner/issues/1297"
    ],
-   "waits": "A short visit to the nightclub at night"
+   "waits": "A visit to the nightclub with a full card"
   },
   "texture-trace": {
    "col": "backlog",
@@ -1649,10 +1707,34 @@
  },
  "loop": {
   "now": {
-   "step": 12,
-   "action": "Rain forced to fall: does it show?",
+   "step": 3,
+   "action": "",
    "updated": "2027-01-01",
    "log": [
+    {
+     "at": "2027-01-01",
+     "text": "Against Windows on the same card: 48 fps to 53. The cause looks like room on the card: here 450 MiB of textures are pushed out to normal RAM, on Windows none."
+    },
+    {
+     "at": "2027-01-01",
+     "text": "debra-morgan has Tequila running on Linux without Wine, on par with Proton. It goes on the list of leads."
+    },
+    {
+     "at": "2027-01-01",
+     "text": "The benchmark build is ready and its first run has started."
+    },
+    {
+     "at": "2027-01-01",
+     "text": "The rain fix is written for Tequila and waits for its build. A new project, Xiaohu, credits our guard against endless loops."
+    },
+    {
+     "at": "2027-01-01",
+     "text": "The nightclub loads outside its mission, so it can be tested. Its lamps were steady on a card with room to spare; next with a full one."
+    },
+    {
+     "at": "2027-01-01",
+     "text": "Rain is drawn after all, but the drops are so thin that they only show under a lamp at night. Warp has a fix for exactly this."
+    },
     {
      "at": "2027-01-01",
      "text": "The nightclub's place is known: a public map has it in the game's own numbers. A short visit at night is queued."
@@ -1660,22 +1742,6 @@
     {
      "at": "2027-01-01",
      "text": "Keeping more textures: no gain on city laps, 29.2 against 29.3 fps. The card is too full there, and the reads hardly cost anything."
-    },
-    {
-     "at": "2027-01-01",
-     "text": "The rain pictures don't count: no rain was falling, the test set the weather wrongly. The next one forces it."
-    },
-    {
-     "at": "2027-01-01",
-     "text": "A player ran our memory test under Windows on a 3070: Windows brings nothing back onto a full card by priority, Linux does, at about 14 ms a block."
-    },
-    {
-     "at": "2027-01-01",
-     "text": "The texture test runs: ten fast city laps in one game, with the setting switched off and on."
-    },
-    {
-     "at": "2026-12-31",
-     "text": "The Windows comparison has to run again: that build compiled all its programs anew at each start, because our launcher leaves out the official setting against it. The rerun has our own fix in it."
     }
    ]
   },
@@ -1954,50 +2020,6 @@
   "plan": {
    "blocks": [
     {
-     "id": "ws",
-     "title": "Sea starts: the buffers and textures picked by number, all emptied",
-     "card": "hang",
-     "state": "done",
-     "day": "2026-12-31",
-     "ask": "Does the card still hang when the shader can't touch any buffer or texture picked by number?",
-     "then": "It hangs: they are not the cause. It stays clean: they are, and buffers and textures are tested apart next.",
-     "stop": "The first hang",
-     "note": "24 of 24 clean. By luck that happens in about 3 of 100 cases."
-    },
-    {
-     "id": "ag",
-     "title": "City laps: textures the game asked for longest ago leave the card first",
-     "card": "memory-gate",
-     "state": "done",
-     "day": "2026-12-31",
-     "ask": "Does it help to put the textures beside the card that the engine asked for longest ago, instead of the emptiest block?",
-     "then": "Yes: it is stacked on the build in play and gets an hour-long test. No: the wish is no measure of use, and the driver's own moving by priority is tried next.",
-     "stop": "The build or its tests fail, or the first measure shows nothing",
-     "note": "No gain: 28.5 fps with the new rule, 28.9 with the old, and more long frames. It stays off."
-    },
-    {
-     "id": "wb",
-     "title": "Sea starts: only the buffers emptied",
-     "card": "hang",
-     "state": "done",
-     "day": "2026-12-31",
-     "ask": "Is it one of the 53 buffers that hangs the card?",
-     "then": "Clean: a buffer, and we look at how their memory is given back. It hangs: one of the 8 textures.",
-     "stop": "The first hang",
-     "note": ""
-    },
-    {
-     "id": "wr",
-     "title": "Tequila v1.1.0-rc1 with the start fix: does it start, and does it hang over the sea?",
-     "card": "base-101",
-     "state": "done",
-     "day": "2026-12-31",
-     "ask": "Does the hang over the sea still come with the new version?",
-     "then": "24 clean starts: our build moves to v1.1.0. A hang: the new version doesn't cure it, and the search in v1.0.1 goes on.",
-     "stop": "The first hang",
-     "note": ""
-    },
-    {
      "id": "tn",
      "title": "The port tunnel: find the place and see the lamps flash in a test",
      "card": "terminal-shadows",
@@ -2144,7 +2166,7 @@
      "id": "rn3",
      "title": "Rain forced to fall: does it show?",
      "card": "rain",
-     "state": "running",
+     "state": "done",
      "day": "2027-01-01",
      "ask": "Are there drops in the picture when the rain is forced to full strength?",
      "then": "Drops: the weather is what fails, look at the rain fix. No drops: the drawing fails, build the one that counts mismatched buffers.",
@@ -2155,7 +2177,7 @@
      "id": "nc2",
      "title": "The nightclub: does its inside load, do its lamps flicker?",
      "card": "terminal-shadows",
-     "state": "planned",
+     "state": "done",
      "day": "2027-01-01",
      "ask": "Is the inside of NINE1NINE there outside the mission?",
      "then": "Yes: a short test that tells rhythm from flicker. No: wait for BadmanMassive's next visit.",
@@ -2166,18 +2188,110 @@
      "id": "bv4",
      "title": "The benchmark again, without compiling anew",
      "card": "same-card-windows",
-     "state": "planned",
+     "state": "done",
      "day": "2027-01-01",
      "ask": "How far is Linux behind Windows on a 3070 once saved programs are really used again?",
      "then": "Runs 2 and 3 go into #410 beside mariofonsek's. The stops furthest behind are looked at first.",
      "stop": "The scenes don't run",
      "note": ""
+    },
+    {
+     "id": "rn4",
+     "title": "Rain with drops at least a pixel and a half wide",
+     "card": "rain",
+     "state": "planned",
+     "day": "2027-01-01",
+     "ask": "Can the falling rain be seen by day once no drop is thinner than 1.5 pixels, and what does it cost?",
+     "then": "Seen and under 0.3 ms: into the next proposed build and offered to Tequila with credit to Lumice. Not seen: the weather's own strength is looked at.",
+     "stop": "rain.pack is refused",
+     "note": ""
+    },
+    {
+     "id": "bv5",
+     "title": "The benchmark with our own build and settings",
+     "card": "same-card-windows",
+     "state": "planned",
+     "day": "2027-01-01",
+     "ask": "Does more room on the card close the gap to Windows at the bridge and in the first crowd?",
+     "then": "Yes: the spill rule (#541) is the fix, with these figures as its proof. No: look for what else takes 600 MiB more of the card under Linux.",
+     "stop": "The scenes don't run",
+     "note": ""
+    },
+    {
+     "id": "nc3",
+     "title": "The nightclub with a full card: do its lamps flicker?",
+     "card": "terminal-shadows",
+     "state": "planned",
+     "day": "2027-01-01",
+     "ask": "Do lamps in the club or the terminal jump in brightness once two minutes of fast city have filled the card?",
+     "then": "Yes: the same with one suspect switched off at a time. No: taken off the list for v1.1.0 unless it shows again in play.",
+     "stop": "The drive does not fill the card",
+     "note": ""
+    },
+    {
+     "id": "mp1",
+     "title": "Packed mesh data on again: is the picture made faster?",
+     "card": "mesh-pack",
+     "state": "planned",
+     "day": "2027-01-01",
+     "ask": "Does LARP_MESH_PACK=1 save card time in fast city laps on our 3070 under Linux?",
+     "then": "Any gain in both pairs: on in the next proposed build, and our figures go into #586. None: it stays off.",
+     "stop": "Broken geometry or a driver error",
+     "note": ""
     }
    ]
   },
   "news": {
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "items": [
+    {
+     "at": "2027-01-01",
+     "proj": "tequila",
+     "title": "Tequila runs on Linux without Wine or Proton",
+     "text": "Some of it comes from PengVIn. On their RTX 4090 it runs about as well as through Proton; no other card is tested.",
+     "us": "Worth following closely: this could become the normal way to play on Linux. Graphics still go through vkd3d-proton, so our card's memory limit stays. Our start fix (#554) solves one of the crashes they work around.",
+     "url": "https://github.com/recompdev/tequila/issues/594"
+    },
+    {
+     "at": "2027-01-01",
+     "proj": "nvidia",
+     "title": "How NVIDIA's driver comes to refuse memory, caught on real hardware",
+     "text": "raulet-dev recorded the driver on an RTX 5070 Ti with Diablo IV. A game gives back part of a memory block, the driver keeps a remnant of it in one of its lists, and the next request for that address is refused. maseckt had predicted this order from a test without a card.",
+     "us": "Our driver carries the patch from this thread, and our recent runs are free of them. A full fix is now easier to write.",
+     "url": "https://github.com/NVIDIA/open-gpu-kernel-modules/pull/1542#issuecomment-8270476980"
+    },
+    {
+     "at": "2027-01-01",
+     "proj": "xiaohu",
+     "title": "Another port uses our guard against endless loops",
+     "text": "Xiaohu is a port for Windows, a fork of VIctory, with its own frame generation by a small neural network. Its list of credits names BadmanMassive for pull request #465, the guard for two programs that could run for ever, which came from Darner.",
+     "us": "We follow it from now on. Its table gives an RTX 3070 20 to 33 frames a second in the city with ray tracing.",
+     "url": "https://github.com/larpxiaohu/xiaohu-launcher/blob/HEAD/CREDITS.md"
+    },
+    {
+     "at": "2027-01-01",
+     "proj": "vkc",
+     "title": "A full Vulkan renderer for newer Radeon cards",
+     "text": "akswfwq offers Vodka Continued a second way to draw: on a Radeon RX 9000 the card runs the console's own shader code, adapted to it, in place of a translation. In two scenes at 1440p that gave about 10 % more frames a second. It is off unless switched on.",
+     "us": "Not for NVIDIA cards: their chips cannot run code made for AMD's. It shows what the translation costs on a card that is close to the console's.",
+     "url": "https://git.gtahub.st/ClemEsBot1/vodka-continued/pulls/1169"
+    },
+    {
+     "at": "2027-01-01",
+     "proj": "tequila",
+     "title": "A switch that was turned off in v1.1.0 is worth a little speed",
+     "text": "napfkuchen1 measured 3.5 % more frames a second on an RTX 2080 with mesh data packed two values at a time. MagdalenaBaie measured 1.3 % on an RTX 3070. Neither saw a fault in the picture. Tequila had turned it off in v1.1.0 without naming a reason.",
+     "us": "Our build lost it too.",
+     "url": "https://github.com/recompdev/tequila/issues/586"
+    },
+    {
+     "at": "2026-12-31",
+     "proj": "tequila",
+     "title": "Windows does not bring memory back to the card by priority",
+     "text": "MagdalenaBaie ran our small test on Windows 11 with an RTX 3070. None of 48 blocks came back to the card when they were given a higher priority. On Linux all 24 did, in about 14 thousandths of a second each.",
+     "us": "A tool Linux has and Windows does not. Code that relies on it has to be switched on for Linux alone.",
+     "url": "https://github.com/recompdev/tequila/issues/393"
+    },
     {
      "at": "2026-12-31",
      "proj": "nvidia",
