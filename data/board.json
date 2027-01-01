@@ -67,7 +67,7 @@
    "loop"
   ]
  },
- "saved": "2027-01-01T17:32:09Z",
+ "saved": "2027-01-01T17:35:21Z",
  "cards": {
   "base-101": {
    "col": "done",
@@ -1470,8 +1470,23 @@
    "updated": "2027-01-01",
    "name": "Tequila with the lent-picture repair (v110x)",
    "settings": "Build v110x = v110q plus the repair, switch LARP_PC_VIEWS_GIVEN.",
-   "runs": "Runs GV1 to GV4",
-   "note": "Built on 1 January and passed its card test. It writes a lent picture into every copy of the picture table, the suspected root of the hang. 48 jumps into the city are running."
+   "runs": "Runs GV1 and GV2",
+   "note": "Built on 1 January to test a suspected root of the hang. It passed its card test, but without the check in the shader the card was lost in the second run."
+  },
+  "v110y-7200": {
+   "status": "playing",
+   "minutes": 0,
+   "fps": null,
+   "card": null,
+   "errors": null,
+   "worst": null,
+   "hitches": null,
+   "order": 0,
+   "updated": "2027-01-01",
+   "name": "Tequila v1.1.0 with our changes, the hang check and two memory savings (v110y)",
+   "settings": "Build v110y = v110t plus the hang check (Tequila #658), two ray tracing memory savings (#153 and #154) and LARP_MESH_PACK=1, with LARP_PC_VIEWS_GIVEN=0. Otherwise as v110t: Build v110t. CARD_BUDGET=7200 LARP_PC_SPILL_FREE_MB=350 LARP_PC_FILES_BACK_MB=128 LARP_PC_LIST_USES=100 LARP_PC_STATIC_ANISO=0 LARP_PC_RENDER_PIPELINES=8192 NATIVE_VKD3D=vkd3d-wave (Elinchi's shader patch), MemorySwapMax=0 for the game, LARP_PC_FILES_TRACE",
+   "runs": "Runs YL2M and YL3M",
+   "note": "In fast city laps about 36 fps in both runs, against about 31 in the one run of the build before it (v110t), and the card worked about 27 to 28 ms a frame instead of 29 to 34. No driver error line. The older build was run only once and first, so drift isn't ruled out, and which change brings the gain is not taken apart.\nOnly laps so far: the hour-long test is still to come."
   }
  },
  "prs": {
@@ -2100,6 +2115,10 @@
    "log": [
     {
      "at": "2027-01-01",
+     "text": "City laps: the new build did about 36 fps against about 31 for the one before it. Its hour-long test is still to come."
+    },
+    {
+     "at": "2027-01-01",
      "text": "The city laps of the next build are over after three runs. The test queue pauses."
     },
     {
@@ -2125,10 +2144,6 @@
     {
      "at": "2027-01-01",
      "text": "The next build to play on is built. Its card tests are running."
-    },
-    {
-     "at": "2027-01-01",
-     "text": "The pause is over. The queue goes on with the next build: build and card tests first."
     }
    ]
   },
