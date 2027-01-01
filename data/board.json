@@ -67,7 +67,7 @@
    "loop"
   ]
  },
- "saved": "2027-01-01T18:49:23Z",
+ "saved": "2027-01-01T18:51:06Z",
  "cards": {
   "base-101": {
    "col": "done",
@@ -2665,11 +2665,35 @@
    "items": [
     {
      "at": "2027-01-01",
+     "proj": "Darner",
+     "title": "A Darner release uses 700 to 800 MB more card memory on an 8 GB card, says a report",
+     "text": "On a 3070 Laptop with identical settings, v2026.12.30.01 peaked at 7,682 MB against about 6,900 for the release before, with out-of-memory lines. One report on Windows, no answer read yet.",
+     "us": "Worth watching before anything else is taken over from that release.",
+     "url": "https://git.gtahub.st/TrustNo1/Darner/issues/1470"
+    },
+    {
+     "at": "2027-01-01",
+     "proj": "VODKA Continued",
+     "title": "Open change: a streamed texture can overwrite a slot the card is still reading",
+     "text": "Their Native renderer gets a descriptor heap of its own per frame. The authors say it may explain some device losses, but that the cause is not confirmed.",
+     "us": "The same kind of fault as the ones we have been chasing.",
+     "url": "https://git.gtahub.st/ClemEsBot1/vodka-continued/pulls/1118"
+    },
+    {
+     "at": "2027-01-01",
      "proj": "Tequila",
      "title": "Another RTX 3070: frame generation causes the deep drops once the card is full",
      "text": "On Linux with 700 MiB of the card held by another program, frame generation 2x gave drops to about 12 to 14 fps at the slowest place; with it off, about 27 to 33 fps. One PC, few runs.",
      "us": "The tester also reports that our start fix (#554) gets 1.1.0 running there.",
      "url": "https://github.com/recompdev/tequila/issues/410#issuecomment-8287544042"
+    },
+    {
+     "at": "2027-01-01",
+     "proj": "Mandy",
+     "title": "Mandy makes thick mist cheaper on NVIDIA cards",
+     "text": "The march through the fog costs up to a quarter less by the author's measure; it was not measured again when merged.",
+     "us": "Only weather with thick mist would gain.",
+     "url": "https://git.getmandy.ch/Mandy/Mandy/pulls/4434"
     },
     {
      "at": "2027-01-01",
@@ -3114,9 +3138,9 @@
     {
      "at": "2026-12-30",
      "proj": "hhaddaoui/tequila",
-     "title": "A Tequila fork gives ray tracing more room at Low, naming us as co-author",
-     "text": "At Low, structures past 250 MiB were dropped and asked for again every frame in the crowded airport terminal. The fork raises the room to 500 MiB, ported from Darner (PR #1392, by Avngr001); cards under 7 GiB keep the old figure.",
-     "us": "The commit lists BadmanMassive as co-author.",
+     "title": "A Tequila fork carries over our ray tracing room change (#450)",
+     "text": "At Low, the fork raises the room for ray tracing structures from 250 to 500 MiB. It is a carry-over of our #450, taken from Darner (#1392), which is already in v1.1.0.",
+     "us": "Nothing to do: both our builds have it.",
      "url": "https://github.com/hhaddaoui/tequila/commit/e861afa0ff9951675461770a64b36e77750bc798"
     },
     {
