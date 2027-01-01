@@ -67,7 +67,7 @@
    "loop"
   ]
  },
- "saved": "2027-01-01T16:00:40Z",
+ "saved": "2027-01-01T16:16:53Z",
  "cards": {
   "base-101": {
    "col": "done",
@@ -929,7 +929,7 @@
    "helps": "smooth",
    "updated": "2027-01-01",
    "title": "Keep the shader programs under 508 MB, and 512 MB of the card come free",
-   "note": "NVIDIA's driver keeps shader programs in a store that doubles when full. The game needs just over 508 MB and pays for 1,020 MB.\nNext: measure how large each program is, then leave out or merge the largest. Not known: how full the last piece is.\nIt is now also the first suspect for the 5 % behind Windows (card 'The same card on Windows and Linux').",
+   "note": "NVIDIA's driver keeps shader programs in a store that doubles when full. The game needs just over 508 MB and pays for 1,020 MB.\nNext: measure how large each program is, then leave out or merge the largest. Not known: how full the last piece is.\nIt is now also the first suspect for the 5 % behind Windows (card 'The same card on Windows and Linux').\nChatGPT, 1 January, not checked: Native render/preload.rs:3–11 describes two drives needing 837 of 3,670 unlisted compute pipelines, about one in sixty familiar graphics variants and one in several hundred others. Its memory example uses a 4080. Lines 306–325 prioritise compute among additional candidates. JW4 native.log.zst shows 6,144 prepared before play and zero neighbouring guesses on both sides of the 512 MiB step. That separate predictor is a poor suspect for JW4. FINDINGS 212 already rules out a simple lower cap as a cure. Hypothesis: expensive, seldom-used speculative startup programs may consume disproportionately much of the store. Preparing fewer risks restoring stalls. Next: alongside the planned program-size measurement, separate previously drawn programs from speculative startup additions. Compare their estimated bytes with actual use in existing drive histories. Drop this if unused additions are too small to avoid the step, or the necessary programs alone cross it.",
    "why": "Staying under the step would free 512 MB of the card.",
    "links": []
   },
