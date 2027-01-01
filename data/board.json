@@ -67,7 +67,7 @@
    "loop"
   ]
  },
- "saved": "2027-01-01T20:54:57Z",
+ "saved": "2027-01-01T21:05:28Z",
  "cards": {
   "base-101": {
    "col": "done",
@@ -930,7 +930,7 @@
    "helps": "smooth",
    "updated": "2027-01-01",
    "title": "Keep the shader programs under 508 MB, and 512 MB of the card come free",
-   "note": "NVIDIA's driver keeps shader programs in a store that doubles when full. The game needs just over 508 MB and pays for 1,020 MB.\nNext: measure how large each program is, then leave out or merge the largest. Not known: how full the last piece is.\nIt is now also the first suspect for the 5 % behind Windows (card 'The same card on Windows and Linux').\nChatGPT, 1 January, not checked: Native render/preload.rs:3–11 describes two drives needing 837 of 3,670 unlisted compute pipelines, about one in sixty familiar graphics variants and one in several hundred others. Its memory example uses a 4080. Lines 306–325 prioritise compute among additional candidates. JW4 native.log.zst shows 6,144 prepared before play and zero neighbouring guesses on both sides of the 512 MiB step. That separate predictor is a poor suspect for JW4. FINDINGS 212 already rules out a simple lower cap as a cure. Hypothesis: expensive, seldom-used speculative startup programs may consume disproportionately much of the store. Preparing fewer risks restoring stalls. Next: alongside the planned program-size measurement, separate previously drawn programs from speculative startup additions. Compare their estimated bytes with actual use in existing drive histories. Drop this if unused additions are too small to avoid the step, or the necessary programs alone cross it.\nChecked on 1 January: the figures are right (837 of 3,670 guessed compute programs were wanted in two long drives). Taken: the size measurement now also says which programs are ever used.",
+   "note": "NVIDIA's driver keeps shader programs in a store that doubles when full. The game needs just over 508 MB and pays for 1,020 MB.\nNext: measure how large each program is, then leave out or merge the largest. Not known: how full the last piece is.\nIt is now also the first suspect for the 5 % behind Windows (card 'The same card on Windows and Linux').\nChatGPT, 1 January, not checked: Native render/preload.rs:3–11 describes two drives needing 837 of 3,670 unlisted compute pipelines, about one in sixty familiar graphics variants and one in several hundred others. Its memory example uses a 4080. Lines 306–325 prioritise compute among additional candidates. JW4 native.log.zst shows 6,144 prepared before play and zero neighbouring guesses on both sides of the 512 MiB step. That separate predictor is a poor suspect for JW4. FINDINGS 212 already rules out a simple lower cap as a cure. Hypothesis: expensive, seldom-used speculative startup programs may consume disproportionately much of the store. Preparing fewer risks restoring stalls. Next: alongside the planned program-size measurement, separate previously drawn programs from speculative startup additions. Compare their estimated bytes with actual use in existing drive histories. Drop this if unused additions are too small to avoid the step, or the necessary programs alone cross it.\nChecked on 1 January: the figures are right (837 of 3,670 guessed compute programs were wanted in two long drives). Taken: the size measurement now also says which programs are ever used.\nThe tool that measures the shader sizes is built (1 January). The measuring run comes next.",
    "why": "Staying under the step would free 512 MB of the card.",
    "links": []
   },
@@ -1761,15 +1761,15 @@
    "proj": "vkc",
    "num": 644,
    "use": "inuse",
-   "why": "The original of a teleport crash fix in u6 and in our #332.",
-   "updated": "2026-12-29"
+   "why": "The original of a teleport crash fix in u6 and in our #332. Closed without merging on 1 January; we have the fix already.",
+   "updated": "2027-01-01"
   },
   "vkc-645": {
    "proj": "vkc",
    "num": 645,
    "use": "inuse",
-   "why": "The original of a loading crash fix in u6 and in our #332.",
-   "updated": "2026-12-29"
+   "why": "The original of a loading crash fix in u6 and in our #332. Closed without merging on 1 January; we have the fix already.",
+   "updated": "2027-01-01"
   },
   "vkc-739": {
    "proj": "vkc",
@@ -2116,6 +2116,10 @@
    "log": [
     {
      "at": "2027-01-01",
+     "text": "A further picture comparison runs: both builds on the same slow camera move in a forest."
+    },
+    {
+     "at": "2027-01-01",
      "text": "The picture test is through: all three versions look the same on still views. The lamp-shadow experiment is tested on the card next."
     },
     {
@@ -2141,10 +2145,6 @@
     {
      "at": "2027-01-01",
      "text": "A new idea for the root of the city hang, not shown yet. A cheap check of it comes after the next build's hour-long test."
-    },
-    {
-     "at": "2027-01-01",
-     "text": "Another player's log shows that their crash at start is the one our open fix cures (Tequila #554)."
     }
    ]
   },
