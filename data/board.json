@@ -67,7 +67,7 @@
    "loop"
   ]
  },
- "saved": "2027-01-01T18:13:11Z",
+ "saved": "2027-01-01T18:47:44Z",
  "cards": {
   "base-101": {
    "col": "done",
@@ -1726,7 +1726,7 @@
    "proj": "tequila",
    "num": 554,
    "use": "ours",
-   "why": "v1.1.0 came out with a check that ends the new renderer while it starts on Linux. This is our fix for it. In Ememas07's version since 31 Dec (#130); still open here. Confirmed on two other PCs.",
+   "why": "v1.1.0 came out with a check that ends the new renderer while it starts on Linux. This is our fix for it. In Ememas07's version since 31 Dec (#130); still open here. Confirmed on two other PCs. On one of them it started 23 of 23 times with the fix.",
    "updated": "2027-01-01"
   },
   "tequila-571": {
