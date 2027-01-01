@@ -67,7 +67,7 @@
    "loop"
   ]
  },
- "saved": "2027-01-01T21:36:22Z",
+ "saved": "2027-01-01T21:37:15Z",
  "cards": {
   "base-101": {
    "col": "done",
@@ -197,6 +197,26 @@
    "note": "From ChatGPT, 1 January. Not checked yet.\nNVIDIA describes a single rotation that can tighten the boxes used to search a city for ray hits. It helps only if enough nearby objects face similar directions. Tequila can already save the instance data when available. See tequila-pr at 156812b6, native/crates/tequila-pc/src/render/structures.rs:1000–1005. A real change would have to transform rays and instances consistently. No local gain is known.\nNext: Check a crowded street and a slower benchmark stop using existing instance captures if available. Group nearby building directions modulo 90 degrees. Stop if directions are scattered or the grid already matches the axes. A common tilt would justify measuring box overlap before changing rendering.",
    "why": "An offline check can rule out a costly rendering change before any shader work.",
    "links": []
+  },
+  "classic-xid13": {
+   "col": "waiting",
+   "kind": "issue",
+   "pri": 3,
+   "order": 6,
+   "gain": 2,
+   "effort": 1,
+   "sure": 2,
+   "helps": "stability",
+   "updated": "2027-01-01",
+   "look": "2027-01-03",
+   "title": "Classic under Proton loses the card: a patch works, no pull request yet",
+   "note": "ranyery points out that issue #644 is the same problem as #72. A patch that connects the same two switches works for two people, one of them on v1.1.0 for almost four hours. There is no pull request for it yet. The patch in #644 is from its reporter; credit crimsonblake.",
+   "why": "Classic, the older renderer, stops with a lost card (Xid 13) for some Linux players.",
+   "links": [
+    "https://github.com/recompdev/tequila/issues/72",
+    "https://github.com/recompdev/tequila/issues/644"
+   ],
+   "waits": "Whether crimsonblake sends the pull request"
   },
   "coarse-motion": {
    "col": "leads",
@@ -1712,7 +1732,7 @@
    "proj": "tequila",
    "num": 541,
    "use": "ours",
-   "why": "On a card of 8 GB, textures may use more of the memory: 28.7 instead of 25.8 fps in the city. Off by default. Our own finding. In Ememas07's version since 31 Dec (#141); still open here. An independent test found no clear gain with another program holding 700 MiB. Said on 1 January to be in the v1.2.0 release candidate; not in a stable release yet.",
+   "why": "On a card of 8 GB, textures may use more of the memory: 28.7 instead of 25.8 fps in the city. Off by default. Our own finding. In Ememas07's version since 31 Dec (#141); still open here. An independent test found no clear gain with another program holding 700 MiB. Said on 1 January to be in the v1.2.0 release candidate (Ememas07 05d50d56); not in a stable release yet.",
    "updated": "2027-01-01"
   },
   "tequila-547": {
@@ -1726,7 +1746,7 @@
    "proj": "tequila",
    "num": 554,
    "use": "ours",
-   "why": "v1.1.0 came out with a check that ends the new renderer while it starts on Linux. This is our fix for it. In Ememas07's version since 31 Dec (#130); still open here. Confirmed on two other PCs. On one of them it started 23 of 23 times with the fix. Said on 1 January to be in the v1.2.0 release candidate; not in a stable release yet.",
+   "why": "v1.1.0 came out with a check that ends the new renderer while it starts on Linux. This is our fix for it. In Ememas07's version since 31 Dec (#130); still open here. Confirmed on two other PCs. On one of them it started 23 of 23 times with the fix. Said on 1 January to be in the v1.2.0 release candidate (Ememas07 eea04217); not in a stable release yet.",
    "updated": "2027-01-01"
   },
   "tequila-571": {
