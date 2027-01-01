@@ -67,7 +67,7 @@
    "loop"
   ]
  },
- "saved": "2027-01-01T14:29:33Z",
+ "saved": "2027-01-01T14:31:57Z",
  "cards": {
   "base-101": {
    "col": "done",
@@ -184,6 +184,20 @@
    "why": "",
    "links": []
   },
+  "city-ray-alignment": {
+   "col": "leads",
+   "kind": "idea",
+   "pri": 2,
+   "gain": 2,
+   "effort": 3,
+   "sure": 1,
+   "helps": "fps",
+   "updated": "2027-01-01",
+   "title": "Do city blocks line up well enough to speed up ray tracing?",
+   "note": "From ChatGPT, 1 January. Not checked yet.\nNVIDIA describes a single rotation that can tighten the boxes used to search a city for ray hits. It helps only if enough nearby objects face similar directions. Tequila can already save the instance data when available. See tequila-pr at 156812b6, native/crates/tequila-pc/src/render/structures.rs:1000–1005. A real change would have to transform rays and instances consistently. No local gain is known.\nNext: Check a crowded street and a slower benchmark stop using existing instance captures if available. Group nearby building directions modulo 90 degrees. Stop if directions are scattered or the grid already matches the axes. A common tilt would justify measuring box overlap before changing rendering.",
+   "why": "An offline check can rule out a costly rendering change before any shader work.",
+   "links": []
+  },
   "coarse-motion": {
    "col": "leads",
    "kind": "lead",
@@ -275,6 +289,20 @@
    "links": [
     "https://github.com/recompdev/tequila/pull/368"
    ]
+  },
+  "driver-memory-events": {
+   "col": "done",
+   "kind": "test",
+   "pri": 2,
+   "gain": 2,
+   "effort": 1,
+   "sure": 1,
+   "helps": "fps",
+   "updated": "2027-01-01",
+   "title": "Can the driver report its hidden allocations directly?",
+   "note": "From ChatGPT, 1 January. What came of it: tools/drvmem/rmwatch.c logs each piece of memory the driver asks the kernel for, with the part of the driver that asks; it runs with JW2.\nFINDINGS #218 and #220 describe two different gaps. tools/slotfix/memcount.h:20–26 subtracts the layer’s requests from Vulkan’s estimate. Khronos says VK_EXT_device_memory_report can report internal allocations, including memory used to create graphics pipelines. Support on this driver is unknown. A callback may run on another thread.\nNext: Check the RTX 3070 driver’s advertised extensions and deviceMemoryReport feature. Drop this route if absent. If present, check whether it sees the known steps in tools/drvmem/pipemem.c:30–37 before instrumenting the game.",
+   "why": "A supported callback could identify the kind of object taking memory when the budget alone cannot.",
+   "links": []
   },
   "driver-moves": {
    "col": "done",
@@ -375,6 +403,20 @@
     "https://github.com/recompdev/tequila/pull/304"
    ]
   },
+  "gpu-sample-gaps": {
+   "col": "done",
+   "kind": "issue",
+   "pri": 2,
+   "gain": 1,
+   "effort": 1,
+   "sure": 2,
+   "helps": "stability",
+   "updated": "2027-01-01",
+   "title": "Keep the report readable when the GPU sampler stalls",
+   "note": "From ChatGPT, 1 January. Not checked yet.\ntools/gpusample.sh:18–24 writes WEDGED on timeout and otherwise sleeps ten seconds. tools/debug/session.py:72–76 picks the newest file by default and reads the value as an integer. WEDGED would stop the report. Lines 98–108 use five-second windows and can report a zero peak when readings are absent.\nNext: Pair each session with its own GPU file. Check saved input with a gap, a missing reading and WEDGED. Report coverage and retain the failure as an event.\nChecked on 1 January: right, the report crashed on such a line. Fixed and tested.",
+   "why": "A driver stall should leave a useful report even when the last memory reading is missing.",
+   "links": []
+  },
   "hang": {
    "col": "doing",
    "kind": "issue",
@@ -473,6 +515,20 @@
     "https://git.gtahub.st/Lumice/warp"
    ]
   },
+  "late-driver-errors": {
+   "col": "done",
+   "kind": "issue",
+   "pri": 2,
+   "gain": 1,
+   "effort": 1,
+   "sure": 3,
+   "helps": "stability",
+   "updated": "2027-01-01",
+   "title": "Keep driver errors after the last frame in the session report",
+   "note": "From ChatGPT, 1 January. Not checked yet.\ntools/debug/session.py:47–48 and 63–69 stop the kernel search at the last FPS reading. The cutoff would miss it.\nNext: Use saved HD2 as a check. Keep the FPS window separate. Collect kernel events from launch through shutdown and recovery. Show unknown if the journal could not be read.\nChecked on 1 January: right. Fixed the same day and tested on that run: the report shows the error now.",
+   "why": "A report can miss the evidence of a driver crash just when it matters most.",
+   "links": []
+  },
   "lg10": {
    "col": "done",
    "kind": "test",
@@ -557,6 +613,20 @@
     "https://git.gtahub.st/TrustNo1/Darner/pulls/1454"
    ]
   },
+  "memory-step-history": {
+   "col": "leads",
+   "kind": "test",
+   "pri": 2,
+   "gain": 2,
+   "effort": 1,
+   "sure": 1,
+   "helps": "fps",
+   "updated": "2027-01-01",
+   "title": "Does a brief burst leave the same street using more memory?",
+   "note": "From ChatGPT, 1 January. Not checked yet.\nFINDINGS #211–212 and #220 show a large memory step at different stages. In #213 the standalone test kept space after programs were destroyed. A short overlap of old and new work might leave extra space reserved after demand falls. The game could use a different mechanism.\nNext: Compare two fresh starts with the same warm cache and settings. Visit the same two places in the same order. In one, let loading settle fully before the second jump. In the other, jump as soon as possible. After settling at the same camera, compare the step, the layer’s live bytes, program counts and the process figure. If only timing moves and the final figures agree, the pause bought no lasting room.",
+   "why": "If the same scene costs less after a slower handover, staggering work might preserve picture quality and save room.",
+   "links": []
+  },
   "mesh-pack": {
    "col": "backlog",
    "kind": "issue",
@@ -588,6 +658,20 @@
     "https://github.com/recompdev/tequila/pull/341",
     "https://github.com/recompdev/tequila/issues/264"
    ]
+  },
+  "mixed-program-store": {
+   "col": "leads",
+   "kind": "test",
+   "pri": 2,
+   "gain": 2,
+   "effort": 1,
+   "sure": 1,
+   "helps": "fps",
+   "updated": "2027-01-01",
+   "title": "Do compute and graphics programs share the same memory?",
+   "note": "From ChatGPT, 1 January. Not checked yet.\nFINDINGS #213 and #215 see doubling when testing each kind separately. That leaves open whether they draw from the same space. PC1 in #214 combines both. If the pools are separate, cutting one kind may leave the expensive step in the other untouched.\nNext: Without a game, use tools/drvmem/pipemem.c:19–21,32–37 and drawmem.c:34–40 on one Vulkan device. Keep a fixed batch of compute programs alive just below a measured step. Count how many different graphics programs it takes to reach the next jump, against a graphics-only control with the same targets. Repeat with a smaller compute batch. A moving threshold would support shared space.",
+   "why": "Two small tests could tell us whether to count the two kinds together when trying to avoid a large memory jump.",
+   "links": []
   },
   "native-linux": {
    "col": "leads",
@@ -685,6 +769,37 @@
     "https://github.com/recompdev/tequila/pull/471"
    ]
   },
+  "pengvin-nvidia": {
+   "col": "backlog",
+   "kind": "lead",
+   "pri": 3,
+   "order": 10,
+   "gain": 2,
+   "effort": 2,
+   "sure": 1,
+   "helps": "stability",
+   "updated": "2026-12-31",
+   "title": "PengVIn's NVIDIA fixes: what Tequila can use",
+   "note": "Read in their source, nothing run. Three things look useful:\nA check in the shader that a texture slot really holds a texture. If the sea hang doesn't come from the size of the job, this is the next thing to try.\nA list of bugs in NVIDIA's shader compiler. None of them is in the shader that hangs, but all of Tequila's shaders should be searched for them.\nThey keep 768 MiB of the card free, we keep about 440.\nOld address gone: the project moved to Radicle, we now follow a mirror.",
+   "why": "Their shaders check for themselves that a texture is there. Ours don't, and that may be behind the hang.",
+   "links": [
+    "https://git.gtahub.st/joshdude/PengVIn"
+   ]
+  },
+  "pipeline-retry-count": {
+   "col": "leads",
+   "kind": "test",
+   "pri": 2,
+   "gain": 1,
+   "effort": 1,
+   "sure": 2,
+   "helps": "fps",
+   "updated": "2027-01-01",
+   "title": "Check how many program requests in PC1 were retries",
+   "note": "From ChatGPT, 1 January. Not checked yet.\nFINDINGS #214 compares 6,368 calls with 6,274 programs. tools/build-vkd3d-wave-psc.sh:38–44 counts calls before the result is known. In vkd3d-proton at f5210c14b, libs/vkd3d/state.c:3581–3639 and 6967–7017, a request that needs compilation can be tried again. Both attempts count. The separate late fallback counter does not cover those retries. We do not know how often this happened. Even the full excess of 94 calls is small.\nNext: In the next counter build, split successful calls from compile-required replies by kind. Compare the two counts just before and after the memory jump. No separate game run needed.",
+   "why": "This can rule out a misleading count before anyone goes looking for extra shaders to remove.",
+   "links": []
+  },
   "rain": {
    "col": "backlog",
    "kind": "issue",
@@ -737,6 +852,36 @@
     "https://github.com/Ememas07/tequila/pull/154",
     "https://github.com/Ememas07/tequila/pull/153"
    ]
+  },
+  "ray-shadows-after-pause": {
+   "col": "leads",
+   "kind": "test",
+   "pri": 2,
+   "gain": 1,
+   "effort": 1,
+   "sure": 1,
+   "helps": "picture",
+   "updated": "2027-01-01",
+   "title": "Check shadows after a pause if ray data moves",
+   "note": "From ChatGPT, 1 January. Not checked yet.\nDarner #1391 found an old instance list still used by shadow shader 559d9f0184e15fe3. Its later fixes are 32e19986 and 93470142. A menu pause exposed the second problem. Tequila has the same shader in shaders/replace/559d9f0184e15fe3.compute.hlsl:42 and 1840. A similar fault here is possible if we port the move. It has not been observed here.\nNext: Check both follow-ups before a port. If it proceeds, pause for over 600 frames, resume and change districts. Count empty answers and compare shadows.\nChecked on 1 January: Darner's figures are right. It only matters here if the ray data is ever moved (card 'Smaller ray tracing data').",
+   "why": "A move can leave shadows missing even when the game keeps running.",
+   "links": [
+    "https://git.gtahub.st/TrustNo1/Darner/pulls/1391"
+   ]
+  },
+  "rejected-ray-lanes": {
+   "col": "leads",
+   "kind": "test",
+   "pri": 2,
+   "gain": 3,
+   "effort": 2,
+   "sure": 1,
+   "helps": "stability",
+   "updated": "2027-01-01",
+   "title": "Which reflection rays ask for a missing buffer?",
+   "note": "From ChatGPT, 1 January. Not checked yet.\nFINDINGS #192 leaves two possible causes open. A thread the game switched off may still try to read, or a slot may have changed. In docs/board/review/hang-fix/source/crates/larp-shader/src/emit/lower.rs:82–87, 15585–15601 and 20491–20499 the check sees both the stride and, where available, whether the thread is active. We can tell which reason stopped a read while leaving the protection on. A zero stride alone cannot identify a texture.\nNext: For the reflection shader alone, count zero strides separately for active, inactive and unknown threads on one city jump. If active threads see them, keep the first such slot and lookup number for comparison with the heap that was bound.",
+   "why": "An active thread would give us a specific slot to trace without waiting for another hang.",
+   "links": []
   },
   "same-card-windows": {
    "col": "backlog",
@@ -807,6 +952,35 @@
     "https://github.com/DKSus17/Suspect/blob/HEAD/legacy/1.x/engine/crates/bogdy-hle/src/speeddrop.rs"
    ]
   },
+  "submission-thread-time": {
+   "col": "backlog",
+   "kind": "issue",
+   "pri": 2,
+   "order": 4.5,
+   "gain": 1,
+   "effort": 1,
+   "sure": 3,
+   "helps": "smooth",
+   "updated": "2027-01-01",
+   "title": "Check the timer for slow submissions under Wine",
+   "note": "From ChatGPT, 1 January. Not checked yet.\nAll 67 slow submissions in nine MV1 runs report 0.0 ms of processor work. See native logs 741fac-1:559 and 47f4e4-1:477. In tequila-pr at 156812b6, native/crates/tequila-pc/src/render/submit_warm_eh.rs:70–94 ignores failure of a call Wine leaves unimplemented. The thread fix 6066b59d misses this timer. Zero cannot tell us the thread slept.\nNext: Compare known busy work and sleep through the submission timer before offering the thread fix. The existing check at line 292 covers sleep only.\nChecked on 1 January: right, 67 of 67 reports say 0.0. The fix goes out together with the one on the card 'Offer our newest fixes to Tequila'.",
+   "why": "A false zero can send a stall investigation in the wrong direction.",
+   "links": []
+  },
+  "submit-memory": {
+   "col": "done",
+   "kind": "test",
+   "pri": 2,
+   "gain": 2,
+   "effort": 1,
+   "sure": 1,
+   "helps": "smooth",
+   "updated": "2027-01-01",
+   "title": "Does sending recorded commands to the card cost memory?",
+   "note": "From ChatGPT, 1 January. Not checked yet.\nIn docs/board/review/shader-limit/measure/cmdmem.c:29–39 the commands never reach the queue. FINDINGS.md #208 leaves this open. Memory might grow with the amount of work waiting for the card.\nNext: Without the game, compare identical small batches recorded only, submitted one at a time with a wait, and submitted several at a time to separate destinations. Sample local usage before submission, while work is pending and after completion.\nTested on 1 January without the game: no. 250 MB of recorded commands, sent or waiting, lie in the PC's RAM; the card's memory rose by 16 MB. Tested with copies of data only, not with draws.",
+   "why": "A rise only with several batches pending would point to a way to reduce memory pressure without cutting shader preload.",
+   "links": []
+  },
   "swap-bursts": {
    "col": "done",
    "kind": "fix",
@@ -843,6 +1017,20 @@
     "https://git.gtahub.st/TrustNo1/Darner/issues/1297"
    ],
    "waits": "A night mission in play on v1.1.0. Closed if no lamp flickers by the day to look again"
+  },
+  "texture-misses-at-pauses": {
+   "col": "leads",
+   "kind": "test",
+   "pri": 2,
+   "gain": 2,
+   "effort": 1,
+   "sure": 1,
+   "helps": "smooth",
+   "updated": "2027-01-01",
+   "title": "Would a larger texture cache have prevented the reads at actual pauses?",
+   "note": "From ChatGPT, 1 January. Not checked yet.\nFINDINGS #160–163 report a large volume of repeated texture requests. #166 found very little waiting on city laps. tools/trace/replay.py:12–14 keeps frame and time, but lines 36–55 report totals. A cache could remove many cheap reads and miss every expensive one.\nNext: Match the recorded texture waits to the trace by frame or elapsed time. For the requests leading up to each wait, count how many a larger cache would have avoided. Compare with nearby smooth windows on the same route. If the waits mostly involve first requests, drop a larger reuse cache as a cure for those pauses.",
+   "why": "An offline replay can show whether the proposed cache even reaches the events we want to fix.",
+   "links": []
   },
   "texture-trace": {
    "col": "backlog",
@@ -1237,6 +1425,21 @@
    "settings": "Build v110t. CARD_BUDGET=7200 LARP_PC_SPILL_FREE_MB=350 LARP_PC_FILES_BACK_MB=128 LARP_PC_LIST_USES=100 LARP_PC_STATIC_ANISO=0 LARP_PC_RENDER_PIPELINES=8192 NATIVE_VKD3D=vkd3d-wave (Elinchi's shader patch), MemorySwapMax=0 for the game, LARP_PC_FILES_TRACE",
    "runs": "",
    "note": "v110b plus one thing: it writes down which textures the game asks for.\nAt the airport, driven through indoors, never under 28.9 fps. In play it felt great, without stutter. Mostly countryside, then the city and the port tunnel. The longest pauses, 0.7 and 0.8 seconds, came while shader programs were made.\nThen 36 minutes of fast city driving as a test: 29.0 fps, no driver errors, one pause of 0.6 seconds."
+  },
+  "v110x-7200": {
+   "status": "candidate",
+   "minutes": 0,
+   "fps": null,
+   "card": null,
+   "errors": null,
+   "worst": null,
+   "hitches": null,
+   "order": 2,
+   "updated": "2027-01-01",
+   "name": "Tequila with the lent-picture repair (v110x)",
+   "settings": "Build v110x = v110q plus the repair, switch LARP_PC_VIEWS_GIVEN.",
+   "runs": "Runs GV1 to GV4, planned",
+   "note": "Built on 1 January, not yet run in the game. It writes a lent picture into every copy of the picture table, the suspected root of the hang. Next: a card test, then 48 jumps into the city."
   }
  },
  "prs": {
@@ -1852,11 +2055,19 @@
    "log": [
     {
      "at": "2027-01-01",
+     "text": "The 48 jumps into the city with the repair have started. The run ends at the first hang."
+    },
+    {
+     "at": "2027-01-01",
+     "text": "The build with the repair is ready. It gets a card test first, then the 48 jumps into the city."
+    },
+    {
+     "at": "2027-01-01",
      "text": "The PC ran short of memory because a build ran beside a test. The hang test was stopped after ten clean jumps. From now on nothing is built while a game runs."
     },
     {
      "at": "2027-01-01",
-     "text": "A possible root of the hang, found by reading Mandy's newest repair: Tequila has the same gap, and only on Linux. Repaired in a test build; 48 jumps into the city will tell."
+     "text": "A possible root of the hang, found by reading Mandy's newest repair. Tried in a test build; 48 jumps into the city will tell."
     },
     {
      "at": "2027-01-01",
@@ -1869,14 +2080,6 @@
     {
      "at": "2027-01-01",
      "text": "The 512 MB jump of the driver is not DLSS, not hidden shaders and not scratch memory. A new measuring build will name the call it comes with."
-    },
-    {
-     "at": "2027-01-01",
-     "text": "ChatGPT can now read the Architecture page and propose changes. Its first five proposals were good: the hang now stands under Tequila's renderer, where we can fix it."
-    },
-    {
-     "at": "2027-01-01",
-     "text": "ChatGPT's second look at the hang fix found one more spot to repair, in Tequila's older renderer. Done. One test run, then it goes to Tequila."
     }
    ]
   },
@@ -2416,7 +2619,7 @@
      "proj": "mandy",
      "title": "Mandy repairs pictures lent to older lists",
      "text": "When the game gives a picture's place away, another place may borrow it. Mandy found that the borrower's new picture was written only into the newest table, while lists still on their way used an older one and found an old picture or nothing. They say it does not explain any lost card.",
-     "us": "Tequila lends pictures in the same way, and our hang is also about lists reading an older table. I will check whether Tequila has the same gap.",
+     "us": "Our hang is also about lists reading an older table, so we are checking this on our side.",
      "url": "https://git.getmandy.ch/Mandy/Mandy/pulls/4398"
     },
     {
