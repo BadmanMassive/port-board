@@ -67,7 +67,7 @@
    "loop"
   ]
  },
- "saved": "2027-01-01T18:47:44Z",
+ "saved": "2027-01-01T18:49:23Z",
  "cards": {
   "base-101": {
    "col": "done",
@@ -3110,6 +3110,14 @@
      "text": "sanjxz54 found that the newest NVIDIA Streamline fails under Proton, with 52,971 errors in one log. Version 2.12 avoids them. Still open.",
      "us": "Useful when we get to frame generation. Our RTX 3070 can't run DLSS frame generation itself, so only for others on Linux.",
      "url": "https://git.gtahub.st/ClemEsBot1/vodka-continued/pulls/21"
+    },
+    {
+     "at": "2026-12-30",
+     "proj": "hhaddaoui/tequila",
+     "title": "A Tequila fork gives ray tracing more room at Low, naming us as co-author",
+     "text": "At Low, structures past 250 MiB were dropped and asked for again every frame in the crowded airport terminal. The fork raises the room to 500 MiB, ported from Darner (PR #1392, by Avngr001); cards under 7 GiB keep the old figure.",
+     "us": "The commit lists BadmanMassive as co-author.",
+     "url": "https://github.com/hhaddaoui/tequila/commit/e861afa0ff9951675461770a64b36e77750bc798"
     },
     {
      "at": "2026-12-29",
