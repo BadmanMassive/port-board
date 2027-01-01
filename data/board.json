@@ -67,7 +67,7 @@
    "loop"
   ]
  },
- "saved": "2027-01-01T20:17:05Z",
+ "saved": "2027-01-01T20:32:45Z",
  "cards": {
   "base-101": {
    "col": "done",
@@ -646,7 +646,7 @@
    "links": []
   },
   "mesh-pack": {
-   "col": "backlog",
+   "col": "doing",
    "kind": "issue",
    "pri": 1,
    "order": 4,
@@ -655,9 +655,10 @@
    "sure": 2,
    "helps": "fps",
    "updated": "2027-01-01",
+   "look": "2027-01-02",
    "title": "Packed mesh data, switched off in v1.1.0",
-   "note": "Mesh programs can hand small numbers on two at a time, which leaves more room on the card. Tequila had this on up to v1.0.0 and switched it off in v1.1.0.\nnapfkuchen1 measured 3.5 % more fps with it on an RTX 2080, MagdalenaBaie 1.3 % on an RTX 3070, both on Windows and without faults in the picture.\nOn Linux on 1 January, fast city laps, three rounds: another 1.4 fps on top of the smaller ray tracing memory, 35.8 in place of 34.4, ahead in every round.\nv1.1.0 switched it off because of broken cars and buildings. Next: pictures at ten fixed places with and without it.\nIn the benchmark, also on 1 January: no gain, 50.9 fps with and without it. Pictures at its ten places show no broken cars or buildings. So if it helps, it helps in fast driving only. Next: the city laps again with the order turned round, to see whether the 1.4 fps hold.",
-   "why": "+1.4 fps in fast city laps, nothing in the benchmark. +1.3 % on a 3070 and +3.5 % on a 2080, both on Windows.",
+   "note": "Mesh programs can hand small numbers on two at a time, which leaves more room on the card. Tequila had this on up to v1.0.0 and switched it off in v1.1.0.\nnapfkuchen1 measured 3.5 % more fps with it on an RTX 2080, MagdalenaBaie 1.3 % on an RTX 3070, both on Windows and without faults in the picture.\nOn Linux on 1 January, fast city laps, three rounds: another 1.4 fps on top of the smaller ray tracing memory, 35.8 in place of 34.4, ahead in every round.\nv1.1.0 switched it off because of broken cars and buildings. Next: pictures at ten fixed places with and without it.\nIn the benchmark, also on 1 January: no gain, 50.9 fps with and without it. Pictures at its ten places show no broken cars or buildings. So if it helps, it helps in fast driving only. Next: the city laps again with the order turned round, to see whether the 1.4 fps hold.\nLater on 1 January a build with it on looked less sharp in play, grass and trees above all. Packed mesh data is the main suspect, not proven. A test on grass and trees compares the build before, the new one, and the new one without it.",
+   "why": "+1.4 fps in fast city laps, nothing in the benchmark. +1.3 % on a 3070 and +3.5 % on a 2080, both on Windows. Its effect on the picture under test, so not a free gain.",
    "links": [
     "https://github.com/recompdev/tequila/issues/586",
     "https://github.com/recompdev/tequila/pull/591"
@@ -2116,6 +2117,10 @@
    "log": [
     {
      "at": "2027-01-01",
+     "text": "A picture test runs on grass and trees: the old build, the new one, and the new one without packed meshes."
+    },
+    {
+     "at": "2027-01-01",
      "text": "The new build is held back: the picture looks softer in play, cause being looked for."
     },
     {
@@ -2141,10 +2146,6 @@
     {
      "at": "2027-01-01",
      "text": "The city laps end after the third run. The hour-long test of the next build moves to later."
-    },
-    {
-     "at": "2027-01-01",
-     "text": "The city laps of the next build are running."
     }
    ]
   },
