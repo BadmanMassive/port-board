@@ -67,7 +67,7 @@
    "loop"
   ]
  },
- "saved": "2027-01-01T17:35:21Z",
+ "saved": "2027-01-01T17:47:45Z",
  "cards": {
   "base-101": {
    "col": "done",
@@ -2115,6 +2115,10 @@
    "log": [
     {
      "at": "2027-01-01",
+     "text": "Another player's log shows that their crash at start is the one our open fix cures (Tequila #554)."
+    },
+    {
+     "at": "2027-01-01",
      "text": "City laps: the new build did about 36 fps against about 31 for the one before it. Its hour-long test is still to come."
     },
     {
@@ -2140,10 +2144,6 @@
     {
      "at": "2027-01-01",
      "text": "The card tests of the next build are fine. Its city laps begin, about 70 minutes."
-    },
-    {
-     "at": "2027-01-01",
-     "text": "The next build to play on is built. Its card tests are running."
     }
    ]
   },
