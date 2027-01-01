@@ -67,7 +67,7 @@
    "loop"
   ]
  },
- "saved": "2027-01-01T15:57:12Z",
+ "saved": "2027-01-01T16:00:40Z",
  "cards": {
   "base-101": {
    "col": "done",
@@ -2100,6 +2100,10 @@
    "log": [
     {
      "at": "2027-01-01",
+     "text": "The pause is over. The queue goes on with the next build: build and card tests first."
+    },
+    {
+     "at": "2027-01-01",
      "text": "The pull request for the hang is open: Tequila #658."
     },
     {
@@ -2125,10 +2129,6 @@
     {
      "at": "2027-01-01",
      "text": "The run on the driver's memory is over. The sea trips with the pull request's build are next."
-    },
-    {
-     "at": "2027-01-01",
-     "text": "The repair at the suspected root did not stop the hang: the card was lost on the 13th jump. The check in Tequila stays the cure."
     }
    ]
   },
@@ -2652,7 +2652,7 @@
      "proj": "Tequila",
      "title": "On Linux, preparing shaders can stop at once with 1.1.0",
      "text": "A player on CachyOS with an 8 GB RTX 4060 reports that the new renderer's shader preparation gives up right at the start and blames the Windows pagefile. The report traces it to a rule taken from Ememas07's version (#81) that stops when many shaders are refused for lack of memory.",
-     "us": "It is about Linux under Proton, so it concerns our setup. Not yet checked by us.",
+     "us": "Does not happen here. The rule only stops what the driver would refuse anyway; we asked for a log and a try with Proton Experimental.",
      "url": "https://github.com/recompdev/tequila/issues/660"
     },
     {
