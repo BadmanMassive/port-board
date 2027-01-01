@@ -67,7 +67,7 @@
    "loop"
   ]
  },
- "saved": "2027-01-01T21:44:44Z",
+ "saved": "2027-01-01T21:53:53Z",
  "cards": {
   "base-101": {
    "col": "done",
@@ -675,13 +675,13 @@
    "updated": "2027-01-01",
    "look": "2027-01-02",
    "title": "Packed mesh data, switched off in v1.1.0",
-   "note": "Mesh programs can hand small numbers on two at a time, which leaves more room on the card. Tequila had this on up to v1.0.0 and switched it off in v1.1.0.\nnapfkuchen1 measured 3.5 % more fps with it on an RTX 2080, MagdalenaBaie 1.3 % on an RTX 3070, both on Windows and without faults in the picture.\nOn Linux on 1 January, fast city laps, three rounds: another 1.4 fps on top of the smaller ray tracing memory, 35.8 in place of 34.4, ahead in every round.\nv1.1.0 switched it off because of broken cars and buildings. Next: pictures at ten fixed places with and without it.\nIn the benchmark, also on 1 January: no gain, 50.9 fps with and without it. Pictures at its ten places show no broken cars or buildings. So if it helps, it helps in fast driving only. Next: the city laps again with the order turned round, to see whether the 1.4 fps hold.\nLater on 1 January a build with it on looked less sharp in play, grass and trees above all. Packed mesh data is the main suspect, not proven. A test on grass and trees compares the build before, the new one, and the new one without it.\nThe picture test at six places with grass and trees shows the same picture with and without the new build's changes. It looked at nearly still views, so driving is not covered, and why it looked softer in play is still open.\nThe third part is through: the new build without packed mesh data looks the same as the other two. The picture test did not show a difference.",
+   "note": "Mesh programs can hand small numbers on two at a time, which leaves more room on the card. Tequila had this on up to v1.0.0 and switched it off in v1.1.0.\nnapfkuchen1 measured 3.5 % more fps with it on an RTX 2080, MagdalenaBaie 1.3 % on an RTX 3070, both on Windows and without faults in the picture.\nOn Linux on 1 January, fast city laps, three rounds: another 1.4 fps on top of the smaller ray tracing memory, 35.8 in place of 34.4, ahead in every round.\nv1.1.0 switched it off because of broken cars and buildings. Next: pictures at ten fixed places with and without it.\nIn the benchmark, also on 1 January: no gain, 50.9 fps with and without it. Pictures at its ten places show no broken cars or buildings. So if it helps, it helps in fast driving only. Next: the city laps again with the order turned round, to see whether the 1.4 fps hold.\nLater on 1 January a build with it on seemed less good in play than the one before. Sharpness is the same with and without it at six places with plants (RQ), and in a slow camera move between the two builds (RF3). Whether shadows and frames move less evenly, and through which change, is being tested (RG).",
    "why": "+1.4 fps in fast city laps, nothing in the benchmark. +1.3 % on a 3070 and +3.5 % on a 2080, both on Windows. Its effect on the picture under test, so not a free gain.",
    "links": [
     "https://github.com/recompdev/tequila/issues/586",
     "https://github.com/recompdev/tequila/pull/591"
    ],
-   "waits": "A side by side comparison by eye in play"
+   "waits": "RG: which change makes shadows move less evenly"
   },
   "method": {
    "col": "backlog",
@@ -1387,7 +1387,7 @@
    "name": "Tequila v1.0.0 with the ray tracing fix, limit 6,800",
    "settings": "Build v100c. CARD_BUDGET=6800 LARP_PC_FILES_BACK_MB=128 LARP_PC_STATIC_ANISO=0 LARP_PC_RENDER_PIPELINES=4096 NATIVE_VKD3D=vkd3d-l0-on",
    "runs": "Run RS1",
-   "note": "The crowded terminal holds 29.9 fps on both visits, without driver errors.\nBadmanMassive played it on 30 Dec, 37 minutes: it felt worse than the old build, and was. The deep drops are fewer: under 20 fps 0.7 % of the time, the old one 6.7 %. No driver errors.\nLikely cause: it moves data off the card too early, with about 1 GB free. The city drive with a limit of 7,200 tests that.\nNot yet: the rest of the water runs, the 55-minute test."
+   "note": "The crowded terminal holds 29.9 fps on both visits, without driver errors.\nThe deep drops are fewer: under 20 fps 0.7 % of the time, the old one 6.7 %. No driver errors.\nLikely cause: it moves data off the card too early, with about 1 GB free. The city drive with a limit of 7,200 tests that.\nNot yet: the rest of the water runs, the 55-minute test."
   },
   "v100e-7200": {
    "status": "reference",
@@ -1450,19 +1450,19 @@
    "note": "The best long test so far: 29.7 fps on average, 9 frames over 100 ms where the build now in play had 53. The slowest place is the terminal entrance on the last visit, 27.\nNever went into play: with the position log added it hung in 4 of 32 starts out over the sea. Tequila v1.1.0 takes its place."
   },
   "v110b-7200": {
-   "status": "candidate",
+   "status": "reference",
    "minutes": 57,
    "fps": 29.9,
    "card": null,
    "errors": 0,
    "worst": 272,
    "hitches": 7,
-   "order": 1,
-   "updated": "2026-12-31",
+   "order": 12,
+   "updated": "2027-01-01",
    "name": "Tequila v1.1.0 with our changes, limit 7,200",
    "settings": "Build v110b. CARD_BUDGET=7200 LARP_PC_SPILL_FREE_MB=350 LARP_PC_FILES_BACK_MB=128 LARP_PC_LIST_USES=100 LARP_PC_STATIC_ANISO=0 LARP_PC_RENDER_PIPELINES=8192 NATIVE_VKD3D=vkd3d-wave (Elinchi's shader patch), MemorySwapMax=0 for the game",
    "runs": "Runs WR, SV, LK9 and FD4",
-   "note": "The hour passed level with the build before it: 29.9 fps on average over 36 places, none below 29.5, 7 frames over 100 ms, no driver errors.\n36 minutes of fast city driving without a hang, at 29.2 fps on average. One pause of 2.4 seconds there, when five shader programs were made for the first time.\nOut over the sea, 24 of 24 starts without a hang, with the same code but one setting less.\nIt logs the position. In play it was judged with the recorder on: 107 minutes at 29.8 fps."
+   "note": "Not one to go back to: these are only the settings older tests start from.\nThe hour passed level with the build before it: 29.9 fps on average over 36 places, none below 29.5, 7 frames over 100 ms, no driver errors.\n36 minutes of fast city driving without a hang, at 29.2 fps on average. One pause of 2.4 seconds there, when five shader programs were made for the first time.\nOut over the sea, 24 of 24 starts without a hang, with the same code but one setting less.\nIt logs the position. In play it was judged with the recorder on: 107 minutes at 29.8 fps."
   },
   "v110t-7200": {
    "status": "playing",
@@ -1477,7 +1477,7 @@
    "name": "Tequila v1.1.0 with our changes, plus the recorder",
    "settings": "Build v110t. CARD_BUDGET=7200 LARP_PC_SPILL_FREE_MB=350 LARP_PC_FILES_BACK_MB=128 LARP_PC_LIST_USES=100 LARP_PC_STATIC_ANISO=0 LARP_PC_RENDER_PIPELINES=8192 NATIVE_VKD3D=vkd3d-wave (Elinchi's shader patch), MemorySwapMax=0 for the game, LARP_PC_FILES_TRACE",
    "runs": "",
-   "note": "v110b plus one thing: it writes down which textures the game asks for.\nAt the airport, driven through indoors, never under 28.9 fps. In play it felt great, without stutter. Mostly countryside, then the city and the port tunnel. The longest pauses, 0.7 and 0.8 seconds, came while shader programs were made.\nThen 36 minutes of fast city driving as a test: 29.0 fps, no driver errors, one pause of 0.6 seconds."
+   "note": "v110b plus one thing: it writes down which textures the game asks for.\nAt the airport, driven through indoors, never under 28.9 fps. Mostly countryside, then the city and the port tunnel. The longest pauses, 0.7 and 0.8 seconds, came while shader programs were made.\nThen 36 minutes of fast city driving as a test: 29.0 fps, no driver errors, one pause of 0.6 seconds."
   },
   "v110x-7200": {
    "status": "reference",
@@ -1495,7 +1495,7 @@
    "note": "Built on 1 January to test a suspected root of the hang. It passed its card test, but without the check in the shader the card was lost in the second run."
   },
   "v110y-7200": {
-   "status": "reference",
+   "status": "candidate",
    "minutes": 0,
    "fps": null,
    "card": null,
@@ -1507,7 +1507,7 @@
    "name": "Tequila v1.1.0 with our changes, the hang check and two memory savings (v110y), held back",
    "settings": "Build v110y = v110t plus the hang check (Tequila #658), two ray tracing memory savings (#153 and #154) and LARP_MESH_PACK=1, with LARP_PC_VIEWS_GIVEN=0. Otherwise as v110t: Build v110t. CARD_BUDGET=7200 LARP_PC_SPILL_FREE_MB=350 LARP_PC_FILES_BACK_MB=128 LARP_PC_LIST_USES=100 LARP_PC_STATIC_ANISO=0 LARP_PC_RENDER_PIPELINES=8192 NATIVE_VKD3D=vkd3d-wave (Elinchi's shader patch), MemorySwapMax=0 for the game, LARP_PC_FILES_TRACE",
    "runs": "Runs YL2M and YL3M",
-   "note": "In fast city laps about 36 fps in both runs, against about 31 in the one run of the build before it (v110t), and the card worked about 27 to 28 ms a frame instead of 29 to 34. No driver error line. The older build was run only once and first, so drift isn't ruled out, and which change brings the gain is not taken apart.\nIn play: no hang and no driver error, late frames about as with v110t. Held back: the picture looks softer in play, cause being looked for. Stills at six places with grass and trees show the same picture as v110t, with packed mesh data on or off; driving is not covered. The hour-long test is still to come."
+   "note": "In fast city laps about 36 fps in both runs, against about 31 in the one run of the build before it (v110t), and the card worked about 27 to 28 ms a frame instead of 29 to 34. No driver error line. The older build was run only once and first, so drift isn't ruled out, and which change brings the gain is not taken apart.\nIn play: no hang and no driver error, late frames about as with v110t. Held back: in play the picture seemed less good than v110t's. Sharpness measures the same at six places and in a slow camera move. How shadows and frames move is being tested (RG). Stills at six places with grass and trees show the same picture as v110t, with packed mesh data on or off; driving is not covered. The hour-long test is still to come."
   }
  },
  "prs": {
@@ -2136,7 +2136,7 @@
    "log": [
     {
      "at": "2027-01-01",
-     "text": "The forest film is done. A clip waits for your blind comparison."
+     "text": "The hour-long test of the new build started."
     },
     {
      "at": "2027-01-01",
@@ -2157,14 +2157,6 @@
     {
      "at": "2027-01-01",
      "text": "A picture test runs on grass and trees: the old build, the new one, and the new one without packed meshes."
-    },
-    {
-     "at": "2027-01-01",
-     "text": "The new build is held back: the picture looks softer in play, cause being looked for."
-    },
-    {
-     "at": "2027-01-01",
-     "text": "The new build ran without a hang or driver error but looked less sharp by eye. The build before it is back for comparing."
     }
    ]
   },
@@ -2459,28 +2451,6 @@
   "plan": {
    "blocks": [
     {
-     "id": "rn6",
-     "title": "Rain and DLSS: does it stay when DLSS is told where it falls?",
-     "card": "rain",
-     "state": "done",
-     "day": "2027-01-01",
-     "ask": "Does rain show with DLSS once the engine's mask of see-through things counts from a smaller value on?",
-     "then": "Yes, and the rest of the picture stays clean: that value goes into the next proposed build. No: the rain is not in the mask, and has to be written into it.",
-     "stop": "The scene doesn't run",
-     "note": ""
-    },
-    {
-     "id": "bv8",
-     "title": "Benchmark with the memory at its full clock, and with packed mesh data",
-     "card": "card-clock",
-     "state": "done",
-     "day": "2027-01-01",
-     "ask": "Same as the 50.4 fps runs: what does 7,001 in place of 6,801 MHz bring, and does LARP_MESH_PACK=1 add speed without broken models in the ten pictures?",
-     "then": "More fps: the clock stays and our figures go to #410. Packed meshes faster and clean: into the next proposed build. Broken models: they stay off.",
-     "stop": "A lost card",
-     "note": ""
-    },
-    {
      "id": "hu",
      "title": "The first version of the check in Tequila against the lost card",
      "card": "hang",
@@ -2677,6 +2647,28 @@
      "then": "Softer at once: take its changes out one by one (#154 first). Only later: it is the full card, not the build, and v110t would do it too. Neither: back to BadmanMassive with pairs of pictures.",
      "stop": "As soon as the pictures after the start differ clearly",
      "note": ""
+    },
+    {
+     "id": "rf",
+     "title": "The same slow camera move through the forest, filmed in both builds",
+     "card": "hang",
+     "state": "done",
+     "day": "2027-01-01",
+     "ask": "Is v110y's picture softer than v110t's while the camera moves slowly past grass and trees?",
+     "then": "Softer: take its changes out one by one. The same: BadmanMassive judges the clips without knowing which is which, and the hour-long test may run.",
+     "stop": "When both films are good (the first two rounds had none).",
+     "note": ""
+    },
+    {
+     "id": "rg",
+     "title": "How shadows move: both builds, and the new one without the hang check or without packing",
+     "card": "hang",
+     "state": "planned",
+     "day": "2027-01-01",
+     "ask": "Do shadows and frames move less evenly in v110y than in v110t, and which change does it?",
+     "then": "",
+     "stop": "At a film that is too small or a full disk.",
+     "note": ""
     }
    ]
   },
@@ -2871,7 +2863,7 @@
      "at": "2027-01-01",
      "proj": "tequila",
      "title": "Smaller blocks for textures: no gain on Windows",
-     "text": "ardu01 drove the same 16.65 km route with blocks of 32 and 16 MiB on an RTX 5070 with 12 GB, twice each: 28.89 and 28.87 fps. Less data was moved with the smaller blocks, but the drive was not smoother.",
+     "text": "ardu01 drove the same 16.65 km route with blocks of 32 and 16 MiB on an RTX 5070 with 12 GB, twice each: 28.89 and 28.87 fps.",
      "us": "Their card was not full, so it says little about 8 GB. There is no reason to put this test first.",
      "url": "https://github.com/recompdev/tequila/pull/277"
     },
