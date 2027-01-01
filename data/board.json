@@ -67,7 +67,7 @@
    "loop"
   ]
  },
- "saved": "2027-01-01T17:01:26Z",
+ "saved": "2027-01-01T17:11:12Z",
  "cards": {
   "base-101": {
    "col": "done",
@@ -2100,6 +2100,10 @@
    "log": [
     {
      "at": "2027-01-01",
+     "text": "The city laps end after the third run. The hour-long test of the next build moves to later."
+    },
+    {
+     "at": "2027-01-01",
      "text": "The city laps of the next build are running."
     },
     {
@@ -2125,10 +2129,6 @@
     {
      "at": "2027-01-01",
      "text": "The pull request for the hang is open: Tequila #658."
-    },
-    {
-     "at": "2027-01-01",
-     "text": "With the check: 58 jumps into the city and 11 trips out to sea without a loss. The pull request for the hang is going out."
     }
    ]
   },
