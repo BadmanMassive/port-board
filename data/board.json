@@ -67,7 +67,7 @@
    "loop"
   ]
  },
- "saved": "2027-01-01T18:51:06Z",
+ "saved": "2027-01-01T19:46:25Z",
  "cards": {
   "base-101": {
    "col": "done",
@@ -2116,6 +2116,10 @@
    "log": [
     {
      "at": "2027-01-01",
+     "text": "A new idea for the root of the city hang, not shown yet. A cheap check of it comes after the next build's hour-long test."
+    },
+    {
+     "at": "2027-01-01",
      "text": "Another player's log shows that their crash at start is the one our open fix cures (Tequila #554)."
     },
     {
@@ -2141,10 +2145,6 @@
     {
      "at": "2027-01-01",
      "text": "The next build started from the wrong version, noticed before any lap ran. It is being built again."
-    },
-    {
-     "at": "2027-01-01",
-     "text": "The card tests of the next build are fine. Its city laps begin, about 70 minutes."
     }
    ]
   },
@@ -2663,6 +2663,14 @@
   "news": {
    "checked": "2027-01-01",
    "items": [
+    {
+     "at": "2027-01-01",
+     "proj": "Tequila",
+     "title": "Open change: Native sometimes froze at the start of the game with the card hung",
+     "text": "The counting that keeps the card's clocks up behind a black screen never came back in one start of 34. It is now off unless asked for. Seen on Windows with an RTX 4070 Ti; why the driver hangs there is not known.",
+     "us": "",
+     "url": "https://github.com/recompdev/tequila/pull/681"
+    },
     {
      "at": "2027-01-01",
      "proj": "Darner",
