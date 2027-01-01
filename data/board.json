@@ -67,7 +67,7 @@
    "loop"
   ]
  },
- "saved": "2027-01-01T19:46:25Z",
+ "saved": "2027-01-01T20:10:23Z",
  "cards": {
   "base-101": {
    "col": "done",
@@ -2663,6 +2663,14 @@
   "news": {
    "checked": "2027-01-01",
    "items": [
+    {
+     "at": "2027-01-01",
+     "proj": "NVIDIA driver (kakra's patches)",
+     "title": "Another tester ran our memory test and looked inside the driver with the card full",
+     "text": "On an RTX 3080 Ti with a patched 620.85.02 driver, every used piece of card memory was pinned and nothing was moved out. Large pieces then fail mostly because the free space is scattered: 97 % of those failures had enough free in total.",
+     "us": "It runs our test from NVIDIA issue #1652 and compares with our figures.",
+     "url": "https://github.com/kakra/ogkm-experimental/blob/96fa2ea1f31a19b64d007b5546f3fab3431d4a55/analysis/2026-12-31-620.85.02-recut.md"
+    },
     {
      "at": "2027-01-01",
      "proj": "Tequila",
