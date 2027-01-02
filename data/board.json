@@ -67,7 +67,7 @@
    "loop"
   ]
  },
- "saved": "2027-01-02T14:11:40Z",
+ "saved": "2027-01-02T14:28:08Z",
  "cards": {
   "base-101": {
    "col": "done",
@@ -707,11 +707,12 @@
    "helps": "fps",
    "updated": "2027-01-02",
    "title": "Packed mesh data, off by default in Tequila",
-   "note": "Mesh programs can hand small numbers on two at a time, which leaves more room on the card. Tequila had this on up to v1.0.0 and switched it off in v1.1.0.\nnapfkuchen1 measured 3.5 % more fps with it on an RTX 2080, MagdalenaBaie 1.3 % on an RTX 3070, both on Windows and without faults in the picture.\nOn Linux on 1 January, fast city laps, three rounds: another 1.4 fps on top of the smaller ray tracing memory, 35.8 in place of 34.4, ahead in every round.\nv1.1.0 switched it off because of broken cars and buildings. Next: pictures at ten fixed places with and without it.\nIn the benchmark, also on 1 January: no gain, 50.9 fps with and without it. Pictures at its ten places show no broken cars or buildings. So if it helps, it helps in fast driving only. Next: the city laps again with the order turned round, to see whether the 1.4 fps hold.\nLater on 1 January a build with it on seemed less good in play than the one before. Sharpness is the same with and without it at six places with plants (RQ), and in a slow camera move between the two builds (RF3). Filmed at 60 fps, two takes each (RG): no difference in how light and frames move.\nChatGPT, 2 January, not checked: The v2.0.0 tag includes packing (247), but v200-linux native/crates/tequila-pc/src/render/meshtrim.rs:169–185,200–204 defaults to off. Neither runs/proposed:1 nor LK11 env.txt:1–13 requests it. The earlier fast-driving gain remains untested on this release.\nNext: If fast driving still needs work, compare the same v2 city laps with LARP_MESH_PACK off and on, reversing order with warm caches. Check cars and buildings in motion. Drop it if the gain disappears or the picture breaks.\nHere it was worth 1.4 fps in city laps and nothing in the benchmark. Tequila 2.0.0 goes into play without it.\nThe hour's fast routes run on 2.0.0, and the test is queued.\nThe test on 2.0.0 stays queued.\n2 January: put behind the frame generation hour; it still needs a folder of its own.",
+   "note": "Mesh programs can hand small numbers on two at a time, which leaves more room on the card. Tequila had this on up to v1.0.0 and switched it off in v1.1.0.\nnapfkuchen1 measured 3.5 % more fps with it on an RTX 2080, MagdalenaBaie 1.3 % on an RTX 3070, both on Windows and without faults in the picture.\nOn Linux on 1 January, fast city laps, three rounds: another 1.4 fps on top of the smaller ray tracing memory, 35.8 in place of 34.4, ahead in every round.\nv1.1.0 switched it off because of broken cars and buildings. Next: pictures at ten fixed places with and without it.\nIn the benchmark, also on 1 January: no gain, 50.9 fps with and without it. Pictures at its ten places show no broken cars or buildings. So if it helps, it helps in fast driving only. Next: the city laps again with the order turned round, to see whether the 1.4 fps hold.\nLater on 1 January a build with it on seemed less good in play than the one before. Sharpness is the same with and without it at six places with plants (RQ), and in a slow camera move between the two builds (RF3). Filmed at 60 fps, two takes each (RG): no difference in how light and frames move.\nChatGPT, 2 January, not checked: The v2.0.0 tag includes packing (247), but v200-linux native/crates/tequila-pc/src/render/meshtrim.rs:169–185,200–204 defaults to off. Neither runs/proposed:1 nor LK11 env.txt:1–13 requests it. The earlier fast-driving gain remains untested on this release.\nNext: If fast driving still needs work, compare the same v2 city laps with LARP_MESH_PACK off and on, reversing order with warm caches. Check cars and buildings in motion. Drop it if the gain disappears or the picture breaks.\nHere it was worth 1.4 fps in city laps and nothing in the benchmark. Tequila 2.0.0 goes into play without it.\nThe hour's fast routes run on 2.0.0, and the test is queued.\nThe test on 2.0.0 stays queued.\n2 January: put behind the frame generation hour; it still needs a folder of its own.\nThe test waits for a build with it.",
    "why": "+1.4 fps in fast city laps, nothing in the benchmark. +1.3 % on a 3070 and +3.5 % on a 2080, both on Windows. Its effect on the picture under test, so not a free gain.",
    "links": [
     "https://github.com/recompdev/tequila/issues/586",
-    "https://github.com/recompdev/tequila/pull/591"
+    "https://github.com/recompdev/tequila/pull/591",
+    "https://github.com/recompdev/tequila/pull/707"
    ]
   },
   "method": {
@@ -2770,6 +2771,14 @@
     {
      "at": "2027-01-02",
      "proj": "Tequila",
+     "title": "A fix for motorcycles falling apart with packed mesh data",
+     "text": "With the packed mesh switch on, motorcycles broke in some starts. napfkuchen1 found five hand-written programs that put values in the wrong places, and offers a fix.",
+     "us": "We have that switch in the test queue. Passed to the main session.",
+     "url": "https://github.com/recompdev/tequila/pull/707"
+    },
+    {
+     "at": "2027-01-02",
+     "proj": "Tequila",
      "title": "Less waiting around textures and gentler ray memory, offered",
      "text": "MagdalenaBaie offers three changes on 2.0.0: less lock waiting when textures change hands, smaller steps when ray memory is given back, and less scanning of memory. Each has its own off switch.",
      "us": "It touches card memory on 8 GB. Passed to the main session to read.",
@@ -3398,14 +3407,6 @@
      "text": "hungryshark's change keeps textures that leave the card ready to use in normal memory, instead of reading and unpacking them again. On a real 8 GB card relaymlg measured about 3 % more fps, fewer long frames and 70 % fewer texture reads, for about 4 GB of memory. It is in Darner since 27 Dec.",
      "us": "We have about 16 GB of memory to spare. A candidate to port once our texture tests show it is worth it. Not tested on Linux yet.",
      "url": "https://git.gtahub.st/TrustNo1/Darner/pulls/1250"
-    },
-    {
-     "at": "2026-12-10",
-     "proj": "larpcity",
-     "title": "A known way to lose an NVIDIA card on Linux, and its fix",
-     "text": "dekrom traced crashes to ray tracing data that is shrunk and then changed in place. On an RTX 4070 the game crashed in 8 of 8 runs without the fix and in 0 of 5 with it. Found on 30 Dec in our search across all projects.",
-     "us": "Tequila's newer renderer lacks it. Our port is being built now.",
-     "url": "https://git.gtahub.st/gamingwithhomie69/larpcity/pulls/4021"
     }
    ]
   }
