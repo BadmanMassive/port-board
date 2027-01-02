@@ -67,7 +67,7 @@
    "loop"
   ]
  },
- "saved": "2027-01-02T09:34:54Z",
+ "saved": "2027-01-02T10:12:42Z",
  "cards": {
   "base-101": {
    "col": "done",
@@ -1168,7 +1168,7 @@
    ]
   },
   "v200a": {
-   "col": "doing",
+   "col": "waiting",
    "kind": "idea",
    "pri": 1,
    "order": 0.2,
@@ -1177,12 +1177,14 @@
    "sure": 2,
    "helps": "stability",
    "updated": "2027-01-02",
+   "look": "2027-01-03",
    "title": "Move our build to Tequila 2.0.0 (v200a)",
-   "note": "Tequila v2.0.0 plus our samplers' places runs here: 51.6 fps in Benchmark V2, our best so far, with no driver error.\n48 of 48 city jumps were clean; with the hang check no loss in 154 jumps, against 5 in 43 without it.\nPlants are not softer than in the build before. Cables look thinner and the light more neutral; the cause is open.\nThe hour-long test was clean: 29.8 fps, the same as the build before, and no driver error.\nChatGPT, 2 January, not checked: FINDINGS 251 measures still pictures. Thin cables and leaves may disappear during slow turns on the stream even if they look good in a still. That is a guess. LK11 env.txt:5–11 has frame generation and sync off, scale 0.77 and a 7200 MiB card budget. play-tequila-v200.sh:93–96,276–284 can change those settings in stream mode.\nNext: Check the effective settings first. If only the stream loses detail, check delivery before changing shaders. If both stay clear, drop this lead.\nA build with the position log (v200d) is tried after the next tests. Switching to it waits for BadmanMassive.",
+   "note": "Tequila v2.0.0 plus our samplers' places runs here: 51.6 fps in Benchmark V2, our best so far, with no driver error.\n48 of 48 city jumps were clean; with the hang check no loss in 154 jumps, against 5 in 43 without it.\nPlants are not softer than in the build before. Cables look thinner and the light more neutral; the cause is open.\nThe hour-long test was clean: 29.8 fps, the same as the build before, and no driver error.\nChatGPT, 2 January, not checked: FINDINGS 251 measures still pictures. Thin cables and leaves may disappear during slow turns on the stream even if they look good in a still. That is a guess. LK11 env.txt:5–11 has frame generation and sync off, scale 0.77 and a 7200 MiB card budget. play-tequila-v200.sh:93–96,276–284 can change those settings in stream mode.\nNext: Check the effective settings first. If only the stream loses detail, check delivery before changing shaders. If both stay clear, drop this lead.\nA build with the position log (v200d) is tried after the next tests. Switching to it waits for BadmanMassive.\nOnly the yes to switch is missing.",
    "why": "Benchmark, city jumps, plants and an hour of play are fine.",
    "links": [
     "https://github.com/recompdev/tequila/releases/tag/v2.0.0"
-   ]
+   ],
+   "waits": "Your yes to switch to Tequila 2.0.0"
   },
   "version-lock": {
    "col": "done",
@@ -2197,6 +2199,10 @@
    "log": [
     {
      "at": "2027-01-02",
+     "text": "The test of unpacked textures on disk started."
+    },
+    {
+     "at": "2027-01-02",
      "text": "The hour on Tequila 2.0.0 was clean: 29.8 fps and no driver error."
     },
     {
@@ -2218,14 +2224,6 @@
     {
      "at": "2027-01-02",
      "text": "The hour-long test holds 29.9 to 30.0 fps at every stop so far."
-    },
-    {
-     "at": "2027-01-02",
-     "text": "The hour-long test of Tequila 2.0.0 started."
-    },
-    {
-     "at": "2027-01-02",
-     "text": "The frame timing is posted upstream, with a question for the same numbers from Windows."
     }
    ]
   },
