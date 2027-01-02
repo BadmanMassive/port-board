@@ -67,7 +67,7 @@
    "loop"
   ]
  },
- "saved": "2027-01-02T10:12:42Z",
+ "saved": "2027-01-02T10:21:36Z",
  "cards": {
   "base-101": {
    "col": "done",
@@ -400,7 +400,7 @@
    "links": []
   },
   "framegen": {
-   "col": "waiting",
+   "col": "doing",
    "kind": "feature",
    "pri": 2,
    "order": 8,
@@ -409,15 +409,13 @@
    "sure": 1,
    "helps": "smooth",
    "updated": "2027-01-02",
-   "look": "2027-01-03",
    "title": "Frame generation",
    "note": "Measure its card memory first.\nTequila #304, which evens out the FSR frame spacing, is part of v1.0.0, so it comes with that build.\nThe base is there now: a steady 30 in the city and at the airport on v1.1.0. First step: how much card memory it takes, and whether car shadows still smear.\n1 January: a test by someone else on an RTX 3070 under Linux found that with the card's memory full, FSR frame generation (2x) is what drops the game to 10 to 15 fps; with it off the drops ended (Tequila #410). First step stays: measure what it takes on the card.\nIf yes, a film to look at the trails behind cars.\nNow filming the same lap with and without it.\nHow many different pictures reach the screen is unknown: the recorder cannot measure it. Frame generation stays off.\n2 January: what frame generation costs is posted in #410.\nHow other games handle frame generation at 30 fps is also being looked up.\nChatGPT, 2 January, not checked: The half-speed test on the card is useful. FI1G1 native.log.zst:572 has FSR 3.1.6, flags 8, 1472×832. Native render/fg_motion.rs:23–30,103–126 and fsrfg.rs:257–280 can fall back to unfiltered motion. Check filtered=true and mark changed pixels near the bumper. fg_motion.hlsl:18–24,65–72 starts at 18.3 render pixels per frame on favourable forward road and 29.1 otherwise, with full weight at 27.5 / 43.7. Half speed can cross the threshold. LarpCity #3106 reports the smear in reverse but a clean quad airborne, returning on landing. https://git.gtahub.st/gamingwithhomie69/larpcity/issues/3106\nNext: Compare take-off and landing at similar road motion, with spinning wheels, plus an overcast pass. If the error stays on visible spokes in air, check their vectors. If it vanishes as the ground separates, focus on the contact edge. A jump also changes the shadow.\nOthers have seen the same smear in this game on another port. Plan: the film test of the guard first; if that is not enough, a car mask as in Classic; as a cheap fallback, frame generation only at some speeds.",
    "why": "Torn edges at the car's wheels and bumper with it on, none with it off. It stays off.",
    "links": [
     "https://github.com/recompdev/tequila/pull/304",
     "https://github.com/recompdev/tequila/issues/410"
-   ],
-   "waits": "The film test of a guard for the car's edges"
+   ]
   },
   "gpu-sample-gaps": {
    "col": "done",
@@ -2194,9 +2192,17 @@
  "loop": {
   "now": {
    "step": 3,
-   "action": "",
+   "action": "Frame generation: the car's edges, with the road guard and at half the speed",
    "updated": "2027-01-02",
    "log": [
+    {
+     "at": "2027-01-02",
+     "text": "Keeping unpacked textures on disk made no difference in speed or loading. Closed."
+    },
+    {
+     "at": "2027-01-02",
+     "text": "The textures test is done, result still to be read. Frame generation films started."
+    },
     {
      "at": "2027-01-02",
      "text": "The test of unpacked textures on disk started."
@@ -2216,14 +2222,6 @@
     {
      "at": "2027-01-02",
      "text": "Waiting column tidied: four cards closed, one merged, packed meshes back in the backlog."
-    },
-    {
-     "at": "2027-01-02",
-     "text": "Public board updated. Next in the queue: unpacked textures on disk, and the ray structure check."
-    },
-    {
-     "at": "2027-01-02",
-     "text": "The hour-long test holds 29.9 to 30.0 fps at every stop so far."
     }
    ]
   },
@@ -2719,7 +2717,7 @@
      "id": "fx",
      "title": "Frame generation: the car's edges, with the road guard and at half the speed",
      "card": "framegen",
-     "state": "planned",
+     "state": "running",
      "day": "2027-01-02",
      "ask": "Are the car's wheels and lower bumper cleaner with LARP_FSR_FG_MOTION=1, and at half the speed?",
      "then": "Guard cleaner: tried on v2.0.0 and shown to BadmanMassive. Half speed cleaner: the distance between two frames is the cause. Neither: the motion of wheels and shadows is looked at.",
