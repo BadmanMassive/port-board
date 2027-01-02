@@ -67,7 +67,7 @@
    "loop"
   ]
  },
- "saved": "2027-01-02T10:59:00Z",
+ "saved": "2027-01-02T11:31:42Z",
  "cards": {
   "base-101": {
    "col": "done",
@@ -677,7 +677,7 @@
    "links": []
   },
   "mesh-pack": {
-   "col": "backlog",
+   "col": "doing",
    "kind": "issue",
    "pri": 2,
    "order": 4,
@@ -1179,12 +1179,12 @@
    "updated": "2027-01-02",
    "look": "2027-01-03",
    "title": "Move our build to Tequila 2.0.0 (v200a)",
-   "note": "Tequila v2.0.0 plus our samplers' places runs here: 51.6 fps in Benchmark V2, our best so far, with no driver error.\n48 of 48 city jumps were clean; with the hang check no loss in 154 jumps, against 5 in 43 without it.\nPlants are not softer than in the build before. Cables look thinner and the light more neutral; the cause is open.\nThe hour-long test was clean: 29.8 fps, the same as the build before, and no driver error.\nChatGPT, 2 January, not checked: FINDINGS 251 measures still pictures. Thin cables and leaves may disappear during slow turns on the stream even if they look good in a still. That is a guess. LK11 env.txt:5–11 has frame generation and sync off, scale 0.77 and a 7200 MiB card budget. play-tequila-v200.sh:93–96,276–284 can change those settings in stream mode.\nNext: Check the effective settings first. If only the stream loses detail, check delivery before changing shaders. If both stay clear, drop this lead.\nA build with the position log (v200d) is tried after the next tests. It is not switched over yet.",
+   "note": "Tequila v2.0.0 plus our samplers' places runs here: 51.6 fps in Benchmark V2, our best so far, with no driver error.\n48 of 48 city jumps were clean; with the hang check no loss in 154 jumps, against 5 in 43 without it.\nPlants are not softer than in the build before. Cables look thinner and the light more neutral; the cause is open.\nThe hour-long test was clean: 29.8 fps, the same as the build before, and no driver error.\nChatGPT, 2 January, not checked: FINDINGS 251 measures still pictures. Thin cables and leaves may disappear during slow turns on the stream even if they look good in a still. That is a guess. LK11 env.txt:5–11 has frame generation and sync off, scale 0.77 and a 7200 MiB card budget. play-tequila-v200.sh:93–96,276–284 can change those settings in stream mode.\nNext: Check the effective settings first. If only the stream loses detail, check delivery before changing shaders. If both stay clear, drop this lead.\nA build with the position log (v200d) is tried after the next tests.",
    "why": "Benchmark, city jumps, plants and an hour of play are fine.",
    "links": [
     "https://github.com/recompdev/tequila/releases/tag/v2.0.0"
    ],
-   "waits": "The switch in play"
+   "waits": "How it does in real play"
   },
   "version-lock": {
    "col": "done",
@@ -1498,19 +1498,19 @@
    "note": "Not one to go back to: these are only the settings older tests start from.\nThe hour passed level with the build before it: 29.9 fps on average over 36 places, none below 29.5, 7 frames over 100 ms, no driver errors.\n36 minutes of fast city driving without a hang, at 29.2 fps on average. One pause of 2.4 seconds there, when five shader programs were made for the first time.\nOut over the sea, 24 of 24 starts without a hang, with the same code but one setting less.\nIt logs the position. In play it was judged with the recorder on: 107 minutes at 29.8 fps."
   },
   "v110t-7200": {
-   "status": "playing",
+   "status": "reference",
    "minutes": 107,
    "fps": 29.8,
    "card": null,
    "errors": 0,
    "worst": 761,
    "hitches": null,
-   "order": 0,
+   "order": 1,
    "updated": "2027-01-02",
    "name": "Tequila v1.1.0 with our changes, plus the recorder",
    "settings": "Build v110t. CARD_BUDGET=7200 LARP_PC_SPILL_FREE_MB=350 LARP_PC_FILES_BACK_MB=128 LARP_PC_LIST_USES=100 LARP_PC_STATIC_ANISO=0 LARP_PC_RENDER_PIPELINES=8192 NATIVE_VKD3D=vkd3d-wave (Elinchi's shader patch), MemorySwapMax=0 for the game, LARP_PC_FILES_TRACE",
    "runs": "",
-   "note": "v110b plus one thing: it writes down which textures the game asks for.\nAt the airport, driven through indoors, never under 28.9 fps. Mostly countryside, then the city and the port tunnel. The longest pauses, 0.7 and 0.8 seconds, came while shader programs were made.\nThen 36 minutes of fast city driving as a test: 29.0 fps, no driver errors, one pause of 0.6 seconds.\nCity laps on 2 January: 33.4 fps; the second run lost the card after a jump into the city (Xid 109). This build has no fix for that hang.\nA further run on 2 January: 32.4 fps."
+   "note": "v110b plus one thing: it writes down which textures the game asks for.\nAt the airport, driven through indoors, never under 28.9 fps. Mostly countryside, then the city and the port tunnel. The longest pauses, 0.7 and 0.8 seconds, came while shader programs were made.\nThen 36 minutes of fast city driving as a test: 29.0 fps, no driver errors, one pause of 0.6 seconds.\nCity laps on 2 January: 33.4 fps; the second run lost the card after a jump into the city (Xid 109). This build has no fix for that hang.\nA further run on 2 January: 32.4 fps.\nIn play until 2 January, then replaced by Tequila 2.0.0."
   },
   "v110x-7200": {
    "status": "reference",
@@ -1558,7 +1558,7 @@
    "note": "Not yet one to play: a benchmark run and city jumps so far. The fps figure is Tequila's Benchmark V2 (city 50.9, crowd 50.0, glides 54.3), our best so far; a Windows 3070 made 53.6 on v1.1.0. No driver error. First start took 30 minutes. 48 of 48 city jumps were clean. Plants are not softer than in the version in play; cables look thinner and light more neutral, cause open."
   },
   "v200b-7200": {
-   "status": "candidate",
+   "status": "playing",
    "minutes": 60,
    "fps": null,
    "card": null,
@@ -1567,10 +1567,10 @@
    "hitches": null,
    "order": 0,
    "updated": "2027-01-02",
-   "name": "Tequila v2.0.0 with our changes (v200b), proposed",
+   "name": "Tequila v2.0.0 with our changes, plus the position log",
    "settings": "Build v200b = v2.0.0 plus our samplers' places and scene step hop. LARP_PC_STATIC_ANISO=0, NATIVE_VKD3D=vkd3d-wave, CARD_BUDGET=7200, LARP_PC_RENDER_PIPELINES=8192, LARP_PC_SPILL_FREE_MB=350",
    "runs": "LK11",
-   "note": "Being tested on Tequila 2.0.0. Its forerunner v200a made 51.6 fps in Tequila's Benchmark V2 and was clean in 48 city jumps. An hour on 2 January: 29.8 fps, no driver error."
+   "note": "In play since 2 January (v200d: v200b plus the position log). Its forerunner v200a made 51.6 fps in Tequila's Benchmark V2 and was clean in 48 city jumps. An hour on 2 January: 29.8 fps, no driver error."
   }
  },
  "prs": {
@@ -2194,9 +2194,21 @@
  "loop": {
   "now": {
    "step": 3,
-   "action": "",
+   "action": "Fast driving in v2.0.0, packed mesh data off and on",
    "updated": "2027-01-02",
    "log": [
+    {
+     "at": "2027-01-02",
+     "text": "Tequila 2.0.0 is now the version in play, tried and clean."
+    },
+    {
+     "at": "2027-01-02",
+     "text": "The ray structure mix-up never happened in 12 city jumps here. Closed."
+    },
+    {
+     "at": "2027-01-02",
+     "text": "The ray structure check has run. The packed meshes test started."
+    },
     {
      "at": "2027-01-02",
      "text": "In the crowded terminal, frame generation with the motion filter keeps 30 real frames and shows about 60."
@@ -2216,18 +2228,6 @@
     {
      "at": "2027-01-02",
      "text": "The textures test is done, result still to be read. Frame generation films started."
-    },
-    {
-     "at": "2027-01-02",
-     "text": "The play entry with Tequila 2.0.0 starts cleanly. Not switched over yet."
-    },
-    {
-     "at": "2027-01-02",
-     "text": "The test of unpacked textures on disk started."
-    },
-    {
-     "at": "2027-01-02",
-     "text": "The hour on Tequila 2.0.0 was clean: 29.8 fps and no driver error."
     }
    ]
   },
@@ -2734,7 +2734,7 @@
      "id": "hl",
      "title": "Fast driving in v2.0.0, packed mesh data off and on",
      "card": "mesh-pack",
-     "state": "planned",
+     "state": "running",
      "day": "2027-01-02",
      "ask": "Is fast driving quicker with packed mesh data in v2.0.0, and are the cars whole?",
      "then": "",
