@@ -67,7 +67,7 @@
    "loop"
   ]
  },
- "saved": "2027-01-02T12:21:21Z",
+ "saved": "2027-01-02T12:31:02Z",
  "cards": {
   "base-101": {
    "col": "done",
@@ -625,7 +625,7 @@
    "waits": "The merge of #733"
   },
   "lists-527": {
-   "col": "leads",
+   "col": "done",
    "kind": "lead",
    "pri": 2,
    "order": 1,
@@ -633,10 +633,10 @@
    "effort": 2,
    "sure": 1,
    "helps": "fps",
-   "updated": "2026-12-31",
+   "updated": "2027-01-02",
    "title": "Fewer command lists a frame (Tequila #527)",
-   "note": "MagdalenaBaie's change joins the command lists of a frame, 134 become 53, and sends less ray tracing data to the card. Measured so far on one PC with Windows and an RTX 3070, the same card as ours.\nNot tried on Linux yet. There every list costs extra work in vkd3d-proton, so it could help more than on Windows. That is a guess.\nTo do: read the code, then a short city test with and without.",
-   "why": "Written for the same card, but not measured on Linux",
+   "note": "MagdalenaBaie's change joins the command lists of a frame, 134 become 53, and sends less ray tracing data to the card. Measured so far on one PC with Windows and an RTX 3070, the same card as ours.\nNot tried on Linux yet. There every list costs extra work in vkd3d-proton, so it could help more than on Windows. That is a guess.\nTo do: read the code, then a short city test with and without.\n2 January: its author closed the request because the change is in v2.0.0, now in play. No test of our own needed to get it.",
+   "why": "It is part of Tequila 2.0.0, which is in play",
    "links": [
     "https://github.com/recompdev/tequila/pull/527"
    ]
@@ -1805,9 +1805,9 @@
   "tequila-527": {
    "proj": "tequila",
    "num": 527,
-   "use": "test",
-   "why": "Joins the command lists of a frame (134 become 53) and sends less ray tracing data to the card. Written for the RTX 3070, not tried on Linux.",
-   "updated": "2026-12-31"
+   "use": "inuse",
+   "why": "Joins the command lists of a frame and sends less ray tracing data. It is part of Tequila 2.0.0, which is in play.",
+   "updated": "2027-01-02"
   },
   "tequila-541": {
    "proj": "tequila",
@@ -1829,13 +1829,6 @@
    "use": "inuse",
    "why": "v1.1.0 came out with a check that ends the new renderer while it starts on Linux. This is our fix for it. In Ememas07's version since 31 Dec (#130); still open here. Confirmed on two other PCs. On one of them it started 23 of 23 times with the fix. Said on 1 January to be in the v1.2.0 release candidate (Ememas07 eea04217); not in a stable release yet. In Tequila v2.0.0 (2 January); the pull request was then closed by us.",
    "updated": "2027-01-02"
-  },
-  "tequila-571": {
-   "proj": "tequila",
-   "num": 571,
-   "use": "watch",
-   "why": "Leaves unused work out of the programs that draw shapes. On an RTX 3070 under Windows it saved about 0.3 ms a frame. A small gain to test once it has settled.",
-   "updated": "2026-12-31"
   },
   "tequila-658": {
    "proj": "tequila",
@@ -2115,8 +2108,8 @@
    "tequila-527": {
     "title": "Native: unsplit note/marker command lists, trim TLAS instance uploads, and shield calm 8 GB focus dips",
     "author": "MagdalenaBaie",
-    "state": "open",
-    "changed": "2027-01-01"
+    "state": "closed",
+    "changed": "2027-01-02"
    },
    "tequila-541": {
     "title": "Native: how much of the limit stays free of the files' textures can be set (LARP_PC_SPILL_FREE_MB)",
@@ -2135,12 +2128,6 @@
     "author": "BadmanMassive",
     "state": "closed",
     "changed": "2027-01-02"
-   },
-   "tequila-571": {
-    "title": "Native: unlock meshtrim shader_opt, trim depth-only mesh shaders, and compact dead varyings",
-    "author": "MagdalenaBaie",
-    "state": "open",
-    "changed": "2026-12-31"
    },
    "tequila-658": {
     "title": "Under Wine, a shader's own pick of a buffer is checked before it is read (lost NVIDIA card)",
@@ -2780,6 +2767,14 @@
     {
      "at": "2027-01-02",
      "proj": "Tequila",
+     "title": "Less waiting around textures and gentler ray memory, offered",
+     "text": "MagdalenaBaie offers three changes on 2.0.0: less lock waiting when textures change hands, smaller steps when ray memory is given back, and less scanning of memory. Each has its own off switch.",
+     "us": "It touches card memory on 8 GB. Passed to the main session to read.",
+     "url": "https://github.com/recompdev/tequila/pull/738"
+    },
+    {
+     "at": "2027-01-02",
+     "proj": "Tequila",
      "title": "A fix for starting 2.0.0 on Linux is offered",
      "text": "Tequila 2.0.0 does not start on Linux with its own run.sh until #733 is merged.",
      "us": "Ours, with CaptainIgl00 as co-author.",
@@ -2788,10 +2783,26 @@
     {
      "at": "2027-01-02",
      "proj": "Tequila",
+     "title": "A report of 15 real frames with DLSS frame generation on 2.0.0",
+     "text": "A Windows player with a 16 GB card gets 15 real frames a second with DLSS frame generation 4x, and 34 to 38 with it off.",
+     "us": "We test FSR frame generation, not DLSS. Worth watching.",
+     "url": "https://github.com/recompdev/tequila/issues/732"
+    },
+    {
+     "at": "2027-01-02",
+     "proj": "Tequila",
      "title": "The official 2.0.0 download does not start with its Linux script",
      "text": "The script still asks for a folder of compiled shaders that the 2.0.0 ZIP no longer has, so it stops before the game starts.",
      "us": "Our build in play is our own and starts. Worth knowing for anyone who takes the official ZIP on Linux.",
      "url": "https://github.com/recompdev/tequila/issues/731"
+    },
+    {
+     "at": "2027-01-02",
+     "proj": "Vodka Continued",
+     "title": "Keeping ray tracing work memory on the card",
+     "text": "A change gives the buffers that ray tracing builds work in a high priority to stay on the card, so a full card does not move them out.",
+     "us": "Could matter on an 8 GB card. Passed to the main session to read.",
+     "url": "https://git.gtahub.st/ClemEsBot1/vodka-continued/pulls/1299"
     },
     {
      "at": "2027-01-02",
