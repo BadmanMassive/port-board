@@ -67,7 +67,7 @@
    "loop"
   ]
  },
- "saved": "2027-01-02T11:35:13Z",
+ "saved": "2027-01-02T11:41:42Z",
  "cards": {
   "base-101": {
    "col": "done",
@@ -411,13 +411,13 @@
    "updated": "2027-01-02",
    "look": "2027-01-03",
    "title": "Frame generation",
-   "note": "Measure its card memory first.\nTequila #304, which evens out the FSR frame spacing, is part of v1.0.0, so it comes with that build.\nThe base is there now: a steady 30 in the city and at the airport on v1.1.0. First step: how much card memory it takes, and whether car shadows still smear.\n1 January: a test by someone else on an RTX 3070 under Linux found that with the card's memory full, FSR frame generation (2x) is what drops the game to 10 to 15 fps; with it off the drops ended (Tequila #410). First step stays: measure what it takes on the card.\nIf yes, a film to look at the trails behind cars.\nNow filming the same lap with and without it.\nHow many different pictures reach the screen is unknown: the recorder cannot measure it. Frame generation stays off.\n2 January: what frame generation costs is posted in #410.\nHow other games handle frame generation at 30 fps is also being looked up.\nChatGPT, 2 January, not checked: The half-speed test on the card is useful. FI1G1 native.log.zst:572 has FSR 3.1.6, flags 8, 1472×832. Native render/fg_motion.rs:23–30,103–126 and fsrfg.rs:257–280 can fall back to unfiltered motion. Check filtered=true and mark changed pixels near the bumper. fg_motion.hlsl:18–24,65–72 starts at 18.3 render pixels per frame on favourable forward road and 29.1 otherwise, with full weight at 27.5 / 43.7. Half speed can cross the threshold. LarpCity #3106 reports the smear in reverse but a clean quad airborne, returning on landing. https://git.gtahub.st/gamingwithhomie69/larpcity/issues/3106\nNext: Compare take-off and landing at similar road motion, with spinning wheels, plus an overcast pass. If the error stays on visible spokes in air, check their vectors. If it vanishes as the ground separates, focus on the contact edge. A jump also changes the shadow.\nOthers have seen the same smear in this game on another port. Plan: the film test of the guard first; if that is not enough, a car mask as in Classic; as a cheap fallback, frame generation only at some speeds.\nHalf the speed does not help. Left: soft patches on the road behind the car. Next: the same film with Tequila 2.0.0.\nNext: a look at it in play, once 2.0.0 is in.",
+   "note": "Measure its card memory first.\nTequila #304, which evens out the FSR frame spacing, is part of v1.0.0, so it comes with that build.\nThe base is there now: a steady 30 in the city and at the airport on v1.1.0. First step: how much card memory it takes, and whether car shadows still smear.\n1 January: a test by someone else on an RTX 3070 under Linux found that with the card's memory full, FSR frame generation (2x) is what drops the game to 10 to 15 fps; with it off the drops ended (Tequila #410). First step stays: measure what it takes on the card.\nIf yes, a film to look at the trails behind cars.\nNow filming the same lap with and without it.\nHow many different pictures reach the screen is unknown: the recorder cannot measure it. Frame generation stays off.\n2 January: what frame generation costs is posted in #410.\nHow other games handle frame generation at 30 fps is also being looked up.\nChatGPT, 2 January, not checked: The half-speed test on the card is useful. FI1G1 native.log.zst:572 has FSR 3.1.6, flags 8, 1472×832. Native render/fg_motion.rs:23–30,103–126 and fsrfg.rs:257–280 can fall back to unfiltered motion. Check filtered=true and mark changed pixels near the bumper. fg_motion.hlsl:18–24,65–72 starts at 18.3 render pixels per frame on favourable forward road and 29.1 otherwise, with full weight at 27.5 / 43.7. Half speed can cross the threshold. LarpCity #3106 reports the smear in reverse but a clean quad airborne, returning on landing. https://git.gtahub.st/gamingwithhomie69/larpcity/issues/3106\nNext: Compare take-off and landing at similar road motion, with spinning wheels, plus an overcast pass. If the error stays on visible spokes in air, check their vectors. If it vanishes as the ground separates, focus on the contact edge. A jump also changes the shadow.\nOthers have seen the same smear in this game on another port. Plan: the film test of the guard first; if that is not enough, a car mask as in Classic; as a cheap fallback, frame generation only at some speeds.\nHalf the speed does not help. Left: soft patches on the road behind the car. Next: the same film with Tequila 2.0.0.",
    "why": "A motion filter repairs most of the torn edges at the car's wheels, and 30 real frames hold. It stays off until it has been seen in play.",
    "links": [
     "https://github.com/recompdev/tequila/pull/304",
     "https://github.com/recompdev/tequila/issues/410"
    ],
-   "waits": "A look at it in play, after Tequila 2.0.0 itself"
+   "waits": "A look at it in play, now on Tequila 2.0.0"
   },
   "gpu-sample-gaps": {
    "col": "done",
@@ -606,6 +606,26 @@
    "why": "Shader waits from over 2 seconds to none in the same drive, at the same fps.",
    "links": []
   },
+  "linux-zip-start": {
+   "col": "waiting",
+   "kind": "issue",
+   "pri": 1,
+   "order": 1,
+   "gain": 3,
+   "effort": 1,
+   "sure": 3,
+   "helps": "stability",
+   "updated": "2027-01-02",
+   "look": "2027-01-03",
+   "title": "Tequila 2.0.0 does not start on Linux with its own script",
+   "note": "2 January: reported by CaptainIgl00 (#731). Until the fix is in, linux/run.sh of the official 2.0.0 ZIP stops before the game starts. Offered as #733: their fix and our test.",
+   "why": "The script asks for a folder the official download no longer has. Our fix is offered.",
+   "links": [
+    "https://github.com/recompdev/tequila/issues/731",
+    "https://github.com/recompdev/tequila/pull/733"
+   ],
+   "waits": "The merge of #733"
+  },
   "lists-527": {
    "col": "leads",
    "kind": "lead",
@@ -686,7 +706,7 @@
    "sure": 2,
    "helps": "fps",
    "updated": "2027-01-02",
-   "title": "Packed mesh data, switched off in v1.1.0",
+   "title": "Packed mesh data, off by default in Tequila",
    "note": "Mesh programs can hand small numbers on two at a time, which leaves more room on the card. Tequila had this on up to v1.0.0 and switched it off in v1.1.0.\nnapfkuchen1 measured 3.5 % more fps with it on an RTX 2080, MagdalenaBaie 1.3 % on an RTX 3070, both on Windows and without faults in the picture.\nOn Linux on 1 January, fast city laps, three rounds: another 1.4 fps on top of the smaller ray tracing memory, 35.8 in place of 34.4, ahead in every round.\nv1.1.0 switched it off because of broken cars and buildings. Next: pictures at ten fixed places with and without it.\nIn the benchmark, also on 1 January: no gain, 50.9 fps with and without it. Pictures at its ten places show no broken cars or buildings. So if it helps, it helps in fast driving only. Next: the city laps again with the order turned round, to see whether the 1.4 fps hold.\nLater on 1 January a build with it on seemed less good in play than the one before. Sharpness is the same with and without it at six places with plants (RQ), and in a slow camera move between the two builds (RF3). Filmed at 60 fps, two takes each (RG): no difference in how light and frames move.\nChatGPT, 2 January, not checked: The v2.0.0 tag includes packing (247), but v200-linux native/crates/tequila-pc/src/render/meshtrim.rs:169–185,200–204 defaults to off. Neither runs/proposed:1 nor LK11 env.txt:1–13 requests it. The earlier fast-driving gain remains untested on this release.\nNext: If fast driving still needs work, compare the same v2 city laps with LARP_MESH_PACK off and on, reversing order with warm caches. Check cars and buildings in motion. Drop it if the gain disappears or the picture breaks.\nHere it was worth 1.4 fps in city laps and nothing in the benchmark. Tequila 2.0.0 goes into play without it.\nThe hour's fast routes run on 2.0.0, and the test is queued.\nThe test on 2.0.0 stays queued.",
    "why": "+1.4 fps in fast city laps, nothing in the benchmark. +1.3 % on a 3070 and +3.5 % on a 2080, both on Windows. Its effect on the picture under test, so not a free gain.",
    "links": [
@@ -1076,7 +1096,7 @@
    "look": "2027-01-03",
    "title": "Lamps flicker in the terminal, the club and at night",
    "note": "The port tunnel is off this list: a video of 31 Dec shows a wave of light that runs through it every 1.7 seconds, smoothly and in order. That is very likely how the game means it. Our reading of 30 Dec, a fault, was wrong: six pictures in 3 seconds were too few to see a wave.\nStill open: flicker in the airport terminal, in the club and on a night mission, all seen on builds before v1.1.0.\nTwo minutes in the airport terminal in play on v1.1.0 (31 Dec, daytime): no flicker reported. The club and a night mission are still to come.\nThe club can be tested: its inside loads outside the mission (1 January). Over three and a half seconds its lamps were steady, but the card had 800 MiB free, and the flicker on older builds came with a full card.\nThat was done the same night: two minutes of fast city driving first, then the club, the terminal and the club again. With the card nearly full every lamp kept its brightness.\nSo the flicker can't be brought back on v1.1.0 so far. What is left is a night mission in play.\n2 January: the night mission is now to be checked on Tequila 2.0.0.",
-   "why": "Seen on older builds only. On v1.1.0 the club and the terminal were steady, also with a nearly full card.",
+   "why": "Seen on older builds only. On v1.1.0 the club and the terminal were steady, also with a nearly full card. Not yet looked at on 2.0.0, now in play.",
    "links": [
     "https://git.gtahub.st/ClemEsBot1/vodka-continued/pulls/754",
     "https://git.gtahub.st/ClemEsBot1/vodka-continued/issues/631",
@@ -1826,6 +1846,13 @@
    "why": "Our fix for the hang in the reflection shader: a check that there is a buffer at the number. 58 jumps into the city and 11 trips out to sea without a loss, against 5 losses in 43 jumps without it. On 2 January we added that it also keeps about 500 MiB of the card from the driver. In Tequila v2.0.0 (2 January); the pull request was then closed by us.",
    "updated": "2027-01-02"
   },
+  "tequila-733": {
+   "proj": "tequila",
+   "num": 733,
+   "use": "ours",
+   "why": "Our fix, with CaptainIgl00's: the official 2.0.0 ZIP starts on Linux again with linux/run.sh, without a shader-replace folder.",
+   "updated": "2027-01-02"
+  },
   "vkc-1077": {
    "proj": "vkc",
    "num": 1077,
@@ -2123,6 +2150,12 @@
     "state": "closed",
     "changed": "2027-01-02"
    },
+   "tequila-733": {
+    "title": "Linux: the 2.0 ZIP starts again without a shader-replace folder (#731)",
+    "author": "BadmanMassive",
+    "state": "open",
+    "changed": "2027-01-02"
+   },
    "vkc-1077": {
     "title": "fix(native): keep the samplers' places with vkd3d-proton's descriptor heaps",
     "author": "nstallman",
@@ -2199,6 +2232,10 @@
    "log": [
     {
      "at": "2027-01-02",
+     "text": "Offered a fix so that Tequila 2.0.0 starts on Linux again (#733)."
+    },
+    {
+     "at": "2027-01-02",
      "text": "Tequila 2.0.0 is now the version in play, tried and clean."
     },
     {
@@ -2224,10 +2261,6 @@
     {
      "at": "2027-01-02",
      "text": "Keeping unpacked textures on disk made no difference in speed or loading. Closed."
-    },
-    {
-     "at": "2027-01-02",
-     "text": "The textures test is done, result still to be read. Frame generation films started."
     }
    ]
   },
@@ -2522,17 +2555,6 @@
   "plan": {
    "blocks": [
     {
-     "id": "rf",
-     "title": "The same slow camera move through the forest, filmed in both builds",
-     "card": "hang",
-     "state": "done",
-     "day": "2027-01-01",
-     "ask": "Is v110y's picture softer than v110t's while the camera moves slowly past grass and trees?",
-     "then": "Softer: take its changes out one by one. The same: BadmanMassive judges the clips without knowing which is which, and the hour-long test may run.",
-     "stop": "When both films are good (the first two rounds had none).",
-     "note": ""
-    },
-    {
      "id": "rg",
      "title": "How shadows move: both builds, and the new one without the hang check or without packing",
      "card": "hang",
@@ -2731,6 +2753,17 @@
      "note": ""
     },
     {
+     "id": "lk12",
+     "title": "The hour-long test of Tequila v2.0.0 with frame generation",
+     "card": "framegen",
+     "state": "planned",
+     "day": "2027-01-02",
+     "ask": "Does v2.0.0 with frame generation and the motion filter hold 30 real frames for an hour, without a hang?",
+     "then": "",
+     "stop": "At a hang or driver error",
+     "note": ""
+    },
+    {
      "id": "hl",
      "title": "Fast driving in v2.0.0, packed mesh data off and on",
      "card": "mesh-pack",
@@ -2746,6 +2779,22 @@
   "news": {
    "checked": "2027-01-02",
    "items": [
+    {
+     "at": "2027-01-02",
+     "proj": "Tequila",
+     "title": "A fix for starting 2.0.0 on Linux is offered",
+     "text": "Tequila 2.0.0 does not start on Linux with its own run.sh until #733 is merged.",
+     "us": "Ours, with CaptainIgl00 as co-author.",
+     "url": "https://github.com/recompdev/tequila/pull/733"
+    },
+    {
+     "at": "2027-01-02",
+     "proj": "Tequila",
+     "title": "The official 2.0.0 download does not start with its Linux script",
+     "text": "The script still asks for a folder of compiled shaders that the 2.0.0 ZIP no longer has, so it stops before the game starts.",
+     "us": "Our build in play is our own and starts. Worth knowing for anyone who takes the official ZIP on Linux.",
+     "url": "https://github.com/recompdev/tequila/issues/731"
+    },
     {
      "at": "2027-01-02",
      "proj": "Tequila",
