@@ -67,7 +67,7 @@
    "loop"
   ]
  },
- "saved": "2027-01-02T08:57:06Z",
+ "saved": "2027-01-02T09:05:21Z",
  "cards": {
   "base-101": {
    "col": "done",
@@ -89,7 +89,7 @@
    ]
   },
   "base-120": {
-   "col": "waiting",
+   "col": "done",
    "kind": "fix",
    "pri": 2,
    "order": 1,
@@ -97,15 +97,13 @@
    "effort": 2,
    "sure": 1,
    "helps": "fps",
-   "updated": "2027-01-01",
-   "look": "2027-01-04",
+   "updated": "2027-01-02",
    "title": "Move our build to Tequila v1.2.0",
-   "note": "A first test build came out on 1 January in Ememas07's (Marc's) fork, 208 changes past v1.1.0. By its makers' word it is little tested, and not at all on Linux.\nOurs in it: the start fix for Linux and the setting for free card memory. Also in it: aa-stdioh's two changes for less ray tracing memory, which we test now.\nWorth a look for us: it asks for the card's free memory off the drawing thread under Proton, and less waiting between threads for texture views.\nNot in it: a fix for the hang.",
+   "note": "A first test build came out on 1 January in Ememas07's (Marc's) fork, 208 changes past v1.1.0. By its makers' word it is little tested, and not at all on Linux.\nOurs in it: the start fix for Linux and the setting for free card memory. Also in it: aa-stdioh's two changes for less ray tracing memory, which we test now.\nWorth a look for us: it asks for the card's free memory off the drawing thread under Proton, and less waiting between threads for texture views.\nNot in it: a fix for the hang.\nClosed on 2 January: Tequila 2.0.0 replaces this move.",
    "why": "Brings in what we carry ourselves now. No gain measured yet.",
    "links": [
     "https://github.com/Ememas07/tequila/releases/tag/manual-1.2.0-rc1"
-   ],
-   "waits": "The final v1.2.0"
+   ]
   },
   "buffer-holes": {
    "col": "backlog",
@@ -199,7 +197,7 @@
    "links": []
   },
   "classic-xid13": {
-   "col": "waiting",
+   "col": "done",
    "kind": "issue",
    "pri": 4,
    "order": 20,
@@ -207,16 +205,14 @@
    "effort": 1,
    "sure": 2,
    "helps": "stability",
-   "updated": "2027-01-01",
-   "look": "2027-01-03",
+   "updated": "2027-01-02",
    "title": "Classic under Proton loses the card: a patch works, no pull request yet",
-   "note": "ranyery points out that issue #644 is the same problem as #72. A patch that connects the same two switches works for two people, one of them on v1.1.0 for almost four hours. There is no pull request for it yet. The patch in #644 is from its reporter; credit crimsonblake.\nFrom 2.0.0 Ememas07's Tequila has no Classic renderer any more (2.0.0-legacy is the last), so this matters only for that version and for recompdev's.",
+   "note": "ranyery points out that issue #644 is the same problem as #72. A patch that connects the same two switches works for two people, one of them on v1.1.0 for almost four hours. There is no pull request for it yet. The patch in #644 is from its reporter; credit crimsonblake.\nFrom 2.0.0 Ememas07's Tequila has no Classic renderer any more (2.0.0-legacy is the last), so this matters only for that version and for recompdev's.\nClosed on 2 January: 2.0.0 has no Classic renderer, and our build is moving to it.",
    "why": "Classic, the older renderer, stops with a lost card (Xid 13) for some Linux players.",
    "links": [
     "https://github.com/recompdev/tequila/issues/72",
     "https://github.com/recompdev/tequila/issues/644"
-   ],
-   "waits": "Whether crimsonblake sends the pull request"
+   ]
   },
   "coarse-motion": {
    "col": "leads",
@@ -438,7 +434,7 @@
    "links": []
   },
   "hair-memory": {
-   "col": "waiting",
+   "col": "done",
    "kind": "fix",
    "pri": 3,
    "order": 8,
@@ -447,14 +443,12 @@
    "sure": 2,
    "helps": "smooth",
    "updated": "2027-01-02",
-   "look": "2027-01-02",
    "title": "Hair takes card memory only where there is hair",
-   "note": "aa-stdioh's change (Ememas07 #157): hair gets memory only where hair lies, up to 66 MiB less. Their figure: 24 MiB in place of 90 in the usual views on an 8 GB RTX 3070 Ti laptop.\nIt goes into a test build of ours (v110z, own switch LARP_PC_DYNAMIC_HAIR). Card tests first, then a city and crowd run. Not in play yet.\n2 January: v110z is built and its card tests are as before. Not run in the game yet.\nWith our settings the saving is 14 MiB, not 66.",
+   "note": "aa-stdioh's change (Ememas07 #157): hair gets memory only where hair lies, up to 66 MiB less. Their figure: 24 MiB in place of 90 in the usual views on an 8 GB RTX 3070 Ti laptop.\nIt goes into a test build of ours (v110z, own switch LARP_PC_DYNAMIC_HAIR). Card tests first, then a city and crowd run. Not in play yet.\n2 January: v110z is built and its card tests are as before. Not run in the game yet.\nWith our settings the saving is 14 MiB, not 66.\nClosed on 2 January: the change is in Tequila. With our settings it saved only 14 MiB, so the old test build is not followed up.",
    "why": "A small saving of card memory with our settings.",
    "links": [
     "https://github.com/Ememas07/tequila/pull/157"
-   ],
-   "waits": "A city and crowd run with v110z"
+   ]
   },
   "hang": {
    "col": "done",
@@ -578,9 +572,9 @@
    "effort": 2,
    "sure": 2,
    "helps": "stability",
-   "updated": "2027-01-01",
+   "updated": "2027-01-02",
    "title": "A lent picture that work on its way can't find: a real gap, but not what hangs our card",
-   "note": "Mandy found this in their version and repaired it; credit to them. Tequila keeps six copies of its picture table under Wine. A place that borrows another's picture was given its own in the newest copy only, so work still on its way with an older copy could find an old picture or nothing.\nA real gap, shown on our card, but not what hangs it: with this repair and without the check in the shader, the card was still lost on the 13th jump into the city.\nA second check found a fault in our repair: it can overwrite a place that older lists still read. The repair needs mending before it can be offered.",
+   "note": "Mandy found this in their version and repaired it; credit to them. Tequila keeps six copies of its picture table under Wine. A place that borrows another's picture was given its own in the newest copy only, so work still on its way with an older copy could find an old picture or nothing.\nA real gap, shown on our card, but not what hangs it: with this repair and without the check in the shader, the card was still lost on the 13th jump into the city.\nA second check found a fault in our repair: it can overwrite a place that older lists still read. The repair needs mending before it can be offered.\n2 January: the card about offering the repair is merged into this one. Both repairs were built and tested on the card for Tequila's main. Before they can be offered, the overwritten place has to be mended.",
    "why": "The same area as our hang: work on its way that reads an older copy of the picture table.",
    "links": []
   },
@@ -683,24 +677,22 @@
    "links": []
   },
   "mesh-pack": {
-   "col": "waiting",
+   "col": "backlog",
    "kind": "issue",
-   "pri": 1,
+   "pri": 2,
    "order": 4,
    "gain": 1,
    "effort": 1,
    "sure": 2,
    "helps": "fps",
-   "updated": "2027-01-01",
-   "look": "2027-01-02",
+   "updated": "2027-01-02",
    "title": "Packed mesh data, switched off in v1.1.0",
-   "note": "Mesh programs can hand small numbers on two at a time, which leaves more room on the card. Tequila had this on up to v1.0.0 and switched it off in v1.1.0.\nnapfkuchen1 measured 3.5 % more fps with it on an RTX 2080, MagdalenaBaie 1.3 % on an RTX 3070, both on Windows and without faults in the picture.\nOn Linux on 1 January, fast city laps, three rounds: another 1.4 fps on top of the smaller ray tracing memory, 35.8 in place of 34.4, ahead in every round.\nv1.1.0 switched it off because of broken cars and buildings. Next: pictures at ten fixed places with and without it.\nIn the benchmark, also on 1 January: no gain, 50.9 fps with and without it. Pictures at its ten places show no broken cars or buildings. So if it helps, it helps in fast driving only. Next: the city laps again with the order turned round, to see whether the 1.4 fps hold.\nLater on 1 January a build with it on seemed less good in play than the one before. Sharpness is the same with and without it at six places with plants (RQ), and in a slow camera move between the two builds (RF3). Filmed at 60 fps, two takes each (RG): no difference in how light and frames move.",
+   "note": "Mesh programs can hand small numbers on two at a time, which leaves more room on the card. Tequila had this on up to v1.0.0 and switched it off in v1.1.0.\nnapfkuchen1 measured 3.5 % more fps with it on an RTX 2080, MagdalenaBaie 1.3 % on an RTX 3070, both on Windows and without faults in the picture.\nOn Linux on 1 January, fast city laps, three rounds: another 1.4 fps on top of the smaller ray tracing memory, 35.8 in place of 34.4, ahead in every round.\nv1.1.0 switched it off because of broken cars and buildings. Next: pictures at ten fixed places with and without it.\nIn the benchmark, also on 1 January: no gain, 50.9 fps with and without it. Pictures at its ten places show no broken cars or buildings. So if it helps, it helps in fast driving only. Next: the city laps again with the order turned round, to see whether the 1.4 fps hold.\nLater on 1 January a build with it on seemed less good in play than the one before. Sharpness is the same with and without it at six places with plants (RQ), and in a slow camera move between the two builds (RF3). Filmed at 60 fps, two takes each (RG): no difference in how light and frames move.\nChatGPT, 2 January, not checked: The v2.0.0 tag includes packing (247), but v200-linux native/crates/tequila-pc/src/render/meshtrim.rs:169–185,200–204 defaults to off. Neither runs/proposed:1 nor LK11 env.txt:1–13 requests it. The earlier fast-driving gain remains untested on this release.\nNext: If fast driving still needs work, compare the same v2 city laps with LARP_MESH_PACK off and on, reversing order with warm caches. Check cars and buildings in motion. Drop it if the gain disappears or the picture breaks.\nHere it was worth 1.4 fps in city laps and nothing in the benchmark. Tequila 2.0.0 goes into play without it.\nThe hour's fast routes run on 2.0.0, and the test is queued.\nThe test on 2.0.0 stays queued.",
    "why": "+1.4 fps in fast city laps, nothing in the benchmark. +1.3 % on a 3070 and +3.5 % on a 2080, both on Windows. Its effect on the picture under test, so not a free gain.",
    "links": [
     "https://github.com/recompdev/tequila/issues/586",
     "https://github.com/recompdev/tequila/pull/591"
-   ],
-   "waits": "Another test"
+   ]
   },
   "method": {
    "col": "backlog",
@@ -1080,10 +1072,10 @@
    "effort": 3,
    "sure": 1,
    "helps": "picture",
-   "updated": "2027-01-01",
+   "updated": "2027-01-02",
    "look": "2027-01-03",
    "title": "Lamps flicker in the terminal, the club and at night",
-   "note": "The port tunnel is off this list: a video of 31 Dec shows a wave of light that runs through it every 1.7 seconds, smoothly and in order. That is very likely how the game means it. Our reading of 30 Dec, a fault, was wrong: six pictures in 3 seconds were too few to see a wave.\nStill open: flicker in the airport terminal, in the club and on a night mission, all seen on builds before v1.1.0.\nTwo minutes in the airport terminal in play on v1.1.0 (31 Dec, daytime): no flicker reported. The club and a night mission are still to come.\nThe club can be tested: its inside loads outside the mission (1 January). Over three and a half seconds its lamps were steady, but the card had 800 MiB free, and the flicker on older builds came with a full card.\nThat was done the same night: two minutes of fast city driving first, then the club, the terminal and the club again. With the card nearly full every lamp kept its brightness.\nSo the flicker can't be brought back on v1.1.0 so far. What is left is a night mission in play.",
+   "note": "The port tunnel is off this list: a video of 31 Dec shows a wave of light that runs through it every 1.7 seconds, smoothly and in order. That is very likely how the game means it. Our reading of 30 Dec, a fault, was wrong: six pictures in 3 seconds were too few to see a wave.\nStill open: flicker in the airport terminal, in the club and on a night mission, all seen on builds before v1.1.0.\nTwo minutes in the airport terminal in play on v1.1.0 (31 Dec, daytime): no flicker reported. The club and a night mission are still to come.\nThe club can be tested: its inside loads outside the mission (1 January). Over three and a half seconds its lamps were steady, but the card had 800 MiB free, and the flicker on older builds came with a full card.\nThat was done the same night: two minutes of fast city driving first, then the club, the terminal and the club again. With the card nearly full every lamp kept its brightness.\nSo the flicker can't be brought back on v1.1.0 so far. What is left is a night mission in play.\n2 January: the night mission is now to be checked on Tequila 2.0.0.",
    "why": "Seen on older builds only. On v1.1.0 the club and the terminal were steady, also with a nearly full card.",
    "links": [
     "https://git.gtahub.st/ClemEsBot1/vodka-continued/pulls/754",
@@ -1091,7 +1083,7 @@
     "https://github.com/recompdev/tequila/issues/249",
     "https://git.gtahub.st/TrustNo1/Darner/issues/1297"
    ],
-   "waits": "A night mission in play on v1.1.0. Closed if no lamp flickers by the day to look again"
+   "waits": "A night mission in play on v2.0.0. Closed if no lamp flickers by the day to look again"
   },
   "texture-misses-at-pauses": {
    "col": "leads",
@@ -1186,7 +1178,7 @@
    "helps": "stability",
    "updated": "2027-01-02",
    "title": "Move our build to Tequila 2.0.0 (v200a)",
-   "note": "Tequila v2.0.0 plus our samplers' places runs here: 51.6 fps in Benchmark V2, our best so far, with no driver error.\n48 of 48 city jumps were clean; with the hang check no loss in 154 jumps, against 5 in 43 without it.\nPlants are not softer than in the build before. Cables look thinner and the light more neutral; the cause is open.\nThe hour-long test is running.",
+   "note": "Tequila v2.0.0 plus our samplers' places runs here: 51.6 fps in Benchmark V2, our best so far, with no driver error.\n48 of 48 city jumps were clean; with the hang check no loss in 154 jumps, against 5 in 43 without it.\nPlants are not softer than in the build before. Cables look thinner and the light more neutral; the cause is open.\nThe hour-long test is running.\nChatGPT, 2 January, not checked: FINDINGS 251 measures still pictures. Thin cables and leaves may disappear during slow turns on the stream even if they look good in a still. That is a guess. LK11 env.txt:5–11 has frame generation and sync off, scale 0.77 and a 7200 MiB card budget. play-tequila-v200.sh:93–96,276–284 can change those settings in stream mode.\nNext: Check the effective settings first. If only the stream loses detail, check delivery before changing shaders. If both stay clear, drop this lead.\nA build with the position log (v200d) is tried after the next tests. Switching to it waits for BadmanMassive.",
    "why": "Benchmark, city jumps and plants are fine.",
    "links": [
     "https://github.com/recompdev/tequila/releases/tag/v2.0.0"
@@ -2205,6 +2197,14 @@
    "log": [
     {
      "at": "2027-01-02",
+     "text": "Waiting column tidied: four cards closed, one merged, packed meshes back in the backlog."
+    },
+    {
+     "at": "2027-01-02",
+     "text": "Public board updated. Next in the queue: unpacked textures on disk, and the ray structure check."
+    },
+    {
+     "at": "2027-01-02",
      "text": "The hour-long test holds 29.9 to 30.0 fps at every stop so far."
     },
     {
@@ -2226,14 +2226,6 @@
     {
      "at": "2027-01-02",
      "text": "The grass and trees runs on 2.0.0 are done. The result is still to be read."
-    },
-    {
-     "at": "2027-01-02",
-     "text": "48 of 48 city jumps clean on Tequila 2.0.0. With the hang fix: no loss in 154 jumps."
-    },
-    {
-     "at": "2027-01-02",
-     "text": "The city jump runs on 2.0.0 are done. The result is still to be read."
     }
    ]
   },
@@ -2528,17 +2520,6 @@
   "plan": {
    "blocks": [
     {
-     "id": "hz",
-     "title": "The hang fix for Tequila, out at sea",
-     "card": "hang",
-     "state": "done",
-     "day": "2027-01-01",
-     "ask": "Does the pull request's exact build run clean on 16 ways out to sea? (City: 10 jumps clean already)",
-     "then": "Clean: the pull request goes out. A loss: back to the cause, no pull request.",
-     "stop": "At the first loss",
-     "note": ""
-    },
-    {
      "id": "rq",
      "title": "Why the new build's picture looks softer: both builds at the same places",
      "card": "hang",
@@ -2746,12 +2727,31 @@
      "then": "",
      "stop": "At a hang or driver error",
      "note": ""
+    },
+    {
+     "id": "hl",
+     "title": "Fast driving in v2.0.0, packed mesh data off and on",
+     "card": "mesh-pack",
+     "state": "planned",
+     "day": "2027-01-02",
+     "ask": "Is fast driving quicker with packed mesh data in v2.0.0, and are the cars whole?",
+     "then": "",
+     "stop": "At an error",
+     "note": ""
     }
    ]
   },
   "news": {
    "checked": "2027-01-02",
    "items": [
+    {
+     "at": "2027-01-02",
+     "proj": "Ememas07",
+     "title": "A last Tequila version with the Classic renderer is out",
+     "text": "2.0.0-legacy is a manual download with Classic and Native in it. It does not look for updates and does not replace the recommended release.",
+     "us": "We use Native, so nothing changes for us.",
+     "url": "https://github.com/Ememas07/tequila/releases/tag/manual-2.0.0-legacy"
+    },
     {
      "at": "2027-01-02",
      "proj": "Ememas07",
