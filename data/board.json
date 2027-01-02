@@ -67,7 +67,7 @@
    "loop"
   ]
  },
- "saved": "2027-01-02T09:05:21Z",
+ "saved": "2027-01-02T09:34:54Z",
  "cards": {
   "base-101": {
    "col": "done",
@@ -409,15 +409,15 @@
    "sure": 1,
    "helps": "smooth",
    "updated": "2027-01-02",
-   "look": "2027-01-09",
+   "look": "2027-01-03",
    "title": "Frame generation",
-   "note": "Measure its card memory first.\nTequila #304, which evens out the FSR frame spacing, is part of v1.0.0, so it comes with that build.\nThe base is there now: a steady 30 in the city and at the airport on v1.1.0. First step: how much card memory it takes, and whether car shadows still smear.\n1 January: a test by someone else on an RTX 3070 under Linux found that with the card's memory full, FSR frame generation (2x) is what drops the game to 10 to 15 fps; with it off the drops ended (Tequila #410). First step stays: measure what it takes on the card.\nIf yes, a film to look at the trails behind cars.\nNow filming the same lap with and without it.\nHow many different pictures reach the screen is unknown: the recorder cannot measure it. Frame generation stays off.\n2 January: what frame generation costs is posted in #410.",
+   "note": "Measure its card memory first.\nTequila #304, which evens out the FSR frame spacing, is part of v1.0.0, so it comes with that build.\nThe base is there now: a steady 30 in the city and at the airport on v1.1.0. First step: how much card memory it takes, and whether car shadows still smear.\n1 January: a test by someone else on an RTX 3070 under Linux found that with the card's memory full, FSR frame generation (2x) is what drops the game to 10 to 15 fps; with it off the drops ended (Tequila #410). First step stays: measure what it takes on the card.\nIf yes, a film to look at the trails behind cars.\nNow filming the same lap with and without it.\nHow many different pictures reach the screen is unknown: the recorder cannot measure it. Frame generation stays off.\n2 January: what frame generation costs is posted in #410.\nHow other games handle frame generation at 30 fps is also being looked up.\nChatGPT, 2 January, not checked: The half-speed test on the card is useful. FI1G1 native.log.zst:572 has FSR 3.1.6, flags 8, 1472×832. Native render/fg_motion.rs:23–30,103–126 and fsrfg.rs:257–280 can fall back to unfiltered motion. Check filtered=true and mark changed pixels near the bumper. fg_motion.hlsl:18–24,65–72 starts at 18.3 render pixels per frame on favourable forward road and 29.1 otherwise, with full weight at 27.5 / 43.7. Half speed can cross the threshold. LarpCity #3106 reports the smear in reverse but a clean quad airborne, returning on landing. https://git.gtahub.st/gamingwithhomie69/larpcity/issues/3106\nNext: Compare take-off and landing at similar road motion, with spinning wheels, plus an overcast pass. If the error stays on visible spokes in air, check their vectors. If it vanishes as the ground separates, focus on the contact edge. A jump also changes the shadow.\nOthers have seen the same smear in this game on another port. Plan: the film test of the guard first; if that is not enough, a car mask as in Classic; as a cheap fallback, frame generation only at some speeds.",
    "why": "Torn edges at the car's wheels and bumper with it on, none with it off. It stays off.",
    "links": [
     "https://github.com/recompdev/tequila/pull/304",
     "https://github.com/recompdev/tequila/issues/410"
    ],
-   "waits": "A fix for the torn edges"
+   "waits": "The film test of a guard for the car's edges"
   },
   "gpu-sample-gaps": {
    "col": "done",
@@ -461,7 +461,7 @@
    "helps": "stability",
    "updated": "2027-01-02",
    "title": "The card is lost in one reflection shader: at sea and on jumps into the city",
-   "note": "On 31 Dec the card hung on the ninth of the starts out over the sea, and this time vkd3d-proton had noted what it was working on: one lighting shader for reflections (009296cae0142ab1), and nothing else was left undone. It was the same shader on 28 Dec, on a much older build.\nElinchi's patch for vkd3d-proton was in that build. It rewrites only one of this shader's five loops, so it can't be expected to help here.\nTried on 31 Dec: a changed version in which each point goes through its own lights only. Six starts were clean, the seventh hung in the same shader. So those loops are not the cause.\nAlso on 31 Dec: ten clean starts with a layer that notes the size of each job, then a hang. The job the card stopped on had 78 groups, which is normal. So the size is not the cause either, and every loop in the shader has an upper limit.\nThen the lead that holds so far: the shader picks buffers and textures by number and never checks that they still exist. With all of those picks pointed at an empty slot, 24 of 24 starts were clean on 31 Dec. By luck that happens in about 3 of 100 cases. The test can't yet tell a bad buffer from the work that comes with it.\nThen only the buffers emptied, with the real textures: again 24 of 24 clean. So the textures are very likely not the cause.\nThen Tequila v1.1.0-rc1 with our changes and nothing emptied: 24 of 24 clean. It lets unfinished work end first in more places, which may be what was missing. By luck that happens in about 4 of 100 cases. On 28 Dec keeping freed memory for longer made these hangs rarer, which fits.\nThe other kind of hang, in fast city driving, came once in 8.8 hours on v1.0.0, and we don't know its shader. agatha182 has hangs on an RTX 3060 with the newer driver 620.85.02 too, so a newer driver doesn't help.\nThe hour with v1.1.0 on 31 Dec: no hang.\n36 minutes of fast city driving on v1.1.0, on the route where v1.0.0 hung after 25 minutes: no hang.\n1 January: the first hang on v1.1.0, after about nine hours on such builds. It came in the benchmark, a second after the jump to a city street by day. About 1 GB of the card's memory was still free, so a full card was not the reason. Which shader it was is not known: that run kept no log of it.\nA second loss 15 minutes later, in the rain test on a sister build: on the jump to the very same street. That makes 2 in 14 jumps to that place, both while the surroundings were loading in.\nThe hunt with a recorder got a third loss on its second start, on the same jump. All three came on the first jump after the start, from Jason's house right across the map to that street: 3 of 16 such jumps. Nobody does that in normal play, but what goes wrong there can also go wrong elsewhere.\nThe recorder wrote nothing: the wrong thread had taken its one report and got stuck. That is repaired.\nThen it worked: a fourth loss, and this time with a full report. It is the same shader as over the sea (009296cae0142ab1). So both hangs are one problem, and v1.1.0 has it too. The clean sea starts on v1.1.0 were luck, or it became rarer there.\nFor everything a reflection ray hits, this shader looks up the mesh, its corners and its material by number. The card stopped at an address whose memory had been freed about a second and a half before.\nThe good part: the jump brings it on in about 1 of 6 tries. 24 clean jumps in 25 minutes now say as much as a whole night did before.\nWith the first 15 of its 42 buffer look-ups taken out: 24 of 24 jumps clean. With the other 27 taken out: lost on the 23rd jump, in the same shader. So the cause is probably in the first 15, which fetch the mesh, its corners and its material. It is not proven, because this test loses the card less often than we thought.\nReading the shader: its first six look-ups fetch the numbers of the corners, the others the corners and the material. And a gap in our own evidence: without its buffers the shader may never get to its 8 textures, so the clean runs don't clear the textures.\nThe shader with that check in Tequila's own list, whether there is a buffer at the number: 48 of 48 jumps clean.\nThe same test without the check: the card was lost on the 12th jump. With only the 8 textures taken out it was lost on the first. So it is the buffers: with the check 0 losses in 48 jumps, without it 5 in 43 (corrected, it said 6 in 44).\nWhy it happens, measured on our card: in the newer way drivers store these entries, a texture fills the very bytes where a buffer's address and size stand. Read as a buffer it gives an address the card doesn't have and a size of 48 MB, so nothing stops the read. An empty slot gives size 0, which is harmless.\nTequila already has such a check, after lemonteaau, but for Radeon cards only, and it misses this shader, because each ray picks its own number here. Our change adds it for NVIDIA on Linux and for such numbers. Counted in the new shader: all 42 look-ups by number are checked, before it was none.\nNext: the same jumps with this version, up to 48. If they are clean, it is offered to Tequila. Tequila's 12 handwritten ray shaders pick buffers without a check too; they come after that.\nIn the game's own shader 42 look-ups are checked, before none. The first 12 jumps into the city were clean, 36 more follow.\nA smaller risk may remain, found by the second model: a slot can still show a buffer whose memory is gone. The check doesn't catch that.\nChatGPT judged the fix before it went out: needs work. It was right. On Linux Tequila keeps six copies of the view list, but the list our check asks existed only once, so for a frame or two it could be newer than what the card reads. Each copy has its own list now. It also corrected our count: 5 losses in 43 jumps with the shader unchanged, not 6 in 44. The 48 jumps start again with the repaired version, then ChatGPT looks a second time.\nBefore the jumps ChatGPT looked at the repair too, and found a second, smaller hole: a frame could end between writing a view and its entry in the list. Both are written in one step now, and Tequila's own test tries exactly that.\nSame fault as before. So it isn't tied to one street.\nMidday of 1 January: all 48 jumps with the repaired version in Tequila itself are clean, without any check in the layer below. With the shader unchanged it was 5 losses in 43, so that is luck about once in 380. It can still happen in up to 6 of 100 jumps by these numbers, so we say much rarer, not gone.\nWhat it costs: 0.5 fps in the benchmark, 50.4 in place of 50.9. That is worth it, because a loss ends the game.\nChatGPT's second look at the fix, 1 January: the main bug is repaired. It found that the fix could reach Tequila's older renderer without the list it needs; repaired.\nThe check stays the cure.\nA suspected root was tried without the check and did not hold: the card was lost on the 13th jump. The check is the cure, and the pull request goes out with it. The 512 MB the driver takes as the world loads turned out to be its store of shader programs doubling.\n2 January: in city laps the build without the fix (v110t) lost the card in its second run, after a jump into the city (Xid 109, the known hang).\nWith the fix 0 losses in 106 jumps, without it 5 in 43.\n#658 is closed.",
+   "note": "On 31 Dec the card hung on the ninth of the starts out over the sea, and this time vkd3d-proton had noted what it was working on: one lighting shader for reflections (009296cae0142ab1), and nothing else was left undone. It was the same shader on 28 Dec, on a much older build.\nElinchi's patch for vkd3d-proton was in that build. It rewrites only one of this shader's five loops, so it can't be expected to help here.\nTried on 31 Dec: a changed version in which each point goes through its own lights only. Six starts were clean, the seventh hung in the same shader. So those loops are not the cause.\nAlso on 31 Dec: ten clean starts with a layer that notes the size of each job, then a hang. The job the card stopped on had 78 groups, which is normal. So the size is not the cause either, and every loop in the shader has an upper limit.\nThen the lead that holds so far: the shader picks buffers and textures by number and never checks that they still exist. With all of those picks pointed at an empty slot, 24 of 24 starts were clean on 31 Dec. By luck that happens in about 3 of 100 cases. The test can't yet tell a bad buffer from the work that comes with it.\nThen only the buffers emptied, with the real textures: again 24 of 24 clean. So the textures are very likely not the cause.\nThen Tequila v1.1.0-rc1 with our changes and nothing emptied: 24 of 24 clean. It lets unfinished work end first in more places, which may be what was missing. By luck that happens in about 4 of 100 cases. On 28 Dec keeping freed memory for longer made these hangs rarer, which fits.\nThe other kind of hang, in fast city driving, came once in 8.8 hours on v1.0.0, and we don't know its shader. agatha182 has hangs on an RTX 3060 with the newer driver 620.85.02 too, so a newer driver doesn't help.\nThe hour with v1.1.0 on 31 Dec: no hang.\n36 minutes of fast city driving on v1.1.0, on the route where v1.0.0 hung after 25 minutes: no hang.\n1 January: the first hang on v1.1.0, after about nine hours on such builds. It came in the benchmark, a second after the jump to a city street by day. About 1 GB of the card's memory was still free, so a full card was not the reason. Which shader it was is not known: that run kept no log of it.\nA second loss 15 minutes later, in the rain test on a sister build: on the jump to the very same street. That makes 2 in 14 jumps to that place, both while the surroundings were loading in.\nThe hunt with a recorder got a third loss on its second start, on the same jump. All three came on the first jump after the start, from Jason's house right across the map to that street: 3 of 16 such jumps. Nobody does that in normal play, but what goes wrong there can also go wrong elsewhere.\nThe recorder wrote nothing: the wrong thread had taken its one report and got stuck. That is repaired.\nThen it worked: a fourth loss, and this time with a full report. It is the same shader as over the sea (009296cae0142ab1). So both hangs are one problem, and v1.1.0 has it too. The clean sea starts on v1.1.0 were luck, or it became rarer there.\nFor everything a reflection ray hits, this shader looks up the mesh, its corners and its material by number. The card stopped at an address whose memory had been freed about a second and a half before.\nThe good part: the jump brings it on in about 1 of 6 tries. 24 clean jumps in 25 minutes now say as much as a whole night did before.\nWith the first 15 of its 42 buffer look-ups taken out: 24 of 24 jumps clean. With the other 27 taken out: lost on the 23rd jump, in the same shader. So the cause is probably in the first 15, which fetch the mesh, its corners and its material. It is not proven, because this test loses the card less often than we thought.\nReading the shader: its first six look-ups fetch the numbers of the corners, the others the corners and the material. And a gap in our own evidence: without its buffers the shader may never get to its 8 textures, so the clean runs don't clear the textures.\nThe shader with that check in Tequila's own list, whether there is a buffer at the number: 48 of 48 jumps clean.\nThe same test without the check: the card was lost on the 12th jump. With only the 8 textures taken out it was lost on the first. So it is the buffers: with the check 0 losses in 48 jumps, without it 5 in 43 (corrected, it said 6 in 44).\nWhy it happens, measured on our card: in the newer way drivers store these entries, a texture fills the very bytes where a buffer's address and size stand. Read as a buffer it gives an address the card doesn't have and a size of 48 MB, so nothing stops the read. An empty slot gives size 0, which is harmless.\nTequila already has such a check, after lemonteaau, but for Radeon cards only, and it misses this shader, because each ray picks its own number here. Our change adds it for NVIDIA on Linux and for such numbers. Counted in the new shader: all 42 look-ups by number are checked, before it was none.\nNext: the same jumps with this version, up to 48. If they are clean, it is offered to Tequila. Tequila's 12 handwritten ray shaders pick buffers without a check too; they come after that.\nIn the game's own shader 42 look-ups are checked, before none. The first 12 jumps into the city were clean, 36 more follow.\nA smaller risk may remain, found by the second model: a slot can still show a buffer whose memory is gone. The check doesn't catch that.\nChatGPT judged the fix before it went out: needs work. It was right. On Linux Tequila keeps six copies of the view list, but the list our check asks existed only once, so for a frame or two it could be newer than what the card reads. Each copy has its own list now. It also corrected our count: 5 losses in 43 jumps with the shader unchanged, not 6 in 44. The 48 jumps start again with the repaired version, then ChatGPT looks a second time.\nBefore the jumps ChatGPT looked at the repair too, and found a second, smaller hole: a frame could end between writing a view and its entry in the list. Both are written in one step now, and Tequila's own test tries exactly that.\nSame fault as before. So it isn't tied to one street.\nMidday of 1 January: all 48 jumps with the repaired version in Tequila itself are clean, without any check in the layer below. With the shader unchanged it was 5 losses in 43, so that is luck about once in 380. It can still happen in up to 6 of 100 jumps by these numbers, so we say much rarer, not gone.\nWhat it costs: 0.5 fps in the benchmark, 50.4 in place of 50.9. That is worth it, because a loss ends the game.\nChatGPT's second look at the fix, 1 January: the main bug is repaired. It found that the fix could reach Tequila's older renderer without the list it needs; repaired.\nThe check stays the cure.\nA suspected root was tried without the check and did not hold: the card was lost on the 13th jump. The check is the cure, and the pull request goes out with it. The 512 MB the driver takes as the world loads turned out to be its store of shader programs doubling.\n2 January: in city laps the build without the fix (v110t) lost the card in its second run, after a jump into the city (Xid 109, the known hang).\nWith the fix 0 losses in 106 jumps, without it 5 in 43.\n#658 is closed.\n2 January: another RTX 3070 (CaptainIgl00) lost the card in 8 of 12 runs with the descriptor heap off, without our check. Which of the two matters there is open; runs on 2.0.0 are asked for.",
    "why": "A hang ends the game. With the check in Tequila itself: 58 jumps into the city and 11 trips out to sea without a loss, against 5 losses in 43 jumps without it, for 0.5 fps.",
    "links": [
     "https://github.com/recompdev/tequila/issues/462",
@@ -1178,8 +1178,8 @@
    "helps": "stability",
    "updated": "2027-01-02",
    "title": "Move our build to Tequila 2.0.0 (v200a)",
-   "note": "Tequila v2.0.0 plus our samplers' places runs here: 51.6 fps in Benchmark V2, our best so far, with no driver error.\n48 of 48 city jumps were clean; with the hang check no loss in 154 jumps, against 5 in 43 without it.\nPlants are not softer than in the build before. Cables look thinner and the light more neutral; the cause is open.\nThe hour-long test is running.\nChatGPT, 2 January, not checked: FINDINGS 251 measures still pictures. Thin cables and leaves may disappear during slow turns on the stream even if they look good in a still. That is a guess. LK11 env.txt:5–11 has frame generation and sync off, scale 0.77 and a 7200 MiB card budget. play-tequila-v200.sh:93–96,276–284 can change those settings in stream mode.\nNext: Check the effective settings first. If only the stream loses detail, check delivery before changing shaders. If both stay clear, drop this lead.\nA build with the position log (v200d) is tried after the next tests. Switching to it waits for BadmanMassive.",
-   "why": "Benchmark, city jumps and plants are fine.",
+   "note": "Tequila v2.0.0 plus our samplers' places runs here: 51.6 fps in Benchmark V2, our best so far, with no driver error.\n48 of 48 city jumps were clean; with the hang check no loss in 154 jumps, against 5 in 43 without it.\nPlants are not softer than in the build before. Cables look thinner and the light more neutral; the cause is open.\nThe hour-long test was clean: 29.8 fps, the same as the build before, and no driver error.\nChatGPT, 2 January, not checked: FINDINGS 251 measures still pictures. Thin cables and leaves may disappear during slow turns on the stream even if they look good in a still. That is a guess. LK11 env.txt:5–11 has frame generation and sync off, scale 0.77 and a 7200 MiB card budget. play-tequila-v200.sh:93–96,276–284 can change those settings in stream mode.\nNext: Check the effective settings first. If only the stream loses detail, check delivery before changing shaders. If both stay clear, drop this lead.\nA build with the position log (v200d) is tried after the next tests. Switching to it waits for BadmanMassive.",
+   "why": "Benchmark, city jumps, plants and an hour of play are fine.",
    "links": [
     "https://github.com/recompdev/tequila/releases/tag/v2.0.0"
    ]
@@ -1557,7 +1557,7 @@
   },
   "v200b-7200": {
    "status": "candidate",
-   "minutes": null,
+   "minutes": 60,
    "fps": null,
    "card": null,
    "errors": 0,
@@ -1567,8 +1567,8 @@
    "updated": "2027-01-02",
    "name": "Tequila v2.0.0 with our changes (v200b), proposed",
    "settings": "Build v200b = v2.0.0 plus our samplers' places and scene step hop. LARP_PC_STATIC_ANISO=0, NATIVE_VKD3D=vkd3d-wave, CARD_BUDGET=7200, LARP_PC_RENDER_PIPELINES=8192, LARP_PC_SPILL_FREE_MB=350",
-   "runs": "",
-   "note": "Being tested on Tequila 2.0.0. Its forerunner v200a made 51.6 fps in Tequila's Benchmark V2 and was clean in 48 city jumps."
+   "runs": "LK11",
+   "note": "Being tested on Tequila 2.0.0. Its forerunner v200a made 51.6 fps in Tequila's Benchmark V2 and was clean in 48 city jumps. An hour on 2 January: 29.8 fps, no driver error."
   }
  },
  "prs": {
@@ -2192,9 +2192,21 @@
  "loop": {
   "now": {
    "step": 3,
-   "action": "The hour-long test of Tequila v2.0.0 (its build takes 15 minutes before it)",
+   "action": "",
    "updated": "2027-01-02",
    "log": [
+    {
+     "at": "2027-01-02",
+     "text": "The hour on Tequila 2.0.0 was clean: 29.8 fps and no driver error."
+    },
+    {
+     "at": "2027-01-02",
+     "text": "The hour-long test ended. The result is still to be read."
+    },
+    {
+     "at": "2027-01-02",
+     "text": "Answered a tester whose RTX 3070 still loses the card with the descriptor heap off."
+    },
     {
      "at": "2027-01-02",
      "text": "Waiting column tidied: four cards closed, one merged, packed meshes back in the backlog."
@@ -2214,18 +2226,6 @@
     {
      "at": "2027-01-02",
      "text": "The frame timing is posted upstream, with a question for the same numbers from Windows."
-    },
-    {
-     "at": "2027-01-02",
-     "text": "The timing runs on 2.0.0 are done. The result is still to be read."
-    },
-    {
-     "at": "2027-01-02",
-     "text": "Plants on 2.0.0 are not softer. Cables look thinner and the light more neutral; the cause is open."
-    },
-    {
-     "at": "2027-01-02",
-     "text": "The grass and trees runs on 2.0.0 are done. The result is still to be read."
     }
    ]
   },
@@ -2520,17 +2520,6 @@
   "plan": {
    "blocks": [
     {
-     "id": "rq",
-     "title": "Why the new build's picture looks softer: both builds at the same places",
-     "card": "hang",
-     "state": "done",
-     "day": "2027-01-01",
-     "ask": "Is v110y's picture softer than v110t's at the same place, right after a start or only after half an hour of driving?",
-     "then": "Softer at once: take its changes out one by one (#154 first). Only later: it is the full card, not the build, and v110t would do it too. Neither: back to BadmanMassive with pairs of pictures.",
-     "stop": "As soon as the pictures after the start differ clearly",
-     "note": ""
-    },
-    {
      "id": "rf",
      "title": "The same slow camera move through the forest, filmed in both builds",
      "card": "hang",
@@ -2721,11 +2710,22 @@
      "id": "lk11",
      "title": "The hour-long test of Tequila v2.0.0 (its build takes 15 minutes before it)",
      "card": "v200a",
-     "state": "running",
+     "state": "done",
      "day": "2027-01-02",
      "ask": "Does v2.0.0 hold 30 fps for an hour as BadmanMassive would play it, without a hang?",
      "then": "",
      "stop": "At a hang or driver error",
+     "note": ""
+    },
+    {
+     "id": "fx",
+     "title": "Frame generation: the car's edges, with the road guard and at half the speed",
+     "card": "framegen",
+     "state": "planned",
+     "day": "2027-01-02",
+     "ask": "Are the car's wheels and lower bumper cleaner with LARP_FSR_FG_MOTION=1, and at half the speed?",
+     "then": "Guard cleaner: tried on v2.0.0 and shown to BadmanMassive. Half speed cleaner: the distance between two frames is the cause. Neither: the motion of wheels and shadows is looked at.",
+     "stop": "At an error",
      "note": ""
     },
     {
@@ -2744,6 +2744,14 @@
   "news": {
    "checked": "2027-01-02",
    "items": [
+    {
+     "at": "2027-01-02",
+     "proj": "Tequila",
+     "title": "Another RTX 3070 loses the card with the descriptor heap off",
+     "text": "A tester lost the card in 8 of 12 city runs with the heap off, which is what Tequila's Linux start script sets. With it on they played 3 h 35 without a loss.",
+     "us": "Our hang fix was not in those runs. We asked for a repeat on 2.0.0.",
+     "url": "https://github.com/recompdev/tequila/issues/462#issuecomment-8303693505"
+    },
     {
      "at": "2027-01-02",
      "proj": "Ememas07",
