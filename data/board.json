@@ -67,7 +67,7 @@
    "loop"
   ]
  },
- "saved": "2027-01-02T11:31:42Z",
+ "saved": "2027-01-02T11:35:13Z",
  "cards": {
   "base-101": {
    "col": "done",
@@ -2522,6 +2522,17 @@
   "plan": {
    "blocks": [
     {
+     "id": "rf",
+     "title": "The same slow camera move through the forest, filmed in both builds",
+     "card": "hang",
+     "state": "done",
+     "day": "2027-01-01",
+     "ask": "Is v110y's picture softer than v110t's while the camera moves slowly past grass and trees?",
+     "then": "Softer: take its changes out one by one. The same: BadmanMassive judges the clips without knowing which is which, and the hour-long test may run.",
+     "stop": "When both films are good (the first two rounds had none).",
+     "note": ""
+    },
+    {
      "id": "rg",
      "title": "How shadows move: both builds, and the new one without the hang check or without packing",
      "card": "hang",
@@ -2640,17 +2651,6 @@
      "ask": "How are the card's ~20 ms a frame split between rays, shadows, surfaces, DLSS and the rest at three slow places?",
      "then": "The clock costs little: the same measurement is asked of the Windows tester, and the part that is slower here is looked at first. It costs much: only the shares count, not the times.",
      "stop": "At a hang or driver error",
-     "note": ""
-    },
-    {
-     "id": "v200a",
-     "title": "Build of Tequila v2.0.0 for Linux",
-     "card": "v200a",
-     "state": "planned",
-     "day": "2027-01-02",
-     "ask": "Does v2.0.0 build here?",
-     "then": "Yes: first start and the benchmark at once.",
-     "stop": "At an error",
      "note": ""
     },
     {
