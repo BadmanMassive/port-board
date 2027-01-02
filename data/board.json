@@ -67,7 +67,7 @@
    "loop"
   ]
  },
- "saved": "2027-01-02T13:29:24Z",
+ "saved": "2027-01-02T13:55:11Z",
  "cards": {
   "base-101": {
    "col": "done",
@@ -1575,7 +1575,7 @@
    "name": "Tequila v2.0.0 with our samplers' places (v200a)",
    "settings": "Build v200a = v2.0.0 plus our samplers' places, NATIVE_VKD3D=vkd3d-wave, CARD_BUDGET=7200, 350 MiB free, 8192 programs, cap 60",
    "runs": "Runs BX1, VJ1 to VJ4",
-   "note": "Not yet one to play: a benchmark run and city jumps so far. The fps figure is Tequila's Benchmark V2 (city 50.9, crowd 50.0, glides 54.3), our best so far; a Windows 3070 made 53.6 on v1.1.0. No driver error. First start took 30 minutes. 48 of 48 city jumps were clean. Plants are not softer than in the version in play; cables look thinner and light more neutral, cause open."
+   "note": "Not yet one to play: a benchmark run and city jumps so far. The fps figure is Tequila's Benchmark V2 (city 50.9, crowd 50.0, glides 54.3), our best so far; a Windows 3070 made 53.6 on v1.1.0. No driver error. First start took 30 minutes. 48 of 48 city jumps were clean. Plants are not softer than in v110t; cables look thinner and light more neutral, cause open."
   },
   "v200b-7200": {
    "status": "playing",
@@ -1589,7 +1589,7 @@
    "updated": "2027-01-02",
    "name": "Tequila v2.0.0 with our changes, plus the position log",
    "settings": "Build v200b = v2.0.0 plus our samplers' places and scene step hop. LARP_PC_STATIC_ANISO=0, NATIVE_VKD3D=vkd3d-wave, CARD_BUDGET=7200, LARP_PC_RENDER_PIPELINES=8192, LARP_PC_SPILL_FREE_MB=350",
-   "runs": "LK11",
+   "runs": "LK11, LK12 (frame generation on)",
    "note": "In play since 2 January (v200d: v200b plus the position log). Its forerunner v200a made 51.6 fps in Tequila's Benchmark V2 and was clean in 48 city jumps. An hour on 2 January: 29.8 fps, no driver error."
   }
  },
