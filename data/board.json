@@ -67,7 +67,7 @@
    "loop"
   ]
  },
- "saved": "2027-01-02T13:55:11Z",
+ "saved": "2027-01-02T14:11:40Z",
  "cards": {
   "base-101": {
    "col": "done",
@@ -223,7 +223,7 @@
    "effort": 3,
    "sure": 1,
    "helps": "fps",
-   "updated": "2026-12-31",
+   "updated": "2027-01-02",
    "title": "Draw fast-moving parts of the picture more coarsely",
    "note": "The game sets such a rate for the console. Tequila's new renderer leaves it out, so we don't have it.\nRTX cards can do it. NVIDIA names up to 15 % more fps for its own method in one game. Unknown: whether it goes well with DLSS, and how much of our frame it touches, as ray tracing is not part of it.\nThe older renderer had visible faults with it.",
    "why": "",
@@ -489,7 +489,7 @@
    ]
   },
   "idle-pictures": {
-   "col": "leads",
+   "col": "done",
    "kind": "fix",
    "pri": 2,
    "order": 1,
@@ -497,10 +497,10 @@
    "effort": 1,
    "sure": 2,
    "helps": "fps",
-   "updated": "2026-12-30",
+   "updated": "2027-01-02",
    "title": "Free the card from unused pictures that were pinned",
    "note": "Tested on 30 Dec in the fast city drive: letting pinned pictures go again gave no gain, 24 to 27 fps against 28 to 30 unchanged. 53 were pinned.\nTequila had already given back 714 MiB by itself.\nTequila already does this in its own way, so Darner's change (#1331) would add little here.",
-   "why": "No gain on the fast drive. How much memory the pinned ones hold is in the log and still to be read.",
+   "why": "Closed: no gain",
    "links": [
     "https://git.gtahub.st/TrustNo1/Darner/pulls/1331"
    ]
@@ -913,7 +913,7 @@
    "effort": 1,
    "sure": 3,
    "helps": "fps",
-   "updated": "2027-01-01",
+   "updated": "2027-01-02",
    "title": "Less card memory for ray tracing",
    "note": "Tequila keeps every triangle a second time for the reflections, with all three corners. aa-stdioh keeps only the direction it faces: 8 bytes in place of 36. On a laptop 3070 Ti with 8 GB that freed about 150 MiB in most places and 265 on a busy street. A second change frees 64 MiB that nothing uses.\nBoth are in our next test build. The shaders were built from their source.\nFast city laps on 1 January, three rounds: 34.4 fps in place of 33.7, ahead in every round. A small gain, and it is kept.\nNext: into the build we propose after the hang is settled.\nOur own figures, found in the logs by ChatGPT: the triangle copies went from 158 to 182 MiB down to 42 to 52, and a 40 MiB buffer is gone. Correction: the 0.7 fps were measured with another D3D12 layer as well, so that gain is not clean. A short pair with the same layer settles it with the build we propose.\nBoth changes were merged into Marc's (Ememas07) version on 1 January, so they will come with its next release.\nChatGPT, 1 January, not checked: Where does the freed space go? FINDINGS #196 measures smaller triangle copies. #128 shows how much the city gained when more textures fitted. Total use could stay level while the picture gets cheaper to draw.\nNext: In the planned matched pair, record ray bytes, textures on and off the card, total use and GPU time at the same points. If off-card textures fall, check whether the speed gain also appears at a stop where both versions already fit. That would weaken a texture-only explanation.",
    "why": "Measured here: about 120 MiB less for the triangle copies and 40 more for an unused buffer. The fps gain still needs a clean pair.",
@@ -1025,13 +1025,13 @@
   "speed-detail": {
    "col": "backlog",
    "kind": "test",
-   "pri": 2,
-   "order": 5,
+   "pri": 3,
+   "order": 9,
    "gain": 2,
    "effort": 1,
    "sure": 1,
    "helps": "smooth",
-   "updated": "2026-12-31",
+   "updated": "2027-01-02",
    "title": "Lower texture detail at speed: move the game's own limit",
    "note": "The game already does it: when the camera moves faster than a set speed, a texture that is about to get finer is held one step lower.\nThe Suspect project wrote a switch that turns this off for sharper roads, not tried in the game by them. We would go the other way: start saving at a lower speed, so that less has to be read and kept while driving.\nTo do: read the speed and the limit in our build, then try several limits in one running game.\nCredit: larp's people found the place in the game, Suspect the idea of moving the limit.",
    "why": "Easy to try both ways.",
@@ -1106,17 +1106,18 @@
    "waits": "A night mission in play on v2.0.0. Closed if no lamp flickers by the day to look again"
   },
   "texture-misses-at-pauses": {
-   "col": "leads",
+   "col": "done",
    "kind": "test",
    "pri": 2,
+   "order": 0.5,
    "gain": 2,
    "effort": 1,
    "sure": 1,
    "helps": "smooth",
-   "updated": "2027-01-01",
+   "updated": "2027-01-02",
    "title": "Would a larger texture cache have prevented the reads at actual pauses?",
-   "note": "From ChatGPT, 1 January. Not checked yet.\nFINDINGS #160–163 report a large volume of repeated texture requests. #166 found very little waiting on city laps. tools/trace/replay.py:12–14 keeps frame and time, but lines 36–55 report totals. A cache could remove many cheap reads and miss every expensive one.\nNext: Match the recorded texture waits to the trace by frame or elapsed time. For the requests leading up to each wait, count how many a larger cache would have avoided. Compare with nearby smooth windows on the same route. If the waits mostly involve first requests, drop a larger reuse cache as a cure for those pauses.",
-   "why": "An offline replay can show whether the proposed cache even reaches the events we want to fix.",
+   "note": "From ChatGPT, 1 January. Not checked yet.\nFINDINGS #160–163 report a large volume of repeated texture requests. #166 found very little waiting on city laps. tools/trace/replay.py:12–14 keeps frame and time, but lines 36–55 report totals. A cache could remove many cheap reads and miss every expensive one.\nNext: Match the recorded texture waits to the trace by frame or elapsed time. For the requests leading up to each wait, count how many a larger cache would have avoided. Compare with nearby smooth windows on the same route. If the waits mostly involve first requests, drop a larger reuse cache as a cure for those pauses.\nDone from existing logs while tests run; no test time needed.\nWaiting for textures is 49 ms of an hour's slow frames in one hour-long run (LK11) and 136 ms in the other (LK12).",
+   "why": "Answered: waiting for textures is not what slows the frames",
    "links": []
   },
   "texture-trace": {
